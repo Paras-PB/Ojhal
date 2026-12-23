@@ -1,5 +1,5 @@
-direction,candidate,speed_kmh,nominal_margin_m,nominal_lower_bound,worst_case_margin_m,deficit_count,valid_scenario_count,indeterminate_count,pruned_count,status,cost_inr,watermark,provenance
-1,Baseline,50.00000144841286,-60.063274013549645,False,-62.813274013549645,22,24,0,0,REJECTED,0,SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE,assisted_manual
-1,Candidate_1_Sign_And_Farside_Stop,50.00000144841286,37.186725986450355,True,-62.813274013549645,18,24,0,0,RESIDUAL_DEFICIT,23272,SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE,assisted_manual
-1,Candidate_2_Calming_Only,30.0,-28.196111030208893,False,-30.946111030208893,20,24,2,0,REJECTED,109000,SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE,assisted_manual
-1,Candidate_3_Integrated_Bay_And_Calming,30.0,69.0538889697911,True,-30.196111030208893,12,24,0,0,RESIDUAL_DEFICIT,404272,SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE,assisted_manual
+direction,candidate,speed_kmh,nominal_margin_m,nominal_lower_bound,worst_case_margin_m,deficit_count,valid_scenario_count,indeterminate_count,pruned_count,overall,mode_A,mode_B,single_bus,double_bus,offset_minus_15,offset_zero,offset_plus_15,lateral_zero,lateral_one,status,cost_inr,watermark,provenance
+1,Baseline,50.00000144841286,-60.063274013549645,False,-62.813274013549645,22,24,0,0,22/24,10/12,12/12,10/12,12/12,8/8,8/8,6/8,11/12,11/12,REJECTED,0,SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE,assisted_manual
+1,Candidate_1_Sign_And_Farside_Stop,50.00000144841286,37.186725986450355,True,-62.813274013549645,18,24,0,0,18/24,6/12,12/12,8/12,10/12,8/8,6/8,4/8,9/12,9/12,RESIDUAL_DEFICIT,23272,SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE,assisted_manual
+1,Candidate_2_Calming_Only,30.0,-28.196111030208893,False,-30.946111030208893,20,24,0,0,20/24,8/12,12/12,9/12,11/12,6/8,8/8,6/8,9/12,11/12,REJECTED,109000,SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE,assisted_manual
+1,Candidate_3_Integrated_Bay_And_Calming,30.0,69.0538889697911,True,-30.196111030208893,12,24,0,0,12/24,0/12,12/12,6/12,6/12,4/8,4/8,4/8,6/12,6/12,RESIDUAL_DEFICIT,404272,SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE,assisted_manual

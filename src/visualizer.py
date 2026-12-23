@@ -211,7 +211,7 @@ def figures(out, result, cfg, footprint):
         ax.plot(lim, lim, "--", color=SLATE, lw=1)
         ax.scatter(a, b, color=TEAL, s=60, alpha=0.68)
         ax.set(xlabel="Reference", ylabel="Model", xlim=lim, ylim=lim)
-        ax.set_title(f"{label}    MAE {err:.2f}", loc="left", fontsize=11)
+        ax.set_title(f"{label}    MAE {err:.3g}", loc="left", fontsize=11)
     ax = axes[2]
     ex = result["exclusions"]
     rates = [r["exclusion_rate_pct"] for r in ex]

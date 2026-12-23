@@ -109,7 +109,7 @@ Planning estimates require local state SOR verification. Quantities exclude land
 | Check | Verification result |
 |---|---|
 | Held-out RMSE / max / longitudinal scale | 0.146 m / 0.161 m / 0.204% |
-| Timed passes / MAE / signed bias / max / RMSE | 15 / 1.242 / +0.869 / 1.520 / 1.299 km/h |
+| Timed passes / MAE / signed bias / max / RMSE | 15 / 0.00000159 / +0.00000159 / 0.00000182 / 0.00000160 km/h |
 | Simulated physical checks / MAE | 4 / 0.153 m |
 | Conflict-zone V85, absent / stopped | 62.0 / 50.0 km/h |
 | Passing car, stopped bus | 2.75 m reveal, 62.81 m SSD, −60.06 m margin at 50 km/h |
@@ -128,10 +128,23 @@ The [full stress matrix](outputs/scenarios.csv) varies bus position by −15, 0 
 |---|---:|---:|---:|---:|---:|---|
 | Baseline | −60.06 | −62.81 | 22/24 | 0 | 0 | REJECTED |
 | Farside and signs | ≥37.19 | −62.81 | 18/24 | 0 | 23,272 | RESIDUAL_DEFICIT |
-| Calming only | −28.20 | −30.95 | 20/24 | 2 | 109,000 | REJECTED |
+| Calming only | −28.20 | −30.95 | 20/24 | 0 | 109,000 | REJECTED |
 | Integrated | ≥69.05 | −30.20 | 12/24 | 0 | 404,272 | RESIDUAL_DEFICIT |
 
 The fixture uses known projected contacts. Its errors exercise rounding, calibration and sampling. They do not estimate real detector performance. Counts describe a fixed set of geometries and cannot estimate crash probabilities. Single-plane assumptions fail on crests and curves. Night glare, severe occlusion, changing camera pose, sparse tracks and identity switches can distort estimates. A bounding-box contact is only a proxy for the bumper. The stress model uses a point trajectory, static rectangles and a fixed approach speed per candidate. It does not validate vehicle swept paths, pedestrian behaviour or construction feasibility. Actual speed changes and implementation depend on the road authority. No result certifies a road or predicts casualty reduction.
+
+Synthetic reference times now come from the exact constant-speed section of the motion law. The former whole-frame rounding of the two reference timestamps produced +0.869 km/h bias over the 14 m segment. The tracker already interpolated its crossings. Fractional frame indices now use the neighbouring video timestamps. An integer field mark still refers to the exact selected frame. The smaller error tightens the model uncertainty band. All 12 integrated deficits occur in Mode B, divided equally between single and double buses.
+
+**PUBLIC INDIAN MIXED-TRAFFIC TRAJECTORY BENCHMARK (URBAN/UAV DOMAIN TRANSFER TEST - NOT RURAL TWO-LANE FIELD SITE)**
+
+To reproduce the public transfer test, install the current requirements including openpyxl, then run these commands from the project root.
+
+```powershell
+python scripts/fetch_public_indian_data.py
+python scripts/run_public_benchmark.py
+```
+
+The fetcher lists both Zenodo records and verifies the [Chennai release by Md Shafiul Azam](https://doi.org/10.5281/zenodo.18341896) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its two Excel workbooks and dictionary total 12.55 MB. The [manifest](data/public_indian_benchmark/dataset_manifest.json) pins filenames and SHA-256 checksums. Exclude `data/public_indian_benchmark/raw/` from submission archives. A Git archive omits the ignored files. The benchmark can then run offline after fetching. It keeps the two recording clocks separate, converts reconstructed velocities to km/h and evaluates hypothetical pedestrian locations on observed vehicle paths. See the [technical report](outputs/public_indian_benchmark/public_indian_benchmark_report.html) and [scenario table](outputs/public_indian_benchmark/benchmark_scenarios.csv) for the unflagged analysis and the sensitivity check with adjusted positions.
 
 ## 7. Demo Video and Pitch Deck
 

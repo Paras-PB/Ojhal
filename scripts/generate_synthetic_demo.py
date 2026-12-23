@@ -171,10 +171,11 @@ def main():
                 tracks.append([j, i, t, kind, *project(x, y), "assisted_manual"])
             if i == 0:
                 speed = (50 if tc > 5 and d == 1 else 62) / 3.6
-                a, b = sorted(
-                    round(30 * (tc + line * d / speed)) for line in cfg["reference_lines_x"]
-                )
-                refs.append([j, kind, a, a / 30, b, b / 30, 14, j])
+                # Both timing lines are in the constant-speed portion of this motion law.
+                # Keep the exact crossing times independent from fitted track coordinates.
+                x1, x2 = cfg["reference_lines_x"]
+                a, b = sorted(tc + line * d / speed for line in (x1, x2))
+                refs.append([j, kind, 30 * a, a, 30 * b, b, abs(x2 - x1), j])
         cv2.rectangle(im, (0, 0), (1280, 53), (35, 31, 20), -1)
         cv2.putText(im, MARK, (24, 35), FONT, 0.8, (82, 211, 253), 2, cv2.LINE_AA)
         cv2.putText(

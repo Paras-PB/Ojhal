@@ -10,6 +10,8 @@ def fmt(v):
     if v is None:
         return "—"
     if isinstance(v, float):
+        if 0 < abs(v) < 0.001:
+            return f"{v:.4g}"
         return f"{v:,.3f}"
     if v in NAMES:
         return ["Baseline", "1 · Farside + signs", "2 · Calming", "3 · Integrated"][NAMES.index(v)]
@@ -78,7 +80,13 @@ Relocation can leave a bus-relative obstruction unchanged.</p>{image(1)}
 Option 2 changes speed only. Option 3 combines a recessed farside stop, speed transition, waiting pad and railing.
 Target speeds are hypotheses. The guardrail has no assumed visibility benefit.</p>
 {table([dict(candidate=k, **v) for k, v in cfg["candidates"].items()])}
-{image(2)}{table(r["candidates"])}
+{image(2)}
+<h3>Mode A vs. Mode B · deficits / valid scenarios</h3>
+{table(r["candidates"], "candidate direction overall mode_A mode_B status cost_inr".split())}
+<p>A cleared fixed crossing can still leave a hidden bus-front approach. The model does
+not assume railings eliminate that pedestrian movement.</p>
+{table(r["candidates"], "candidate direction single_bus double_bus offset_minus_15 offset_zero offset_plus_15 lateral_zero lateral_one".split())}
+{table(r["candidates"], "candidate direction speed_kmh nominal_margin_m nominal_lower_bound worst_case_margin_m deficit_count valid_scenario_count indeterminate_count pruned_count".split())}
 <p>Margins use observed coverage. Worst case is the minimum modelled margin including lower bounds.
 Each combination is a deterministic check. Counts carry no probability interpretation.</p>
 <details><summary>Scenario details and pruning reasons</summary>

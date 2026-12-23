@@ -109,13 +109,16 @@ def evaluate_conflict_event(
     eps_d_m=0.0,
     eps_v_mps=0.0,
     grade_pct=0.0,
+    scene_at_distance=None,
 ):
+    """Optionally interpolate an observed moving scene at each reversed path distance."""
     previous = None
     for d, (x, y), (tx, ty), speed in sample_path(
         trajectory_xy, speed_mps_at_points, conflict_x, step_m
     ):
         eye = x - tx * driver_to_bumper_m, y - ty * driver_to_bumper_m
-        if any(segment_intersects_polygon(eye, target_xy, p) for p in obstructions):
+        target, polys = scene_at_distance(d) if scene_at_distance else (target_xy, obstructions)
+        if any(segment_intersects_polygon(eye, target, p) for p in polys):
             if previous is None:
                 status = "OCCLUDED_TO_CONFLICT"
             else:

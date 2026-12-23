@@ -60,6 +60,30 @@ def classify(nominal, worst, baseline, count, unknown):
     return "INDETERMINATE" if unknown else "IMPROVED"
 
 
+def failure_split(rows):
+    """Only valid scenarios enter denominators. A pruned case never counts as a pass."""
+
+    def ratio(group):
+        valid = [r for r in group if not r["pruned_reason"]]
+        count = sum(r["stopping_status"] == "DEFICIT" for r in valid)
+        return f"{count}/{len(valid)}"
+
+    result = {"overall": ratio(rows)}
+    for label, key, value in [
+        ("mode_A", "pedestrian_mode", A),
+        ("mode_B", "pedestrian_mode", B),
+        ("single_bus", "bus_stacking", "single_bus"),
+        ("double_bus", "bus_stacking", "double_bus"),
+        ("offset_minus_15", "longitudinal_offset_m", -15),
+        ("offset_zero", "longitudinal_offset_m", 0),
+        ("offset_plus_15", "longitudinal_offset_m", 15),
+        ("lateral_zero", "lateral_encroachment_m", 0),
+        ("lateral_one", "lateral_encroachment_m", 1),
+    ]:
+        result[label] = ratio([r for r in rows if r[key] == value])
+    return result
+
+
 def compare(config, bus, speeds, eps_d, eps_v, calibration=None):
     rows, summaries = [], []
     x0, x1, y0, y1 = config["bounds"]
@@ -71,6 +95,7 @@ def compare(config, bus, speeds, eps_d, eps_v, calibration=None):
             changes = config["candidates"][name]
             v = changes.get("target_kmh") or speeds[direction]
             valid, nominal = [], None
+            first_row = len(rows)
             for scenario in scenarios():
                 polys, (x, y) = layout(config, bus, changes, scenario)
                 row = dict(
@@ -126,6 +151,7 @@ def compare(config, bus, speeds, eps_d, eps_v, calibration=None):
                 valid_scenario_count=len(valid),
                 indeterminate_count=unknown,
                 pruned_count=24 - len(valid),
+                **failure_split(rows[first_row:]),
             )
             if name == NAMES[0]:
                 baseline = summary

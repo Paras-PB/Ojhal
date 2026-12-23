@@ -9,3 +9,4 @@ data/field_site/*.avi
 data/field_site/*.mov
 data/field_site/*.mkv
 outputs/field/
+data/public_indian_benchmark/raw/

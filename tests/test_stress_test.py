@@ -97,7 +97,8 @@ def test_synthetic_manual_adapter_and_validation():
     )
     assert origin == "assisted_manual" and len(times) == 450 and stats["accepted_tracks"] == 15
     pairs, errors = validate_speed(root, cfg, tracks, times)
-    assert len(pairs) == 15 and 0 < errors["mae_kmh"] < 2
+    assert len(pairs) == 15 and errors["mae_kmh"] < .001
+    assert abs(errors["bias_kmh"]) < .0001
     rows, mae = sight_checks(root)
     assert len(rows) == 4 and mae <= 0.3
     events, segments, zones, exclusions, speeds = score(

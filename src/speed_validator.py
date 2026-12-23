@@ -22,13 +22,23 @@ def segment_speed(track, lines):
         return abs((y - x) / (b - a))
 
 
+def frame_time(index, times):
+    """Interpolate fractional reference indices on the actual presentation clock."""
+    if not 0 <= index <= len(times) - 1:
+        raise ValueError("Reference frame outside recording")
+    left = int(index)
+    if index == left:
+        return times[left]
+    return times[left] + (index - left) * (times[left + 1] - times[left])
+
+
 def validate_speed(root, cfg, tracks, times):
     rows = []
     data = pd.read_csv(root / "ground_truth_speeds.csv", dtype={"matched_track_id": str})
     lines = cfg["reference_lines_x"]
     for p in data.itertuples():
         for i, t in ((p.line1_frame, p.line1_time_s), (p.line2_frame, p.line2_time_s)):
-            if not (0 <= i < len(times) and abs(times[i] - t) <= 0.003):
+            if not abs(frame_time(i, times) - t) <= 0.003:
                 raise ValueError(f"Reference timestamp mismatch for {p.vehicle_id}")
         if (
             p.line2_time_s <= p.line1_time_s

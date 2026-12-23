@@ -170,6 +170,14 @@ def main():
         return
     print("a/d step 1 frame, A/D step 30, j jump, Esc quit. Answer prompts in terminal.")
     view = Viewer(args.video)
+    try:
+        collect(args, view, root, cfg)
+    finally:
+        view.cap.release()
+        cv2.destroyAllWindows()
+
+
+def collect(args, view, root, cfg):
     if not args.resume:
         cfg["video"] = args.video.name
         setup(view, root, cfg)
@@ -198,8 +206,6 @@ def main():
             append(
                 root / "tracks_verified.csv", [key, i, view.times[i], kind, u, v, "assisted_manual"]
             )
-    view.cap.release()
-    cv2.destroyAllWindows()
 
 
 if __name__ == "__main__":
