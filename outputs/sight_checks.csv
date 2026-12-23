@@ -1,0 +1,5 @@
+cx,cy,length_m,width_m,heading_rad,target_x,target_y,entry_x,lane_y,driver_to_bumper_m,measured_reveal_m,watermark,provenance,predicted_reveal_m,error_m
+-7,0,10,2,0,0,0,-60,2.2,0,4.430000000000001,SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE,assisted_manual,4.25,-0.1800000000000006
+-7,0,10,2,0,0,0,-60,2.8,0,5.52,SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE,assisted_manual,5.5,-0.019999999999999574
+-7,0,10,2,0,0,0,-60,3.5,0,7.05,SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE,assisted_manual,6.75,-0.2999999999999998
+-7,0,10,2,0,0,0,-60,4.2,0,8.360000000000001,SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE,assisted_manual,8.25,-0.11000000000000121
