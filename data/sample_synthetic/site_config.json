@@ -1,0 +1,191 @@
+{
+  "watermark": "SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE",
+  "provenance": "assisted_manual",
+  "mode": "synthetic",
+  "video": "synthetic_bus_stop.mp4",
+  "H_true": [
+    [
+      7.0,
+      15.0,
+      790.0
+    ],
+    [
+      -0.82,
+      -21.0,
+      452.0
+    ],
+    [
+      0.0,
+      0.018,
+      1.0
+    ]
+  ],
+  "control_points": [
+    {
+      "id": 1,
+      "pixel_xy": [
+        0.0,
+        739.9103139013453
+      ],
+      "world_xy": [
+        -100,
+        -6
+      ],
+      "split": "fit"
+    },
+    {
+      "id": 2,
+      "pixel_xy": [
+        1255.6053811659192,
+        592.8251121076232
+      ],
+      "world_xy": [
+        60,
+        -6
+      ],
+      "split": "fit"
+    },
+    {
+      "id": 3,
+      "pixel_xy": [
+        1147.746243739566,
+        143.40567612687815
+      ],
+      "world_xy": [
+        60,
+        11
+      ],
+      "split": "fit"
+    },
+    {
+      "id": 4,
+      "pixel_xy": [
+        212.85475792988314,
+        252.92153589315527
+      ],
+      "world_xy": [
+        -100,
+        11
+      ],
+      "split": "fit"
+    },
+    {
+      "id": 5,
+      "pixel_xy": [
+        188.0,
+        522.52
+      ],
+      "world_xy": [
+        -85.86,
+        -0.08
+      ],
+      "split": "val"
+    },
+    {
+      "id": 6,
+      "pixel_xy": [
+        1084.0,
+        417.56
+      ],
+      "world_xy": [
+        41.88,
+        0.06
+      ],
+      "split": "val"
+    },
+    {
+      "id": 7,
+      "pixel_xy": [
+        1043.5168738898758,
+        241.74067495559504
+      ],
+      "world_xy": [
+        40.09,
+        7.1
+      ],
+      "split": "val"
+    },
+    {
+      "id": 8,
+      "pixel_xy": [
+        266.42984014209594,
+        332.77087033747785
+      ],
+      "world_xy": [
+        -85.15,
+        7.02
+      ],
+      "split": "val"
+    }
+  ],
+  "bounds": [
+    -100,
+    60,
+    -6,
+    11
+  ],
+  "road_width_m": 7.0,
+  "crossing": [
+    0.0,
+    0.0
+  ],
+  "reference_lines_x": [
+    -20.0,
+    -6.0
+  ],
+  "posted_limit_kmh": 60.0,
+  "grade_pct": 0.0,
+  "driver_to_bumper_m": 2.0,
+  "directions": [
+    1
+  ],
+  "approach_y_m": {
+    "1": 2.66,
+    "-1": 5.6
+  },
+  "mode_b_curb": false,
+  "mode_b_offset_m": -1.85,
+  "zones": {
+    "approach_zone": [
+      -65,
+      -40
+    ],
+    "conflict_zone": [
+      -20,
+      -6
+    ],
+    "exit_zone": [
+      5,
+      23
+    ]
+  },
+  "overtaking_track_ids": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+  ],
+  "candidates": {
+    "Baseline": {
+      "shift_m": 0,
+      "recess_m": 0,
+      "target_kmh": null
+    },
+    "Candidate_1_Sign_And_Farside_Stop": {
+      "shift_m": 26,
+      "recess_m": 0,
+      "target_kmh": null
+    },
+    "Candidate_2_Calming_Only": {
+      "shift_m": 0,
+      "recess_m": 0,
+      "target_kmh": 30
+    },
+    "Candidate_3_Integrated_Bay_And_Calming": {
+      "shift_m": 26,
+      "recess_m": 3,
+      "target_kmh": 30
+    }
+  }
+}
