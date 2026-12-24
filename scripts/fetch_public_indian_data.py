@@ -1,111 +1,196 @@
-"""Inspect both pinned records, then verify and cache the first-priority Chennai files."""
+"""Pinned Zenodo downloads. Large objects are read only by explicitly bounded ranges."""
 
 from datetime import datetime, timezone
-import hashlib
-import json
+import hashlib, io, json, sys, zipfile
 from pathlib import Path
-import sys
-from urllib.error import HTTPError, URLError
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src import ROOT, PUBLIC, write_json, read_json
+from src import ROOT, read_json, write_json, PUBLIC
 
 DATA = ROOT / "data/public_indian_benchmark"
-RECORDS = (18341896, 17745348)
+RAW = DATA / "raw"
+MAN = DATA / "dataset_manifest.json"
+IDS = [18341896, 20398272, 21343860, 16946653, 17745348, 20398273]
+LIMIT = 350_000_000
+DEL_BYTES = 40_000_000
 
 
-def inspect_record(rid):
-    with urlopen(f"https://zenodo.org/api/records/{rid}", timeout=45) as response:
-        record = json.load(response)
-        print(rid, response.status)
-    meta = record["metadata"]
-    print(meta["title"], meta["license"]["id"], meta["access_right"])
-    for item in record["files"]:
-        print(item["key"], item["size"])
-    return record
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def bounded(url, start, end, total):
+    if (
+        not 0 <= start < end <= total
+        or end - start > LIMIT
+        or not url.startswith("https://zenodo.org/")
+    ):
+        raise ValueError("Invalid size or URL")
+    partial = (start, end) != (0, total)
+    headers = {"Range": f"bytes={start}-{end - 1}"} if partial else {}
+    with urlopen(Request(url, headers=headers), timeout=90) as response:
+        if partial and (
+            response.status != 206
+            or response.headers.get("Content-Range") != f"bytes {start}-{end - 1}/{total}"
+        ):
+            raise ValueError(f"HTTP {response.status} range not honoured. Skipping {total} bytes")
+        data = response.read(end - start + 1)
+        if len(data) != end - start:
+            raise ValueError(f"Received {len(data)} bytes. Expected {end - start}")
+        return data
+
+
+class RemoteZip(io.RawIOBase):
+    """Read ZIP directory and selected workbooks without transferring video payloads."""
+
+    def __init__(self, item):
+        self.url = item["links"]["self"]
+        self.size = item["size"]
+        self.pos = self.used = 0
+
+    def seek(self, n, whence=0):
+        self.pos = [0, self.pos, self.size][whence] + n
+        return self.pos
+
+    def tell(self):
+        return self.pos
+
+    def seekable(self):
+        return True
+
+    def read(self, size=-1):
+        end = self.size if size < 0 else min(self.pos + size, self.size)
+        if end == self.pos:
+            return b""
+        self.used += end - self.pos
+        if self.used > 40_000_000:
+            raise ValueError("ZIP inspection budget exceeded")
+        b = bounded(self.url, self.pos, end, self.size)
+        self.pos = end
+        return b
 
 
 def fetch():
-    records = []
-    for rid in RECORDS:
+    RAW.mkdir(parents=True, exist_ok=True)
+    state = read_json(MAN) if MAN.exists() else {"watermark": PUBLIC, "files": []}
+    state.pop("records_checked", None)
+    state.setdefault("sources", {})
+    state.setdefault("issues", [])
+    seen = set()
+
+    def issue(key, error):
+        print(key, error, flush=True)
+        state["issues"].append(dict(time=now(), source=str(key), reason=str(error)))
+        write_json(MAN, state)
+
+    for rid in IDS:
+        url = f"https://zenodo.org/api/records/{rid}"
         try:
-            records.append(inspect_record(rid))
-        except (URLError, TimeoutError) as e:
-            print(f"Record {rid}: {e}", file=sys.stderr)
-    if not records or int(records[0]["id"]) != RECORDS[0]:
-        raise SystemExit("Chennai source unavailable. No benchmark generated.")
-    r = records[0]
-    meta = r["metadata"]
-    if meta["license"]["id"] != "cc-by-4.0" or meta["access_right"] != "open":
-        raise SystemExit("Check source permissions")
-    common = dict(title=meta["title"], doi=r["doi"], license=meta["license"]["id"])
-    manifest = dict(
-        common,
-        watermark=PUBLIC,
-        creators=meta["creators"],
-        files=[],
-        records_checked=[
-            dict(
-                doi=t["doi"],
-                license=t["metadata"]["license"]["id"],
-                files={f["key"]: f["size"] for f in t["files"]},
-            )
-            for t in records
-        ],
-    )
-    raw = DATA / "raw"
-    raw.mkdir(parents=True, exist_ok=True)
-    previous = DATA / "dataset_manifest.json"
-    known = {i["filename"]: i for i in read_json(previous)["files"]} if previous.exists() else {}
-    if sum(f["size"] for f in r["files"]) > 150_000_000:
-        raise SystemExit("Record size changed, review files before downloading")
-    for f in sorted(r["files"], key=lambda f: f["key"]):
-        name = f["key"]
-        if Path(name).name != name or not name.endswith((".xlsx", ".pdf")):
-            raise ValueError("Unexpected filename")
-        dest = raw / name
-        url = f["links"]["self"]
-        if not url.startswith("https://zenodo.org/"):
-            raise ValueError("Unexpected file URL")
-        if dest.exists():
-            content = dest.read_bytes()
-            stamp = known.get(name, {}).get(
-                "download_timestamp",
-                datetime.fromtimestamp(dest.stat().st_mtime, timezone.utc).isoformat(),
-            )
-        else:
-            with urlopen(url, timeout=90) as response:
-                content = response.read(f["size"] + 1)
-            stamp = datetime.now(timezone.utc).isoformat()
-        if (
-            len(content) != f["size"]
-            or "md5:" + hashlib.md5(content, usedforsecurity=False).hexdigest() != f["checksum"]
-        ):
-            raise ValueError(f"Size or provider checksum mismatch for {name}")
-        sha = hashlib.sha256(content).hexdigest()
-        if name in known and sha != known[name]["sha256"]:
-            raise ValueError("SHA-256 differs from recorded copy")
-        if not dest.exists():
-            dest.write_bytes(content)
-        manifest["files"].append(
-            dict(
+            with urlopen(url, timeout=45) as resp:
+                r = json.load(resp)
+                state.setdefault("api", {})[str(rid)] = dict(
+                    url=url, status=resp.status, resolved=r["doi"]
+                )
+            n = int(r["id"])
+            if n in seen:
+                continue
+            seen.add(n)
+            m = r["metadata"]
+            common = dict(title=m["title"], doi=r["doi"], license=m["license"]["id"])
+            if n == 18341896:
+                state.update(common, creators=m["creators"])
+            src = state["sources"].setdefault(str(n), {"files": []})
+            src.update(
                 common,
-                filename=name,
-                file_size_mb=len(content) / 1e6,
-                size_bytes=len(content),
-                sha256=sha,
-                download_timestamp=stamp,
-                source_url=url,
-                zenodo_checksum=f["checksum"],
+                creators=m["creators"],
+                url=url,
+                listed={i["key"]: i["size"] for i in r["files"]},
             )
-        )
-        print("Verified", name, sha)
-    write_json(previous, manifest)
+            print(n, common, src["listed"], flush=True)
+            if m["access_right"] != "open" or common["license"] != "cc-by-4.0":
+                raise ValueError("Unverified access or licence")
+            files = state["files"] if n == 18341896 else src["files"]
+
+            def save(name, item, loader, kind):
+                if Path(name).name != name:
+                    raise ValueError(name)
+                path = RAW / name
+                old = next((v for v in files if v["filename"] == name), None)
+                cached = old and path.is_file()
+                buf = path.read_bytes() if cached else loader()
+                sha = hashlib.sha256(buf).hexdigest()
+                if old and sha != old["sha256"]:
+                    raise ValueError(f"SHA-256 mismatch {name}")
+                if kind == "full" and (
+                    len(buf) != item["size"]
+                    or "md5:" + hashlib.md5(buf, usedforsecurity=False).hexdigest()
+                    != item["checksum"]
+                ):
+                    raise ValueError("Zenodo size or checksum mismatch")
+                if not cached:
+                    path.write_bytes(buf)
+                entry = dict(
+                    common,
+                    filename=name,
+                    file_size_mb=len(buf) / 1e6,
+                    size_bytes=len(buf),
+                    sha256=sha,
+                    source_url=item["links"]["self"],
+                    download_timestamp=old["download_timestamp"] if cached else now(),
+                    scope=kind,
+                    zenodo_checksum=item["checksum"],
+                )
+                if old:
+                    files.remove(old)
+                files.append(entry)
+                files.sort(key=lambda x: x["filename"].lower())
+                print("Verified", name, len(buf), flush=True)
+                write_json(MAN, state)
+
+            for item in r["files"]:
+                name = item["key"]
+                size = item["size"]
+                try:
+                    if n == 17745348 and name.endswith(".csv"):
+                        src["skipped_full"] = (
+                            f"{size} bytes exceeds both 200 MB and 350 MB. HTTP 206 prefix only."
+                        )
+                        save(
+                            "del2_prefix.csv",
+                            item,
+                            lambda: bounded(item["links"]["self"], 0, DEL_BYTES, size),
+                            f"bytes 0-{DEL_BYTES - 1} of {size}",
+                        )
+                    elif n == 20398273:
+                        src["skipped_full"] = (
+                            "Archives over 350 MB. Only ZIP directory and selected spreadsheet members requested."
+                        )
+                        reader = RemoteZip(item)
+                        with zipfile.ZipFile(reader) as z:
+                            src.setdefault("members", {})[name] = {
+                                v.filename: v.file_size for v in z.infolist()
+                            }
+                            for v in z.infolist():
+                                if v.filename.lower().endswith(".mp4"):
+                                    print("Skipped video", v.filename, v.file_size, flush=True)
+                                if v.filename.endswith(".xlsx") and v.file_size < 20_000_000:
+                                    save(Path(v.filename).name, item, lambda: z.read(v), v.filename)
+                    elif size > LIMIT:
+                        issue(name, f"Skipped {size} bytes, limit {LIMIT}")
+                    elif n != 17745348 or name.endswith(".txt"):
+                        save(
+                            name,
+                            item,
+                            lambda: bounded(item["links"]["self"], 0, size, size),
+                            "full",
+                        )
+                except Exception as e:
+                    issue(name, e)
+        except Exception as e:
+            issue(url, e)
+        write_json(MAN, state)
 
 
 if __name__ == "__main__":
-    try:
-        fetch()
-    except (HTTPError, URLError, TimeoutError) as e:
-        raise SystemExit(f"Zenodo download failed: {e} {getattr(e, 'url', '')}")
+    fetch()

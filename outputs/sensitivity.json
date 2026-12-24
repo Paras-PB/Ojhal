@@ -1,0 +1,150 @@
+{
+  "watermark": "SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE",
+  "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+  "rows": [
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.25,
+      "speed_kmh": 25,
+      "d_available_m": 2.75,
+      "ssd_m": 27.19297831640679,
+      "margin_m": -24.44297831640679
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.25,
+      "speed_kmh": 30,
+      "d_available_m": 2.75,
+      "ssd_m": 34.991222108959114,
+      "margin_m": -32.241222108959114
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.25,
+      "speed_kmh": 40,
+      "d_available_m": 2.75,
+      "ssd_m": 52.94735782333471,
+      "margin_m": -50.19735782333471
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.25,
+      "speed_kmh": 50,
+      "d_available_m": 2.75,
+      "ssd_m": 74.04969104340495,
+      "margin_m": -71.29969104340495
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.25,
+      "speed_kmh": 60,
+      "d_available_m": 2.75,
+      "ssd_m": 98.2982217691698,
+      "margin_m": -95.5482217691698
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.25,
+      "speed_kmh": 80,
+      "d_available_m": 2.75,
+      "ssd_m": 156.2338757377833,
+      "margin_m": -153.4838757377833
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.3,
+      "speed_kmh": 25,
+      "d_available_m": 2.75,
+      "ssd_m": 25.554333782190845,
+      "margin_m": -22.804333782190845
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.3,
+      "speed_kmh": 30,
+      "d_available_m": 2.75,
+      "ssd_m": 32.631573979688156,
+      "margin_m": -29.881573979688156
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.3,
+      "speed_kmh": 40,
+      "d_available_m": 2.75,
+      "ssd_m": 48.752427815741896,
+      "margin_m": -46.002427815741896
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.3,
+      "speed_kmh": 50,
+      "d_available_m": 2.75,
+      "ssd_m": 67.49511290654115,
+      "margin_m": -64.74511290654115
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.3,
+      "speed_kmh": 60,
+      "d_available_m": 2.75,
+      "ssd_m": 88.85962925208594,
+      "margin_m": -86.10962925208594
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.3,
+      "speed_kmh": 80,
+      "d_available_m": 2.75,
+      "ssd_m": 139.454155707412,
+      "margin_m": -136.704155707412
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.35,
+      "speed_kmh": 25,
+      "d_available_m": 2.75,
+      "ssd_m": 24.383873400608024,
+      "margin_m": -21.633873400608024
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.35,
+      "speed_kmh": 30,
+      "d_available_m": 2.75,
+      "ssd_m": 30.946111030208893,
+      "margin_m": -28.196111030208893
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.35,
+      "speed_kmh": 40,
+      "d_available_m": 2.75,
+      "ssd_m": 45.75604923888988,
+      "margin_m": -43.00604923888988
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.35,
+      "speed_kmh": 50,
+      "d_available_m": 2.75,
+      "ssd_m": 62.81327138020988,
+      "margin_m": -60.06327138020988
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.35,
+      "speed_kmh": 60,
+      "d_available_m": 2.75,
+      "ssd_m": 82.1177774541689,
+      "margin_m": -79.3677774541689
+    },
+    {
+      "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
+      "f": 0.35,
+      "speed_kmh": 80,
+      "d_available_m": 2.75,
+      "ssd_m": 127.46864140000396,
+      "margin_m": -124.71864140000396
+    }
+  ]
+}

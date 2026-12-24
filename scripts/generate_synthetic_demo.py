@@ -9,7 +9,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src import MARK, ROOT, write_json
 from src.geometry import make_oriented_rect, bus_polygon
-from src.stress_test import NAMES
+from src.stress_test import candidates
 
 OUT = ROOT / "data/sample_synthetic"
 H_true = np.array([[7.0, 15.0, 790.0], [-0.82, -21.0, 452.0], [0.0, 0.018, 1.0]])
@@ -132,14 +132,7 @@ def main():
         mode_b_offset_m=-1.85,
         zones=dict(approach_zone=[-65, -40], conflict_zone=[-20, -6], exit_zone=[5, 23]),
         overtaking_track_ids=[str(i) for i in range(4, 9)],
-        candidates={
-            name: dict(
-                shift_m=26 if i % 2 else 0,
-                recess_m=3 if i == 3 else 0,
-                target_kmh=30 if i > 1 else None,
-            )
-            for i, name in enumerate(NAMES)
-        },
+        candidates=candidates(),
     )
     write_json(OUT / "site_config.json", cfg)
     write_json(OUT / "bus_footprints.json", dict(META, bus=BUS, intervals_s=[[5.0, 15.0]]))

@@ -1,0 +1,379 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workbench · Ojhal</title><style>*{box-sizing:border-box}
+:root{--ink:#172234;--muted:#526175;--line:#d5dce4;--paper:#f4f6f8;--blue:#1b4acb;--red:#b23229;--green:#00735b;color:var(--ink);font:15px/1.55 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--paper)}
+.wrap{width:min(93%,1360px);margin:auto}
+.mast{background:white;border-bottom:1px solid var(--line)}
+.mast .wrap,.mast nav,.logo{display:flex;align-items:center}
+.logo{gap:10px;font-size:23px;letter-spacing:-1px}
+.mast nav{gap:26px;margin-left:52px}
+.mast a{padding:19px 0 16px;color:var(--muted);border-bottom:3px solid transparent;font-size:14px}
+.mast a[aria-current],.mast a:hover{border-color:var(--blue);color:var(--blue);text-decoration:none}
+a{color:var(--blue);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a,button,input,summary{touch-action:manipulation}
+:focus-visible{outline:3px solid #4e81ff;outline-offset:3px}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:1px solid var(--line);border-radius:6px;background:white;padding:8px 12px;font-weight:600}
+button:hover{background:#f1f5ff;color:var(--blue)}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{line-height:1.22;text-wrap:balance}
+h1{font-size:clamp(28px,3.5vw,44px);letter-spacing:-.045em}
+h2{font-size:22px;letter-spacing:-.03em}
+h3{font-size:16px;margin:18px 0 8px}
+p,li{max-width:87ch;margin:10px 0;color:#38495f}
+p a,small{overflow-wrap:anywhere}
+small,.muted,dt{font-size:13px;color:var(--muted)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.085em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.paper{margin:28px auto 56px;padding:clamp(18px,4.3vw,58px);max-width:1120px;background:white;border:1px solid var(--line);border-radius:9px;width:93%}
+.paper h2{margin:26px 0 12px}
+.paper>section{margin-top:28px;padding-top:6px;border-top:1px solid var(--line)}
+.paper aside,.source{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere;margin:12px 0 20px}
+.paper header>p{font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:15px 38px;padding:17px 0}
+.facts dd{font-weight:600;letter-spacing:-.035em;font-size:clamp(18px,2vw,26px)}
+.scroll{max-width:100%;overflow:auto;max-height:70vh;margin:16px 0}
+table{border-collapse:separate;border-spacing:0;font-size:14px;width:100%;line-height:1.4}
+th,td{text-align:right;padding:11px 10px;border-bottom:1px solid #e3e8ef;white-space:nowrap}
+th{font-size:12px;font-weight:600;background:#f2f5f9;color:#42536a;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left}
+tbody tr:hover,table tr:hover td{background:#f2f6ff}
+td{max-width:360px;white-space:normal;overflow-wrap:anywhere;min-width:62px}
+td:first-child{min-width:110px}
+td[data-status]{font-size:12px;color:#874016}
+img,video{max-width:100%;height:auto;display:block;margin:16px auto}
+details{border-top:1px solid var(--line);padding:0 1px}
+summary{display:flex;justify-content:space-between;align-items:center;gap:15px;list-style:none;font-size:15px;font-weight:600;padding:15px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:20px;line-height:1;color:var(--muted)}
+details[open]>summary:after{content:"−"}
+details[open]{padding-bottom:14px}
+summary:hover,details[open]>summary{color:var(--blue)}
+.actions{display:flex;gap:9px 24px;flex-wrap:wrap;margin:15px 0;font-size:14px}
+@media(max-width:650px){
+.mast .wrap{justify-content:space-between}.mast nav{margin:0;gap:14px}.mast a{font-size:13px;padding:15px 0 12px}
+.logo{gap:5px;font-size:19px}.logo svg{width:24px;height:24px}
+.paper{width:100%;border:none;border-radius:0;margin-top:0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+th,td{padding:9px 7px;font-size:12px}
+}
+@media print{
+body{background:white}.mast nav,button,.actions{display:none!important}.paper{width:100%;padding:0;border:0}
+details::details-content{display:block;content-visibility:visible}.scroll{overflow:visible;max-height:none}tr,img{break-inside:avoid}th,td{padding:4px;font-size:9px;white-space:normal;min-width:0!important}
+}
+#sites{display:flex;overflow:auto;gap:23px;scrollbar-width:thin}
+#sites button{flex:none;padding:16px 0 12px;font-size:14px;border:none;color:var(--muted);background:none;border-bottom:2px solid transparent;border-radius:0}
+#sites button.active,#sites button:hover{color:var(--blue);border-color:var(--blue)}
+#sites button:focus-visible{outline-offset:-3px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start;margin:16px 0}
+.board,aside,#check{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+#bar,.row,.status,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#bar{padding:15px 20px;flex-wrap:wrap}
+#title{font-size:21px}
+#bar small{display:block;margin-top:2px}
+#scene{width:100%;display:block;background:#162134;touch-action:none;cursor:grab}#scene:active{cursor:grabbing}
+.legend{background:#162134;justify-content:flex-start;gap:8px 22px;flex-wrap:wrap;color:#d5dfef;font-size:12px;padding:0 18px 14px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:10px;height:10px;background:#ffc052;border-radius:2px}
+.legend .dot{background:#6de1fb;border-radius:50%}
+.legend .ray{background:#61efbc;height:2px;width:16px}
+.legend .shade{background:repeating-linear-gradient(135deg,#eb736c 0 2px,#783f4b 2px 5px)}
+.stats{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:6px;padding:18px 20px}
+.stats span{font-size:13px;color:var(--muted)}
+.stats b{display:block;font-weight:600;font-size:clamp(21px,2vw,30px);line-height:1.4;letter-spacing:-.04em}
+.stats em{font-size:14px;font-weight:400;font-style:normal;letter-spacing:0;margin-left:4px;color:var(--muted)}
+.status{border-top:1px solid #e3e7ee;flex-wrap:wrap;padding:13px 20px;font-size:14px}
+#stopping{display:inline-block;color:var(--muted);font-weight:650}
+#stopping.bad,#margin.bad{color:var(--red)}
+#stopping.clear,#margin.clear{color:var(--green)}
+#detail{font-size:13px;color:var(--muted);padding:0 20px 14px}
+#posted{font-size:13px;color:var(--muted)}
+aside{padding:18px 20px}
+aside h2,#check h2{font-size:18px}
+#reset{background:none;border:0;color:var(--blue);font-size:13px;padding:3px}
+aside h3{font-size:13px;font-weight:600;letter-spacing:0;margin:16px 0 7px}
+.segment{display:flex;background:#edf1f6;border-radius:6px;padding:3px}
+.segment button{flex:1;border:0;font-size:13px;white-space:nowrap;padding:7px 5px;background:none;font-weight:500}
+.segment button.active{background:white;color:var(--blue);box-shadow:0 1px 3px #142c5230;font-weight:650}
+#traffic{gap:8px}
+#traffic button{flex:1;font-size:13px;padding:7px 2px}
+.controls{margin-top:17px;border-top:1px solid #e2e7ef;padding-top:4px}
+label{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:9px}
+output{font-weight:600}
+input[type=range]{display:block;width:100%;height:26px;margin:1px 0;background:transparent;appearance:none;cursor:pointer;accent-color:var(--blue)}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:6px;background:linear-gradient(to right,var(--blue) var(--fill),#e1e6ee var(--fill))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;margin-top:-5.5px;background:white;border:2px solid var(--blue);border-radius:50%;box-shadow:0 1px 3px #1113}
+input[type=range]::-moz-range-track{height:4px;background:#dce1eb}input[type=range]::-moz-range-progress{background:var(--blue);height:4px}
+#run{background:var(--blue);border-color:var(--blue);color:white;width:100%;margin-top:12px;font-size:14px;padding:11px}
+#run:hover{background:#113aaf}
+#warning{background:#fff3d1;color:#7d4802;padding:9px 17px;font-size:12px;font-weight:650}
+#speedNote{display:block;line-height:1.4;font-size:12px;margin-top:6px}
+#check{padding:18px 20px;margin-top:16px}
+#tiles{display:grid;grid-template-columns:68px repeat(8,1fr);gap:4px;align-items:center;font-size:12px;margin:14px 0;text-align:center}
+#tiles button{background:#e7ecf3;border:1px solid transparent;padding:8px 0;border-radius:4px;font-size:13px}
+#tiles button.bad{color:#982b24;background:#fde1df}
+#tiles button.clear{color:#09614b;background:#d6f5eb}
+#tiles button.unknown{color:#754601;background:#fff0c6}
+#tiles button[aria-pressed=true],#tiles button:hover{border-color:currentColor}
+#summary,#rowDetail{font-size:13px}
+footer{margin:10px 0 25px;font-size:14px}
+footer summary{font-size:14px;color:var(--muted)}
+#stamp{overflow-wrap:anywhere}
+@media(max-width:1030px){.layout{grid-template-columns:minmax(0,1fr) 282px;gap:12px}aside{padding:14px}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){
+.layout{display:flex;flex-direction:column}.layout>*{width:100%}
+#sites{gap:18px}#bar{padding:12px 14px}#bar>small{display:none}
+.stats{padding:12px 14px}.status{padding:10px 14px;gap:4px}#detail{padding:0 14px 10px}
+.legend{padding:5px 12px 10px;gap:5px 12px;font-size:11px}
+#check{padding:13px}#tiles{grid-template-columns:44px repeat(8,1fr);gap:2px}
+#tiles button{padding:9px 0;font-size:12px}.stats span{font-size:12px}
+}</style></head><body>
+<header class="mast"><div class="wrap"><b class="logo"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30">
+<path fill="#214fda" d="M0 0h32v32H0z"/>
+<path d="M4 25 16 6M16 26 28 7" stroke="white" stroke-width="4"/>
+<path d="M10 26 23 5" stroke="white" stroke-width="1.5" stroke-dasharray="4 4"/></svg>Ojhal</b>
+<nav aria-label="Project"><a href="ojhal_interactive_workbench.html" aria-current="page">Workbench</a><a href="ojhal_master_report.html">Evidence</a><a href="ojhal_real_indian_demo.mp4">Replay</a></nav></div></header>
+<main class="wrap">
+<nav id="sites" aria-label="Site presets"></nav>
+<div class="layout">
+<div id="analysis">
+<section class="board">
+<div id="bar"><div><h1 id="title"></h1><small id="domain"></small></div><small>Drag the bus to reposition the stop</small></div>
+<canvas width="1600" height="690" id="scene" aria-label="Road plan. Use the stop position sliders as an alternative to dragging."></canvas>
+<div class="legend"><span><i></i>Bus</span><span><i class="dot"></i>Pedestrian</span><span><i class="ray"></i>Clear sightline</span><span><i class="shade"></i>Occluded</span></div>
+<div id="warning" hidden>PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2</div>
+<div class="stats">
+<div><span>Stopping margin</span><b><strong id="margin"></strong><em>m</em></b></div>
+<div><span>Reveal distance</span><b><strong id="distance"></strong><em>m</em></b></div>
+<div><span id="ssdTitle">Continuous SSD</span><b><strong id="ssd"></strong><em>m</em></b></div>
+<div><span>Reference speed</span><b><strong id="referenceSpeed"></strong><em>km/h</em></b></div>
+</div>
+<div class="status" aria-live="polite"><b id="stopping"></b><span id="posted"></span></div><div id="detail"></div>
+</section>
+<section id="check" hidden tabindex="-1"><h2 id="headline"></h2><p id="summary"></p><div id="tiles"></div><div id="rowDetail" aria-live="polite"></div></section>
+</div>
+<aside><div class="row"><h2>Scenario</h2><button id="reset">Reset site</button></div>
+<h3>Pedestrian position</h3><div class="segment" id="modes"><button title="Mode A · Fixed crossing">Crossing</button><button title="Mode B · One metre past the bus">Bus front</button><button title="Candidate 4 · Recessed bay, calming and guardrail">Rail end</button></div>
+<h3>Traffic</h3><div class="row" id="traffic"><button id="stack" title="Toggle one or two buses"></button><button id="direction" title="Reverse the approach"></button></div>
+<div class="controls">
+<label for="dx">Along road <output id="dxVal"></output></label><input type="range" min="-30" max="30" step=".25" id="dx">
+<label for="dy">Lateral offset <output id="dyVal"></output></label><input type="range" min="-3.5" max="0" step=".1" id="dy">
+</div><div class="controls">
+<label for="speed">Approach speed <output id="speedVal"></output></label><input type="range" min="20" max="80" step=".1" id="speed">
+<label for="limit">Assumed limit <output id="limitVal"></output></label><input type="range" min="30" max="80" id="limit">
+<label for="f">Friction sensitivity <output id="fVal"></output></label><input type="range" min=".25" max=".35" step=".01" id="f">
+</div><small id="speedNote"></small><button id="run">Check 24 scenarios</button>
+</aside></div>
+
+<footer><details><summary>Source and model assumptions</summary><p id="stamp"></p>
+<p>Vehicle paths inform the presets. Pedestrian positions, posted limits and design changes are scenarios. Map sites need local speed surveys. The street plan expands the lateral scale and compresses the road length. The hatched area marks positions where the bus blocks a view of the pedestrian.</p>
+<p>Mode A fixes the crossing. Mode B places the pedestrian 1 m beyond the bus nose. Rail end loads Candidate 4 with a recessed bay, calming capped at 30 km/h and a fixed 20 m guardrail. The check tests the rail end and gaps left when a bus stops short. Switching back to Crossing or Bus front keeps the edited position and speed. Reset site restores the starting layout.</p>
+<p>On a straight, level approach the model samples every 0.25 m with the driver 2 m behind the bumper. Stopping sight distance (SSD) assumes a 2.5 s reaction, friction 0.35 and gravity 9.81 m/s². The IRC:73-2023 Table 5.2 design comparison is separate. Reference speed (V_ref) is the speed at which stopping distance equals reveal distance.</p>
+<p>Maps © OpenStreetMap contributors, ODbL 1.0. All layouts require engineering review.</p></details></footer></main>
+<script>
+"use strict";
+// SI throughout. Axis-aligned bus rectangles and straight approaches for the workbench.
+const gravity=9.81,reaction=2.5,reference=.35,eyeSetback=2,step=.25;
+function stopping(v,f=reference){return reaction*v+v*v/(2*gravity*f)}
+function inverse(d,f=reference){
+  const a=gravity*f;return d<=0?0:3.6*(Math.sqrt((a*reaction)**2+2*a*d)-a*reaction)
+}
+function hit(x,y,u,v,b){
+  let lo=0,hi=1;
+  for(const [p,q,min,max] of [[x,u,b.x-b.l/2,b.x+b.l/2],[y,v,b.y-b.w/2,b.y+b.w/2]]){
+    if(Math.abs(q-p)<1e-12){if(p<min-1e-9||p>max+1e-9)return false;continue}
+    const s=(min-p)/(q-p),t=(max-p)/(q-p);
+    lo=Math.max(lo,Math.min(s,t));hi=Math.min(hi,Math.max(s,t));
+    if(lo>hi+1e-10)return false
+  }
+  return true
+}
+function evaluate(p,off=0,enc=0,mode=p.mode,double=p.double){
+  const bus={x:p.x+p.dx+off,y:p.y+p.dy+enc,l:p.length,w:p.width},boxes=[bus];
+  if(double)boxes.push({...bus,x:bus.x-bus.l-1.5});
+  const rail=p.x+p.dx+p.length/2,front=bus.x+bus.l/2;
+  let tx=mode==="A"?p.crossing:front+1,ty=mode==="A"?0:bus.y+bus.w/2+p.offset;
+  const redirected=mode==="B"&&p.rail&&tx>=rail&&tx<rail+20;
+  if(redirected)tx=rail+20;
+  const [x0,x1,y0,y1]=p.bounds,dir=p.dir,lane=dir===1?p.lane:.75*p.road;
+  const extent=dir*(tx-(dir===1?x0:x1)),v=p.speed/3.6,ssd=stopping(v,p.f);
+  const eps=p.ed+(reaction+v/(gravity*p.f))*p.ev;
+  const blocked=(x,y=lane)=>boxes.some(b=>hit(x,y,tx,ty,b));
+  const pruned=extent<=0||tx<x0||tx>x1||ty<y0||ty>y1||boxes.some(b=>
+    b.x-b.l/2<x0||b.x+b.l/2>x1||b.y-b.w/2<y0||b.y+b.w/2>y1||b.y+b.w/2>=.75*p.road);
+  let d=0,bound=false,state="INDETERMINATE",hidden=false;
+  if(!pruned)for(let i=0;;i++){
+    const s=Math.min(extent,i*step);
+    if(blocked(tx-dir*(s+eyeSetback))){hidden=i===0;break}
+    d=s;if(s===extent){bound=true;break}
+  }
+  const margin=d-ssd;
+  if(!pruned)state=bound?(margin>=eps?"NO_DEFICIT":"INDETERMINATE_FOV_LIMITED"):
+    hidden||margin < -eps?"DEFICIT":margin>eps?"NO_DEFICIT":"INDETERMINATE";
+  return {d,bound,margin,eps,ssd,ref:inverse(d,p.f),state,tx,ty,boxes,blocked,lane,rail,redirected,pruned,extent}
+}
+function matrix(p){
+  let rows=[];
+  for(const off of [-15,0,15])for(const enc of [0,1])for(const mode of ["A","B"])for(const twice of [false,true]){
+    const s=evaluate(p,off,enc,mode,twice);
+    rows.push({off,enc,mode,twice,state:s.pruned?"PRUNED":s.state,margin:s.margin,bound:s.bound})
+  }
+  return rows
+}
+
+const presets=[{"name": "Chennai", "stamp": "PUBLIC INDIAN MIXED-TRAFFIC TRAJECTORY BENCHMARK (URBAN/UAV DOMAIN TRANSFER TEST - NOT RURAL TWO-LANE FIELD SITE) \u00b7 10.5281/zenodo.18341896 \u00b7 Chennai, six-lane urban arterial", "domain": "Six-lane urban arterial \u00b7 Reconstructed trajectories", "x": 186.3946, "y": 0.5545422988808606, "length": 12.18, "width": 2.56, "road": 11.998838903056049, "lane": 6.308668462847033, "crossing": 193.4846, "speed": 44.67331664552937, "offset": -1.28, "bounds": [1.8230687609690723, 244.83062489550866, -3.76540377173616, 11.233435131319888], "ed": 0.12459725194617526, "ev": 0.11464180130941483, "shift": 26, "limit": null}, {"name": "DEL2 \u00b7 NCR", "stamp": "DOI 10.5281/zenodo.17745348 | DEL2, National Capital Region, India | urban three-lane UAV midblock | bounded sample, not rural field evidence", "domain": "Urban midblock \u00b7 UAV sample", "x": -36.02, "y": 4.27, "length": 12.5, "width": 4.0, "road": 16.22, "lane": 10.827777766677878, "crossing": -28.770000000000003, "speed": 10.466095294117647, "offset": -2.0, "bounds": [-107.19, 71.02, -3.0, 19.22], "ed": 0.005180976291329809, "ev": 0.002618577290395668, "shift": 26.0, "limit": null}, {"name": "NH-65 \u00b7 Sangareddy", "stamp": "DOI 10.5281/zenodo.20398272 (v2 10.5281/zenodo.21343860, v1 10.5281/zenodo.20398273) | NH-65 Sangareddy, Telangana | highway work zone UAV, not village bus-stop evidence", "domain": "Highway work zone \u00b7 Speed from UAV tracks", "x": -6.71, "y": 0.1, "length": 8.42, "width": 3.28, "road": 7.0, "lane": 3.1, "crossing": 0.0, "speed": 34.160788202898615, "offset": -1.64, "bounds": [-130.0, 110.0, -8.0, 11.0], "ed": 0.0, "ev": 0.39911597972522783, "shift": 26.0, "limit": null}, {"name": "Neikkaranpatti", "stamp": "REAL OSM RURAL VILLAGE GEOMETRY + PARAMETRIC OPERATING-SPEED SWEEP (LOCAL CAMERA SPEED SURVEY REQUIRED BEFORE CONSTRUCTION) | Tamil Nadu, India | Neikkaranpatti SH95 two-lane way 307444283 / node 3120621130 | \u00a9 OpenStreetMap contributors, ODbL 1.0", "domain": "Mapped two-lane road \u00b7 Tamil Nadu \u00b7 Assumed speed", "x": -12.359123803677448, "y": 0.1, "length": 11.0, "width": 2.5, "road": 7.0, "lane": 2.66, "crossing": 0.0, "speed": 50, "offset": -1.25, "bounds": [-130.0, 110.0, -8.0, 11.0], "ed": 0.0, "ev": 0.0, "shift": 30.0, "limit": null}, {"name": "Thoppur", "stamp": "REAL OSM RURAL VILLAGE GEOMETRY + PARAMETRIC OPERATING-SPEED SWEEP (LOCAL CAMERA SPEED SURVEY REQUIRED BEFORE CONSTRUCTION) | Tamil Nadu, India | Thoppur SH95 two-lane way 307444283 / node 3120674422 | \u00a9 OpenStreetMap contributors, ODbL 1.0", "domain": "Mapped two-lane road \u00b7 Tamil Nadu \u00b7 Assumed speed", "x": -15.246090682308932, "y": 0.1, "length": 11.0, "width": 2.5, "road": 7.0, "lane": 2.66, "crossing": 0.0, "speed": 50, "offset": -1.25, "bounds": [-130.0, 110.0, -8.0, 11.0], "ed": 0.0, "ev": 0.0, "shift": 30.0, "limit": null}, {"name": "Manamedu", "stamp": "REAL OSM RURAL VILLAGE GEOMETRY + PARAMETRIC OPERATING-SPEED SWEEP (LOCAL CAMERA SPEED SURVEY REQUIRED BEFORE CONSTRUCTION) | Tamil Nadu, India | Manamedu NH381B two-lane way 22837158 / node 5338398529 | \u00a9 OpenStreetMap contributors, ODbL 1.0", "domain": "Mapped two-lane road \u00b7 Tamil Nadu \u00b7 Assumed speed", "x": -7.39586150588093, "y": 0.1, "length": 11.0, "width": 2.5, "road": 7.0, "lane": 2.66, "crossing": 0.0, "speed": 50, "offset": -1.25, "bounds": [-130.0, 110.0, -8.0, 11.0], "ed": 0.0, "ev": 0.0, "shift": 25.39586150588093, "limit": null}, {"name": "Synthetic", "stamp": "SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE", "domain": "Synthetic verification \u00b7 No field observations", "x": -8.0, "y": 0.1, "length": 11.0, "width": 2.5, "road": 7.0, "lane": 2.66, "crossing": 0.0, "speed": 50, "offset": -1.85, "bounds": [-100, 60, -6, 11], "ed": 0.1457743386124966, "ev": 4.427035989351679e-07, "shift": 26, "limit": 60}];
+const $=k=>document.getElementById(k),canvas=$("scene"),ctx=canvas.getContext("2d");
+let p,index=0,view,drag,frame;
+const fields=["dx","dy","speed","limit","f"];
+const fixed=n=>n.toFixed(2), clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+function load(i){
+  index=i;p={...presets[i],dx:0,dy:0,limit:presets[i].limit||60,f:.35,mode:"A",rail:false,dir:1,double:false};
+  $("stamp").textContent=p.stamp;$("domain").textContent=p.domain;
+  [...$("sites").children].forEach((b,j)=>b.setAttribute("aria-pressed",b.classList.toggle("active",i===j)));
+  refresh()
+}
+presets.forEach((site,i)=>{let b=document.createElement("button");b.textContent=site.name;b.onclick=()=>load(i);$("sites").append(b)});
+$("reset").onclick=()=>load(index);
+$("stack").onclick=()=>{p.double=!p.double;refresh()};
+$("direction").onclick=()=>{p.dir=-p.dir;refresh()};
+[...$("modes").children].forEach((b,i)=>b.onclick=()=>{
+  p.mode=i?"B":"A";p.rail=i===2;
+  if(p.rail){p.dx=clamp(p.shift,-30,30);p.dy=-3;p.speed=Math.min(30,p.speed)}
+  refresh()
+});
+fields.forEach(k=>$(k).oninput=e=>{p[k]=Number(e.target.value);refresh()});
+function refresh(){
+  $("title").textContent=p.name;
+  $("stack").textContent=p.double?"Double bus":"Single bus";$("direction").textContent=p.dir>0?"Travel +X →":"Travel −X ←";
+  [...$("modes").children].forEach((b,j)=>b.setAttribute("aria-pressed",b.classList.toggle("active",j===(p.rail?2:p.mode==="B"?1:0))));
+  fields.forEach(k=>{const input=$(k);input.value=p[k];input.style.setProperty("--fill",100*(input.value-input.min)/(input.max-input.min)+"%");
+    $(k+"Val").textContent=(k==="f"?fixed(p[k]):Number(fixed(p[k])))+({speed:" km/h",limit:" km/h",dx:" m",dy:" m",f:""})[k]});
+  $("warning").hidden=p.f===.35;
+  $("speedNote").textContent=(p.speed<20?"Measured V85 below slider range. Move to test 20–80 km/h. ":"")+
+    (p.rail?"Candidate 4 · 20 m rail. Reset site to restore the original layout.":"");
+  $("check").hidden=true;$("summary").textContent="Run a check for the current position, speed, friction and direction.";
+  $("tiles").replaceChildren();$("rowDetail").textContent="";
+  cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)
+}
+function draw(){
+  const r=evaluate(p),a=ctx;
+  const minX=p.crossing-72,maxX=p.crossing+72,scale=1480/(maxX-minX),sy=445/(p.road+10);
+  const X=x=>60+(x-minX)*scale,Y=y=>560-(y+6)*sy;
+  view={scale,sy,bx:X(r.boxes[0].x),by:Y(r.boxes[0].y)};
+  function line(x,y,u,v,c,w=3,dash=[]){a.strokeStyle=c;a.lineWidth=w;a.setLineDash(dash);a.beginPath();a.moveTo(x,y);a.lineTo(u,v);a.stroke();a.setLineDash([])}
+  function text(s,x,y,col="#eef9f6",size=23){a.fillStyle=col;a.font="600 "+size+"px system-ui";a.fillText(s,x,y)}
+  a.fillStyle="#162134";a.fillRect(0,0,1600,690);
+  a.fillStyle="#3b495d";
+  for(let i=15;i<1600;i+=26)for(let j=102;j<560;j+=26)a.fillRect(i,j,2,2);
+  a.fillStyle="#364355";a.fillRect(0,Y(p.road),1600,p.road*sy);
+  a.save();a.beginPath();a.rect(0,94,1600,482);a.clip();
+  [0,p.road].forEach(y=>line(0,Y(y),1600,Y(y),"#bdc8d4"));
+  line(0,Y(p.road/2),1600,Y(p.road/2),"#b3bfcd",3,[25,21]);
+  for(let i=-70;i<=70;i+=10)line(X(p.crossing+i),94,X(p.crossing+i),576,"#d5e4ff19",2);
+  // For a fixed target, shade the cone behind each occluding rectangle.
+  for(const box of r.boxes){
+    const corners=[[-1,-1],[-1,1],[1,1],[1,-1]].map(([i,j])=>[box.x+i*box.l/2,box.y+j*box.w/2]);
+    const base=Math.atan2(box.y-r.ty,box.x-r.tx),angle=([x,y])=>Math.atan2(Math.sin(Math.atan2(y-r.ty,x-r.tx)-base),Math.cos(Math.atan2(y-r.ty,x-r.tx)-base));
+    corners.sort((a,b)=>angle(a)-angle(b));
+    const pts=[corners[0],corners[3]],far=pts.map(([x,y])=>[r.tx+(x-r.tx)*200,r.ty+(y-r.ty)*200]);
+    a.beginPath();[...pts,...far.reverse()].forEach(([x,y])=>a.lineTo(X(x),Y(y)));a.closePath();a.fillStyle="#f6545355";a.fill();
+    a.save();a.clip();
+    for(let i=-500;i<1600;i+=19)line(i,576,i+482,94,"#fc867966",2.5);
+    a.restore()
+  }
+  line(X(p.crossing),94,X(p.crossing),576,"#ebf3fc55",2);
+  line(X(p.crossing),Y(0),X(p.crossing),Y(p.road),"#e0ebfd88",32,[8,9]);
+  const approach=clamp(r.d+15,12,52),front=r.tx-p.dir*approach;
+  const eye=clamp(front-p.dir*eyeSetback,minX,maxX);
+  line(X(eye),Y(r.lane),X(r.tx),Y(r.ty),r.blocked(eye)?"#ff8278":"#62f3ac",5,[12,9]);
+  if(!r.pruned&&r.d>0){
+    const ex=r.tx-p.dir*(r.d+eyeSetback);
+    line(X(ex),Y(r.lane),X(r.tx),Y(r.ty),"#6affb7",5);
+    a.fillStyle="#6affb7";a.beginPath();a.arc(X(ex),Y(r.lane),8,0,7);a.fill()
+  }
+  // The approach vehicle is a direction marker. Only bus footprints are obstructions.
+  function vehicle(x,y,w,h,bus,dir){
+    a.save();a.translate(x,y);a.scale(dir,1);
+    function rect(x,y,w,h,r,c){
+      a.fillStyle=c;a.beginPath();a.roundRect(x,y,w,h,r);a.fill()
+    }
+    rect(-w/2-2,-h/2+4,w+4,h+2,8,"#0005");
+    rect(-w/2,-h/2,w,h,7,bus?"#ffc156":"#eff6ff");
+    const glass=bus?"#69491c":"#43638c";
+    rect(w*.29,-h*.38,w*.13,h*.76,3,glass);
+    rect(-w*.42,-h*.35,w*.10,h*.7,2,glass);
+    for(const side of [-1,1]){
+      for(let k=0;k<(bus?5:2);k++)rect(-w*.28+k*w*(bus ? .11 : .27),h*side*.39-2,w*(bus ? .08 : .21),4,1,glass);
+      rect(w*.44,side*h*.29-3,3,6,1,"#fffdea");
+      rect(-w*.48,side*h*.31-3,3,6,1,"#bb3623")
+    }
+    if(bus&&w>90)text("BUS",-22,7,"#573406",20);
+    a.restore()
+  }
+  vehicle(X(front-2*p.dir),Y(r.lane),51,30,false,p.dir);
+  for(const b of r.boxes)vehicle(X(b.x),Y(b.y),scale*b.l,sy*b.w,true,1);
+  if(p.rail){
+    line(X(r.rail),Y(r.ty),X(r.rail+20),Y(r.ty),"#f8e8cb",6);
+    for(let k=0;k<=20;k+=2)line(X(r.rail+k),Y(r.ty)-7,X(r.rail+k),Y(r.ty)+7,"#fff8ec",4)
+  }
+  line(X(r.tx),Y(r.ty),X(r.tx),Y(r.lane),"#67e4e8",3,[6,8]);
+  a.fillStyle="#62edf3";a.beginPath();a.arc(X(r.tx),Y(r.ty),11,0,7);a.fill();a.strokeStyle="#14223d";a.lineWidth=3;a.stroke();
+  a.restore();
+  for(let i=-70;i<=70;i+=5){
+    const x=X(p.crossing+i);line(x,581,x,i%20===0?599:589,"#b0c0d5",2);
+    if(i%20===0)text(String(i),x-(i===0?7:18),632,"#bbcce0",24)
+  }
+  text(p.dir>0?"Approach  →":"←  Approach",46,64,"#d7e1ee",26);
+  text("Crossing",X(p.crossing)-58,64,"#e2ebf7",24);
+  text("Plan view  ·  m",1370,64,"#c0cddd",23);
+  const bound=r.bound?"≥ ":"";
+  $("ssdTitle").textContent=p.f===.35?"Continuous SSD":"Sensitivity SSD";
+  $("distance").textContent=r.pruned?"—":bound+fixed(r.d);$("ssd").textContent=fixed(r.ssd);
+  $("margin").textContent=r.pruned?"—":bound+fixed(r.margin);$("referenceSpeed").textContent=r.pruned?"—":bound+fixed(r.ref);
+  $("posted").textContent=(p.speed<=p.limit?"Within":"Above")+" assumed "+p.limit+" km/h limit";
+  $("stopping").textContent=r.pruned?"Outside model bounds":states[r.state];
+  $("margin").className=$("stopping").className=r.pruned?"":tone(r.state);
+  $("detail").textContent=r.pruned?"Move the bus within the mapped road and clear of the opposing lane.":
+   "Uncertainty ±"+fixed(r.eps)+" m. "+(r.bound?"Clear at entry. Distance and margin are lower bounds. ":"")+(p.rail?(r.redirected?"Path diverted to rail end.":"Emergence bypasses rail."):"")
+}
+canvas.onpointerdown=e=>{
+  const b=canvas.getBoundingClientRect(),x=(e.clientX-b.left)*1600/b.width,y=(e.clientY-b.top)*690/b.height;
+  if(Math.abs(x-view.bx)>p.length*view.scale/2+22||Math.abs(y-view.by)>p.width*view.sy/2+22)return;
+  drag={x:e.clientX,y:e.clientY,dx:p.dx,dy:p.dy};canvas.setPointerCapture(e.pointerId)
+};
+canvas.onpointermove=e=>{if(!drag)return;const b=canvas.getBoundingClientRect();
+  p.dx=clamp(drag.dx+(e.clientX-drag.x)*1600/b.width/view.scale,-30,30);
+  p.dy=clamp(drag.dy-(e.clientY-drag.y)*690/b.height/view.sy,-3.5,0);refresh()};
+canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+
+const states={DEFICIT:"Stopping distance deficit",NO_DEFICIT:"No stopping deficit",INDETERMINATE:"Within uncertainty band",INDETERMINATE_FOV_LIMITED:"View too short to classify",PRUNED:"Outside model bounds"};
+const tone=s=>s==="DEFICIT"?"bad":s==="NO_DEFICIT"?"clear":s==="PRUNED"?"":"unknown";
+$("run").onclick=()=>{
+  const rows=matrix(p),count=(a,s)=>a.filter(r=>r.state===s).length;
+  const ratio=a=>count(a,"DEFICIT")+"/"+(a.length-count(a,"PRUNED"));
+  $("headline").textContent=ratio(rows)+" deficits   ·   A "+ratio(rows.filter(r=>r.mode==="A"))+"   ·   B "+ratio(rows.filter(r=>r.mode==="B"));
+  $("summary").textContent="A · crossing    /    B · "+(p.rail?"rail end or gap":"bus front")+".  D deficit, N no deficit, ? uncertain, – excluded.";
+  const grid=$("tiles");grid.replaceChildren();
+  for(const label of ["Offset","1 bus · 0 m","2 buses · 0 m","1 bus · 1 m","2 buses · 1 m"]){
+    const cell=document.createElement("span");cell.textContent=label;
+    if(label!=="Offset")cell.style.gridColumn="span 2";grid.append(cell)
+  }
+  for(const off of [-15,0,15]){
+    const tag=document.createElement("span");tag.textContent=(off>0?"+":"")+off+" m";grid.append(tag);
+    for(const enc of [0,1])for(const twice of [false,true])for(const mode of ["A","B"]){
+      const i=rows.findIndex(r=>r.off===off&&r.enc===enc&&r.twice===twice&&r.mode===mode),r=rows[i];
+      const b=document.createElement("button");
+      b.className=tone(r.state);b.textContent=mode+" "+({DEFICIT:"D",NO_DEFICIT:"N",PRUNED:"–"}[r.state]||"?");
+      const detail="Case "+(i+1)+" · Mode "+mode+" · "+(twice?"Two buses":"One bus")+" · "+off+" m offset · "+enc+" m encroachment · "+states[r.state]+(r.state==="PRUNED"?"":" · "+(r.bound?"≥ ":"")+fixed(r.margin)+" m");
+      b.title=detail;b.setAttribute("aria-label",detail);b.setAttribute("aria-pressed","false");
+      b.onclick=()=>{grid.querySelectorAll("button").forEach(c=>c.setAttribute("aria-pressed",String(b===c)));$("rowDetail").textContent=detail};
+      grid.append(b)
+    }
+  }
+  $("check").hidden=false;grid.querySelector("button").click();
+  $("check").focus({preventScroll:true});$("check").scrollIntoView({block:"nearest"})
+};
+load(0)
+</script></body></html>

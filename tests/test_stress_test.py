@@ -16,8 +16,9 @@ def example(bounds=(-100, 60, -6, 11), directions=(1,)):
         mode_b_offset_m=-1.85,
         candidates={
             n: dict(
-                shift_m=26 if i % 2 else 0,
-                recess_m=3 if i == 3 else 0,
+                shift_m=26 if i in (1, 3, 4) else 0,
+                recess_m=3 if i >= 3 else 0,
+                guardrail_m=20 if i == 4 else 0,
                 target_kmh=30 if i > 1 else None,
             )
             for i, n in enumerate(NAMES)
@@ -30,7 +31,7 @@ def example(bounds=(-100, 60, -6, 11), directions=(1,)):
 def test_deterministic_matrix():
     assert len(scenarios()) == 24 and scenarios() == scenarios()
     summaries, rows = example(directions=(1, -1))
-    assert len(rows) == 192 and len(summaries) == 8
+    assert len(rows) == 240 and len(summaries) == 10
     assert "SAFE" not in json.dumps([summaries, rows])
     assert {r["status"] for r in summaries} <= {
         "IMPROVED",
@@ -97,8 +98,8 @@ def test_synthetic_manual_adapter_and_validation():
     )
     assert origin == "assisted_manual" and len(times) == 450 and stats["accepted_tracks"] == 15
     pairs, errors = validate_speed(root, cfg, tracks, times)
-    assert len(pairs) == 15 and errors["mae_kmh"] < .001
-    assert abs(errors["bias_kmh"]) < .0001
+    assert len(pairs) == 15 and errors["mae_kmh"] < 0.001
+    assert abs(errors["bias_kmh"]) < 0.0001
     rows, mae = sight_checks(root)
     assert len(rows) == 4 and mae <= 0.3
     events, segments, zones, exclusions, speeds = score(

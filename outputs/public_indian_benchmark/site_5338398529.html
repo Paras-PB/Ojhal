@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manamedu · Ojhal</title><style>*{box-sizing:border-box}
+:root{--ink:#172234;--muted:#526175;--line:#d5dce4;--paper:#f4f6f8;--blue:#1b4acb;--red:#b23229;--green:#00735b;color:var(--ink);font:15px/1.55 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--paper)}
+.wrap{width:min(93%,1360px);margin:auto}
+.mast{background:white;border-bottom:1px solid var(--line)}
+.mast .wrap,.mast nav,.logo{display:flex;align-items:center}
+.logo{gap:10px;font-size:23px;letter-spacing:-1px}
+.mast nav{gap:26px;margin-left:52px}
+.mast a{padding:19px 0 16px;color:var(--muted);border-bottom:3px solid transparent;font-size:14px}
+.mast a[aria-current],.mast a:hover{border-color:var(--blue);color:var(--blue);text-decoration:none}
+a{color:var(--blue);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a,button,input,summary{touch-action:manipulation}
+:focus-visible{outline:3px solid #4e81ff;outline-offset:3px}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:1px solid var(--line);border-radius:6px;background:white;padding:8px 12px;font-weight:600}
+button:hover{background:#f1f5ff;color:var(--blue)}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{line-height:1.22;text-wrap:balance}
+h1{font-size:clamp(28px,3.5vw,44px);letter-spacing:-.045em}
+h2{font-size:22px;letter-spacing:-.03em}
+h3{font-size:16px;margin:18px 0 8px}
+p,li{max-width:87ch;margin:10px 0;color:#38495f}
+p a,small{overflow-wrap:anywhere}
+small,.muted,dt{font-size:13px;color:var(--muted)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.085em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.paper{margin:28px auto 56px;padding:clamp(18px,4.3vw,58px);max-width:1120px;background:white;border:1px solid var(--line);border-radius:9px;width:93%}
+.paper h2{margin:26px 0 12px}
+.paper>section{margin-top:28px;padding-top:6px;border-top:1px solid var(--line)}
+.paper aside,.source{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere;margin:12px 0 20px}
+.paper header>p{font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:15px 38px;padding:17px 0}
+.facts dd{font-weight:600;letter-spacing:-.035em;font-size:clamp(18px,2vw,26px)}
+.scroll{max-width:100%;overflow:auto;max-height:70vh;margin:16px 0}
+table{border-collapse:separate;border-spacing:0;font-size:14px;width:100%;line-height:1.4}
+th,td{text-align:right;padding:11px 10px;border-bottom:1px solid #e3e8ef;white-space:nowrap}
+th{font-size:12px;font-weight:600;background:#f2f5f9;color:#42536a;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left}
+tbody tr:hover,table tr:hover td{background:#f2f6ff}
+td{max-width:360px;white-space:normal;overflow-wrap:anywhere;min-width:62px}
+td:first-child{min-width:110px}
+td[data-status]{font-size:12px;color:#874016}
+img,video{max-width:100%;height:auto;display:block;margin:16px auto}
+details{border-top:1px solid var(--line);padding:0 1px}
+summary{display:flex;justify-content:space-between;align-items:center;gap:15px;list-style:none;font-size:15px;font-weight:600;padding:15px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:20px;line-height:1;color:var(--muted)}
+details[open]>summary:after{content:"−"}
+details[open]{padding-bottom:14px}
+summary:hover,details[open]>summary{color:var(--blue)}
+.actions{display:flex;gap:9px 24px;flex-wrap:wrap;margin:15px 0;font-size:14px}
+@media(max-width:650px){
+.mast .wrap{justify-content:space-between}.mast nav{margin:0;gap:14px}.mast a{font-size:13px;padding:15px 0 12px}
+.logo{gap:5px;font-size:19px}.logo svg{width:24px;height:24px}
+.paper{width:100%;border:none;border-radius:0;margin-top:0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+th,td{padding:9px 7px;font-size:12px}
+}
+@media print{
+body{background:white}.mast nav,button,.actions{display:none!important}.paper{width:100%;padding:0;border:0}
+details::details-content{display:block;content-visibility:visible}.scroll{overflow:visible;max-height:none}tr,img{break-inside:avoid}th,td{padding:4px;font-size:9px;white-space:normal;min-width:0!important}
+}
+</style></head><body>
+<header class="mast"><div class="wrap"><b class="logo"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30">
+<path fill="#214fda" d="M0 0h32v32H0z"/>
+<path d="M4 25 16 6M16 26 28 7" stroke="white" stroke-width="4"/>
+<path d="M10 26 23 5" stroke="white" stroke-width="1.5" stroke-dasharray="4 4"/></svg>Ojhal</b>
+<nav aria-label="Project"><a href="../ojhal_interactive_workbench.html">Workbench</a><a href="../ojhal_master_report.html" aria-current="page">Evidence</a><a href="../ojhal_real_indian_demo.mp4">Replay</a></nav></div></header><main class="paper"><div class="eyebrow">Tamil Nadu · NH381B · Mapped stop</div>
+        <h1>Manamedu</h1><p>Trichy - Namakkal Road</p>
+        <dl class="facts"><div><dt>Along road to junction</dt><dd>1.90 m</dd></div><div><dt>Assumed width</dt><dd>7.0 m</dd></div><div><dt>Proposed shift</dt><dd>25.40 m</dd></div><div><dt>Bay recess</dt><dd>3 m</dd></div></dl>
+        <small class="source">REAL OSM RURAL VILLAGE GEOMETRY + PARAMETRIC OPERATING-SPEED SWEEP (LOCAL CAMERA SPEED SURVEY REQUIRED BEFORE CONSTRUCTION) | Tamil Nadu, India | Manamedu NH381B two-lane way 22837158 / node 5338398529 | © OpenStreetMap contributors, ODbL 1.0</small>
+        <h2>Deficits by approach speed</h2>
+        <p>A fixes the crossing. B follows the bus front or the end of the guardrail. Each column counts deficits per valid scenario. Calming caps the assumed speed at 30 km/h.</p><details><summary>40 km/h</summary><div class=scroll tabindex=0><table><thead><tr><th scope=col>Layout</th><th scope=col>A · fixed</th><th scope=col>B · front / rail</th><th scope=col>Deficits</th><th scope=col>Uncertain</th><th scope=col>Excluded</th><th scope=col>Screening</th><th scope=col>Cost (₹)</th></tr></thead><tbody><tr><td>Baseline</td><td>10/12</td><td>12/12</td><td>22/24</td><td>0</td><td>0</td><td data-status>Rejected</td><td>0</td></tr><tr><td>1 · Farside + signs</td><td>6/12</td><td>12/12</td><td>18/24</td><td>0</td><td>0</td><td data-status>Residual deficit</td><td>23,272</td></tr><tr><td>2 · Calming</td><td>8/12</td><td>12/12</td><td>20/24</td><td>0</td><td>0</td><td data-status>Rejected</td><td>109,000</td></tr><tr><td>3 · Bay + calming</td><td>0/12</td><td>12/12</td><td>12/24</td><td>0</td><td>0</td><td data-status>Residual deficit</td><td>354,272</td></tr><tr><td>4 · Bay + rail</td><td>0/12</td><td>8/12</td><td>8/24</td><td>0</td><td>0</td><td data-status>Residual deficit</td><td>404,272</td></tr></tbody></table></div></details><details open><summary>50 km/h</summary><div class=scroll tabindex=0><table><thead><tr><th scope=col>Layout</th><th scope=col>A · fixed</th><th scope=col>B · front / rail</th><th scope=col>Deficits</th><th scope=col>Uncertain</th><th scope=col>Excluded</th><th scope=col>Screening</th><th scope=col>Cost (₹)</th></tr></thead><tbody><tr><td>Baseline</td><td>10/12</td><td>12/12</td><td>22/24</td><td>0</td><td>0</td><td data-status>Rejected</td><td>0</td></tr><tr><td>1 · Farside + signs</td><td>6/12</td><td>12/12</td><td>18/24</td><td>0</td><td>0</td><td data-status>Residual deficit</td><td>23,272</td></tr><tr><td>2 · Calming</td><td>8/12</td><td>12/12</td><td>20/24</td><td>0</td><td>0</td><td data-status>Rejected</td><td>109,000</td></tr><tr><td>3 · Bay + calming</td><td>0/12</td><td>12/12</td><td>12/24</td><td>0</td><td>0</td><td data-status>Residual deficit</td><td>354,272</td></tr><tr><td>4 · Bay + rail</td><td>0/12</td><td>8/12</td><td>8/24</td><td>0</td><td>0</td><td data-status>Residual deficit</td><td>404,272</td></tr></tbody></table></div></details><details><summary>60 km/h</summary><div class=scroll tabindex=0><table><thead><tr><th scope=col>Layout</th><th scope=col>A · fixed</th><th scope=col>B · front / rail</th><th scope=col>Deficits</th><th scope=col>Uncertain</th><th scope=col>Excluded</th><th scope=col>Screening</th><th scope=col>Cost (₹)</th></tr></thead><tbody><tr><td>Baseline</td><td>10/12</td><td>12/12</td><td>22/24</td><td>0</td><td>0</td><td data-status>Rejected</td><td>0</td></tr><tr><td>1 · Farside + signs</td><td>6/12</td><td>12/12</td><td>18/24</td><td>0</td><td>0</td><td data-status>Residual deficit</td><td>23,272</td></tr><tr><td>2 · Calming</td><td>8/12</td><td>12/12</td><td>20/24</td><td>0</td><td>0</td><td data-status>Rejected</td><td>109,000</td></tr><tr><td>3 · Bay + calming</td><td>0/12</td><td>12/12</td><td>12/24</td><td>0</td><td>0</td><td data-status>Residual deficit</td><td>354,272</td></tr><tr><td>4 · Bay + rail</td><td>0/12</td><td>8/12</td><td>8/24</td><td>0</td><td>0</td><td data-status>Residual deficit</td><td>404,272</td></tr></tbody></table></div></details><details><summary>80 km/h</summary><div class=scroll tabindex=0><table><thead><tr><th scope=col>Layout</th><th scope=col>A · fixed</th><th scope=col>B · front / rail</th><th scope=col>Deficits</th><th scope=col>Uncertain</th><th scope=col>Excluded</th><th scope=col>Screening</th><th scope=col>Cost (₹)</th></tr></thead><tbody><tr><td>Baseline</td><td>10/12</td><td>12/12</td><td>22/24</td><td>0</td><td>0</td><td data-status>Rejected</td><td>0</td></tr><tr><td>1 · Farside + signs</td><td>6/12</td><td>12/12</td><td>18/24</td><td>0</td><td>0</td><td data-status>Residual deficit</td><td>23,272</td></tr><tr><td>2 · Calming</td><td>8/12</td><td>12/12</td><td>20/24</td><td>0</td><td>0</td><td data-status>Rejected</td><td>109,000</td></tr><tr><td>3 · Bay + calming</td><td>0/12</td><td>12/12</td><td>12/24</td><td>0</td><td>0</td><td data-status>Residual deficit</td><td>354,272</td></tr><tr><td>4 · Bay + rail</td><td>0/12</td><td>8/12</td><td>8/24</td><td>0</td><td>0</td><td data-status>Residual deficit</td><td>404,272</td></tr></tbody></table></div></details><details><summary>Coordinates and geometry</summary>
+        <p><a href="https://www.openstreetmap.org/node/5338398529">Stop 5338398529</a> at 10.9733023, 78.3858123 on Trichy - Namakkal Road.
+        From the stop projected onto the centreline, junction 2173416730 is 1.90 m along the way. The direct distance is 4.34 m.
+        Bearing toward the junction is 102.1°, chord / path over 100.0 m is 0.9998.</p>
+        <p>Assumptions include a 7.0 m road without tagged width, an 11 × 2.5 m bus with nose at the projected stop, a 2.66 m passing line, level approach from 130 m upstream and a potential crossing at the junction. The relocation moves the bus 25.40 m, placing its centre 18.00 m beyond the junction (18 m target, 30 m maximum shift). Neither travel direction nor stop side is verified. Mapped distances do not establish sight distance.</p>
+        <p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, ODbL 1.0</a></p></details><details><summary>Quantities and unit rates</summary><p>Check planning estimates against the local state schedule.</p><div class=scroll tabindex=0><table><thead><tr><th scope=col>Layout</th><th scope=col>Item</th><th scope=col>Quantity</th><th scope=col>Unit</th><th scope=col>Rate inr</th><th scope=col>Cost (₹)</th><th scope=col>Source</th></tr></thead><tbody><tr><td>1 · Farside + signs</td><td>90 cm triangular retroreflective warning sign installed</td><td>2</td><td>each</td><td>7,166</td><td>14,332</td><td>Puducherry PWD SOR 2024-25 rounded</td></tr><tr><td>1 · Farside + signs</td><td>Hot-applied thermoplastic</td><td>12</td><td>sqm</td><td>745</td><td>8,940</td><td>Puducherry PWD SOR 2024-25 rounded</td></tr><tr><td>2 · Calming</td><td>Transverse rumble strips</td><td>2</td><td>set</td><td>12,000</td><td>24,000</td><td>PLANNING ESTIMATE VERIFY LOCAL STATE SOR</td></tr><tr><td>2 · Calming</td><td>Raised trapezoidal speed table</td><td>1</td><td>each</td><td>85,000</td><td>85,000</td><td>PLANNING ESTIMATE VERIFY LOCAL STATE SOR</td></tr><tr><td>3 · Bay + calming</td><td>90 cm triangular retroreflective warning sign installed</td><td>2</td><td>each</td><td>7,166</td><td>14,332</td><td>Puducherry PWD SOR 2024-25 rounded</td></tr><tr><td>3 · Bay + calming</td><td>Hot-applied thermoplastic</td><td>12</td><td>sqm</td><td>745</td><td>8,940</td><td>Puducherry PWD SOR 2024-25 rounded</td></tr><tr><td>3 · Bay + calming</td><td>Transverse rumble strips</td><td>2</td><td>set</td><td>12,000</td><td>24,000</td><td>PLANNING ESTIMATE VERIFY LOCAL STATE SOR</td></tr><tr><td>3 · Bay + calming</td><td>Raised trapezoidal speed table</td><td>1</td><td>each</td><td>85,000</td><td>85,000</td><td>PLANNING ESTIMATE VERIFY LOCAL STATE SOR</td></tr><tr><td>3 · Bay + calming</td><td>Recessed lay-by paving</td><td>105</td><td>sqm</td><td>1,900</td><td>199,500</td><td>PLANNING ESTIMATE VERIFY LOCAL STATE SOR</td></tr><tr><td>3 · Bay + calming</td><td>Waiting pad</td><td>15</td><td>sqm</td><td>1,500</td><td>22,500</td><td>PLANNING ESTIMATE VERIFY LOCAL STATE SOR</td></tr><tr><td>4 · Bay + rail</td><td>90 cm triangular retroreflective warning sign installed</td><td>2</td><td>each</td><td>7,166</td><td>14,332</td><td>Puducherry PWD SOR 2024-25 rounded</td></tr><tr><td>4 · Bay + rail</td><td>Hot-applied thermoplastic</td><td>12</td><td>sqm</td><td>745</td><td>8,940</td><td>Puducherry PWD SOR 2024-25 rounded</td></tr><tr><td>4 · Bay + rail</td><td>Transverse rumble strips</td><td>2</td><td>set</td><td>12,000</td><td>24,000</td><td>PLANNING ESTIMATE VERIFY LOCAL STATE SOR</td></tr><tr><td>4 · Bay + rail</td><td>Raised trapezoidal speed table</td><td>1</td><td>each</td><td>85,000</td><td>85,000</td><td>PLANNING ESTIMATE VERIFY LOCAL STATE SOR</td></tr><tr><td>4 · Bay + rail</td><td>Recessed lay-by paving</td><td>105</td><td>sqm</td><td>1,900</td><td>199,500</td><td>PLANNING ESTIMATE VERIFY LOCAL STATE SOR</td></tr><tr><td>4 · Bay + rail</td><td>Waiting pad</td><td>15</td><td>sqm</td><td>1,500</td><td>22,500</td><td>PLANNING ESTIMATE VERIFY LOCAL STATE SOR</td></tr><tr><td>4 · Bay + rail</td><td>Pedestrian guardrail</td><td>20</td><td>m</td><td>2,500</td><td>50,000</td><td>PLANNING ESTIMATE VERIFY LOCAL STATE SOR</td></tr></tbody></table></div></details><div class="actions"><a href="../ojhal_master_report.html#osm">All mapped stops</a></div></main></body></html>

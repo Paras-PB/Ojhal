@@ -6,7 +6,7 @@ import pandas as pd
 from . import PUBLIC, ROOT, read_json
 from .geometry import A, B, bus_polygon, evaluate_conflict_event
 from .physics import continuous_ssd_m, irc_table_ssd
-from .stress_test import compare, NAMES
+from .stress_test import compare, candidates
 from .cost_table import cost_table
 
 DATA = ROOT / "data/public_indian_benchmark"
@@ -75,7 +75,7 @@ def profiles(d):
     records = []
     for label, v in [("Overall", cars), *cars.groupby("vehicle_class")]:
         v85 = float(v.speed_kmh.quantile(0.85))
-        design, method = irc_table_ssd(v85)
+        design, method = irc_table_ssd(v85) if 20 <= v85 <= 100 else (None, "Outside table")
         records.append(
             dict(
                 vehicle_class=label,
@@ -98,13 +98,13 @@ def profiles(d):
     return cars, records, road
 
 
-def interpolation_errors(d):
+def interpolation_errors(d, dt=0.5):
     """Internal resolution proxy, not an independent survey or confidence interval."""
     columns = ["time_s", "x_m", "y_m", "vx", "vy"]
     usable = d.loc[d.flag == 0]
     grouped = usable.groupby("track_id")[columns]
     a, b = grouped.shift(1), grouped.shift(-1)
-    ok = (usable.time_s - a.time_s == 0.5) & (b.time_s - usable.time_s == 0.5)
+    ok = np.isclose(usable.time_s - a.time_s, dt) & np.isclose(b.time_s - usable.time_s, dt)
     mid = (a + b) / 2
     dist = np.hypot(mid.x_m - usable.x_m, mid.y_m - usable.y_m)[ok]
     dv = (np.hypot(mid.vx, mid.vy) - usable.speed_kmh / 3.6)[ok]
@@ -115,14 +115,14 @@ def interpolation_errors(d):
     )
 
 
-def episodes(d, clean=True):
-    for threshold, classes in [(5, ["Bus"]), (15, ["Bus", "Truck"])]:
+def episodes(d, clean=True, dt=0.5, both=False):
+    for threshold, classes in [(5, ["Bus", "Truck"] if both else ["Bus"]), (15, ["Bus", "Truck"])]:
         low = d[d.vehicle_class.isin(classes) & (d.speed_kmh < threshold)]
         if clean:
             low = low[low.flag == 0]
         found = []
         for _, g in low.groupby("track_id"):
-            for _, part in g.groupby((g.time_s.diff() != 0.5).cumsum()):
+            for _, part in g.groupby((~np.isclose(g.time_s.diff(), dt)).cumsum()):
                 if part.time_s.iloc[-1] - part.time_s.iloc[0] >= 2:
                     found.append(part)
         if found:
@@ -158,7 +158,7 @@ def event(path, bus, mode, x_fixed, err, clean):
     values = block[["time_s", "x_m", "y_m", "speed_kmh", "front", "bus_y"]].to_numpy(copy=True)
     values[-1] = values[-2] + frac * (values[-1] - values[-2])
     t, x, y, v, bx, by = values.T
-    if np.any(np.diff(t) > 0.500001) or np.any(np.diff(x) <= 0):
+    if np.any(np.diff(t) > 0.500001) or x[-1] <= x[-2]:
         return None
     # Couple the bus centre and target to the same reverse arc-length coordinate
     # used by the core raycaster, including the exact fractional conflict sample.
@@ -193,8 +193,8 @@ def event(path, bus, mode, x_fixed, err, clean):
     )
 
 
-def evaluate_episodes(d, err, clean):
-    threshold, windows = episodes(d, clean)
+def evaluate_episodes(d, err, clean, dt=0.5, both=False):
+    threshold, windows = episodes(d, clean, dt, both)
     results, passes, windows_out, excluded = [], [], [], []
     for ep in windows:
         first = ep.iloc[0]
@@ -292,14 +292,7 @@ def benchmark(d, manifest):
         mode_b_offset_m=-bus["width_m"] / 2,
         grade_pct=0.0,
         driver_to_bumper_m=2.0,
-        candidates={
-            name: dict(
-                shift_m=26 if i in (1, 3) else 0,
-                recess_m=3 if i == 3 else 0,
-                target_kmh=30 if i in (2, 3) else None,
-            )
-            for i, name in enumerate(NAMES)
-        },
+        candidates=candidates(),
     )
     summaries, rows = compare(cfg, bus, {1: v85}, errors["eps_d_m"], errors["eps_v_mps"])
     costs, rates = cost_table(summaries)
@@ -314,7 +307,7 @@ def benchmark(d, manifest):
     ]
     report = dict(
         watermark=PUBLIC,
-        source=manifest,
+        source={k: manifest[k] for k in ("title", "doi", "license", "creators", "files")},
         location="Chennai, India | six-lane divided urban arterial",
         parts=parts,
         trajectories=len(cars),

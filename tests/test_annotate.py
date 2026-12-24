@@ -105,14 +105,14 @@ def test_mode_breakdown():
     cfg = read_json(root / "site_config.json")
     bus = read_json(root / "bus_footprints.json")["bus"]
     summaries, rows = compare(cfg, bus, {1: 50}, 0.146, 0)
-    assert len(rows) == 96
-    assert [(s["mode_A"], s["mode_B"]) for s in summaries] == [
+    assert len(rows) == 120
+    assert [(s["mode_A"], s["mode_B"]) for s in summaries[:4]] == [
         ("10/12", "12/12"),
         ("6/12", "12/12"),
         ("8/12", "12/12"),
         ("0/12", "12/12"),
     ]
-    assert summaries[-1]["overall"] == "12/24"
-    assert summaries[-1]["single_bus"] == summaries[-1]["double_bus"] == "6/12"
+    assert summaries[3]["overall"] == "12/24"
+    assert summaries[3]["single_bus"] == summaries[3]["double_bus"] == "6/12"
     rows[0]["pruned_reason"] = "test"
     assert failure_split(rows[:24])["mode_A"] == "9/11"

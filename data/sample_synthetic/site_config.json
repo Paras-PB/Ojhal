@@ -170,22 +170,32 @@
     "Baseline": {
       "shift_m": 0,
       "recess_m": 0,
-      "target_kmh": null
+      "target_kmh": null,
+      "guardrail_m": 0
     },
     "Candidate_1_Sign_And_Farside_Stop": {
       "shift_m": 26,
       "recess_m": 0,
-      "target_kmh": null
+      "target_kmh": null,
+      "guardrail_m": 0
     },
     "Candidate_2_Calming_Only": {
       "shift_m": 0,
       "recess_m": 0,
-      "target_kmh": 30
+      "target_kmh": 30,
+      "guardrail_m": 0
     },
     "Candidate_3_Integrated_Bay_And_Calming": {
       "shift_m": 26,
       "recess_m": 3,
-      "target_kmh": 30
+      "target_kmh": 30,
+      "guardrail_m": 0
+    },
+    "Candidate_4_Bay_Calming_And_Channelization": {
+      "shift_m": 26,
+      "recess_m": 3,
+      "target_kmh": 30,
+      "guardrail_m": 20
     }
   }
 }

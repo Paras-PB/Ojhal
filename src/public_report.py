@@ -10,6 +10,7 @@ from matplotlib.colors import ListedColormap
 from matplotlib.patches import Patch
 import numpy as np
 from . import PUBLIC
+from .interface import head, facts
 from .geometry import A, B
 from .public_indian_benchmark import STATES
 
@@ -19,7 +20,7 @@ TEAL = "#00867c"
 GOLD = "#ffba54"
 RED = "#c94339"
 GREY = "#546875"
-LABELS = ["Baseline", "Farside + signs", "Calming only", "Integrated bay"]
+LABELS = ["Baseline", "Farside + signs", "Calming only", "Bay + calming", "Bay + rail"]
 FIG1 = "fig_public_speed_and_margins.png"
 FIG2 = "fig_public_stress_heatmap.png"
 PAPER = "https://www.sciencedirect.com/science/article/pii/S0968090X26002366"
@@ -44,7 +45,14 @@ def plot(out, r, rows, cars):
         fig.text(0.04, 0.925, title, fontsize=19, weight="bold")
         fig.text(0.04, 0.868, subtitle, color=GREY, fontsize=11)
         fig.text(0.04, 0.082, foot, color=GREY, fontsize=9)
-        fig.text(0.04, 0.029, PUBLIC, color=RED, fontsize=9, weight="bold")
+        fig.text(
+            0.04,
+            0.052,
+            "Chennai, India · divided urban arterial · 10.5281/zenodo.18341896",
+            fontsize=8,
+            color=GREY,
+        )
+        fig.text(0.04, 0.015, PUBLIC, color=RED, fontsize=9, weight="bold")
         fig.savefig(out / file, dpi=300, facecolor="white", metadata={"Description": PUBLIC})
         plt.close(fig)
 
@@ -109,18 +117,22 @@ def plot(out, r, rows, cars):
             for s in data
         ]
         ax.imshow(
-            np.reshape(vals, (4, 12)), cmap=ListedColormap(palette), vmin=0, vmax=3, aspect="auto"
+            np.reshape(vals, (len(LABELS), 12)),
+            cmap=ListedColormap(palette),
+            vmin=0,
+            vmax=3,
+            aspect="auto",
         )
         ax.set_title(title, pad=37, loc="left", fontsize=13)
         for j, offset in enumerate(("−15 m", "0 m", "+15 m")):
             ax.text((j + 0.5) / 3, 1.05, offset, transform=ax.transAxes, ha="center", weight="bold")
         for i in range(1, 12):
             ax.axvline(i - 0.5, color="white", lw=4 if i % 4 == 0 else 1)
-        for j in range(1, 4):
+        for j in range(1, len(LABELS)):
             ax.axhline(j - 0.5, color="white", lw=1.6)
         ax.set_xticks(range(12), [str(s["scenario"]) for s in data[:12]])
-        ax.set_yticks(range(4), LABELS)
-        for j in range(4):
+        ax.set_yticks(range(len(LABELS)), LABELS)
+        for j in range(len(LABELS)):
             for i in range(12):
                 val = vals[j * 12 + i]
                 ax.text(
@@ -154,28 +166,13 @@ def plot(out, r, rows, cars):
 
 
 def publish(out, r):
-    html = [
-        """<!doctype html><html lang=en><meta charset=utf-8>
-<meta name=viewport content="width=device-width,initial-scale=1">
-<title>Ojhal | Chennai trajectory benchmark</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#eef3f4;color:#143344;font:16px/1.58 system-ui}
-main{max-width:1170px;padding:3% 5%;margin:auto;background:white}header{background:#103145;color:white;padding:38px 5%}
-h1{font-size:clamp(30px,4vw,46px);line-height:1.1;margin:12px 0;letter-spacing:-.04em}
-h2{border-top:1px solid #d6e4e8;margin:38px 0 10px;padding-top:22px;font-size:23px}
-aside{background:#ffdc8b;padding:10px;text-align:center;font-size:13px;font-weight:700}
-p{max-width:94ch}a{color:#00645e}img{display:block;width:100%;margin:26px auto}
-div{overflow:auto}table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
-td,th{padding:9px;text-align:right;border-bottom:1px solid #e3ecee}th{background:#e8f2f2;color:#0c605c}
-td:first-child,th:first-child{text-align:left}tr:hover{background:#f2f8f8}
-@media print{table,img{break-inside:avoid}table{font-size:10px}main{padding:0}div{overflow:visible}}
-</style>""",
-        f"<aside>{PUBLIC}</aside><main>",
-    ]
+    html = [head("Chennai trajectory benchmark", "../", replay=False), '<main class="paper">']
     md = [f"**{PUBLIC}**"]
 
     def section(text):
-        html.append(f"<h2>{escape(text)}</h2>")
+        if not text.startswith("01"):
+            html.append("</details>")
+        html.append(f"<details><summary>{escape(text.split('/')[-1].strip())}</summary>")
         md.append("## " + text)
 
     def para(text):
@@ -193,7 +190,7 @@ td:first-child,th:first-child{text-align:left}tr:hover{background:#f2f8f8}
 
     def table(head, rows):
         lines = [head, *(list(map(str, row)) for row in rows)]
-        html.append("<div><table>")
+        html.append("<div class=scroll tabindex=0><table>")
         for j, row in enumerate(lines):
             tag = "th" if not j else "td"
             html.append(
@@ -205,7 +202,7 @@ td:first-child,th:first-child{text-align:left}tr:hover{background:#f2f8f8}
 
     title = "Chennai mixed-traffic benchmark"
     html.append(
-        f"<header>OJHAL &nbsp; / &nbsp; DOMAIN TRANSFER<h1>{title}</h1>Observed vehicles · modelled pedestrian emergence</header>"
+        f'<header><div class="eyebrow">Chennai · Urban arterial</div><h1>{title}</h1><aside>{PUBLIC} · DOI {r["source"]["doi"]}</aside></header>'
     )
     md.append("# " + title)
     sample = r["clean"]
@@ -214,8 +211,39 @@ td:first-child,th:first-child{text-align:left}tr:hover{background:#f2f8f8}
     full = r["including_flagged"]
     raw = full["episodes"][0]
     n = sample["unique_vehicles"]
+    html.append(
+        facts(
+            [
+                ("Tracks", f"{r['trajectories']:,}"),
+                ("Unflagged passes", n),
+                ("Passing V85", f"{r['passing_v85_kmh']:.2f} km/h"),
+                ("Stopping distance", f"{r['passing_ssd_m']:.2f} m"),
+            ]
+        )
+    )
     para(
         f"One slow bus provided {n} unflagged passes for paired sightline tests. The integrated layout returned {r['candidates'][3]['mode_A']} fixed-crossing deficits and {r['candidates'][3]['mode_B']} bus-front deficits. Neither pedestrian location was observed. Counts describe scenarios, not collision rates."
+    )
+    html.append("<h2>Layout comparison</h2>")
+    md.append("## Layout comparison")
+    para(
+        "Deficits per valid scenario. A uses the fixed crossing. B uses the bus front or the end of the guardrail."
+    )
+    table(
+        ["Layout", "Deficits", "A", "B", "Uncertain", "Pruned", "INR", "Status"],
+        [
+            [
+                LABELS[i],
+                s["overall"],
+                s["mode_A"],
+                s["mode_B"],
+                s["indeterminate_count"],
+                s["pruned_count"],
+                f"{s['cost_inr']:,}",
+                s["status"],
+            ]
+            for i, s in enumerate(r["candidates"])
+        ],
     )
     section("01   /   Data and fleet")
     source = r["source"]
@@ -310,23 +338,7 @@ td:first-child,th:first-child{text-align:left}tr:hover{background:#f2f8f8}
         f"At the unflagged passing V85 of {r['passing_v85_kmh']:.2f} km/h, level-road continuous SSD is {r['passing_ssd_m']:.2f} m (2.5 s, friction 0.35, gravity 9.81 m/s²). The interpolated IRC:73-2023 Table 5.2 comparison is {r['passing_design_ssd_m']:.2f} m. The fixed-speed scenarios use median bus position, median passing Y = {r['scenario_assumptions']['approach_y_m']['1']:.2f} m, the full observed longitudinal extent and a hypothetical 3 m recess beyond lateral coverage."
     )
     para(
-        "The model tests a 26 m relocation, a 30 km/h calming target and an integrated option with both changes and a 3 m bay. Offsets are −15, 0 and +15 m, encroachment 0 or 1 m, with one or two buses (1.5 m gap). Each layout uses both pedestrian modes. The two-lane pruning rule is a screening assumption on this divided carriageway. Costs use editable indicative quantities and rates, including planning estimates."
-    )
-    table(
-        ["Layout", "Deficits", "A", "B", "Uncertain", "Pruned", "INR", "Status"],
-        [
-            [
-                LABELS[i],
-                s["overall"],
-                s["mode_A"],
-                s["mode_B"],
-                s["indeterminate_count"],
-                s["pruned_count"],
-                f"{s['cost_inr']:,}",
-                s["status"],
-            ]
-            for i, s in enumerate(r["candidates"])
-        ],
+        "Option 4 adds an open 20 m guardrail from the design bus nose. Where it covers front emergence, Mode B walks around its downstream end. A bus stopping short can leave an upstream gap. The model tests a 26 m relocation, a 30 km/h calming target and an integrated option with both changes and a 3 m bay. Offsets are −15, 0 and +15 m, encroachment 0 or 1 m, with one or two buses (1.5 m gap). Each layout uses both pedestrian modes. The two-lane pruning rule is a screening assumption on this divided carriageway. Costs use editable indicative quantities and rates, including planning estimates."
     )
     link("Puducherry PWD schedule 2024–25 · signs and markings", r["rates"]["source"])
     figure(FIG2, "Deterministic stress matrix by mode")
@@ -338,6 +350,6 @@ td:first-child,th:first-child{text-align:left}tr:hover{background:#f2f8f8}
         "Reproduce from the repository root with python scripts/fetch_public_indian_data.py then python scripts/run_public_benchmark.py. File hashes, individual events and model inputs are recorded in benchmark_summary.json."
     )
     (out / "public_indian_benchmark_report.html").write_text(
-        "\n".join(html) + "</main></html>", encoding="utf-8"
+        "\n".join(html) + "</details></main></body></html>", encoding="utf-8"
     )
     (out / "public_indian_benchmark_report.md").write_text("\n\n".join(md) + "\n", encoding="utf-8")

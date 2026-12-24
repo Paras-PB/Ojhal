@@ -99,8 +99,8 @@ def test_pinned_workbooks_end_to_end():
     assert all(e["flagged_samples"] == 0 for e in r["clean"]["events"])
     assert all(r["clean"]["counts"][m]["DEFICIT"] == 4 for m in (A, B))
     assert r["passing_v85_kmh"] == pytest.approx(44.67331665)
-    assert len({(row["candidate"], row["scenario"]) for row in rows}) == 96
-    assert [(s["mode_A"], s["mode_B"]) for s in r["candidates"]] == [
+    assert len({(row["candidate"], row["scenario"]) for row in rows}) == 120
+    assert [(s["mode_A"], s["mode_B"]) for s in r["candidates"][:4]] == [
         ("8/12", "12/12"),
         ("6/12", "12/12"),
         ("6/12", "12/12"),
