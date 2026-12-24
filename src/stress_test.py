@@ -9,7 +9,20 @@ NAMES = [
     "Candidate_1_Sign_And_Farside_Stop",
     "Candidate_2_Calming_Only",
     "Candidate_3_Integrated_Bay_And_Calming",
+    "Candidate_4_Bay_Calming_And_Channelization",
 ]
+
+
+def candidates(shift=26):
+    return {
+        name: dict(
+            shift_m=shift if i in (1, 3, 4) else 0,
+            recess_m=3 if i >= 3 else 0,
+            target_kmh=30 if i >= 2 else None,
+            guardrail_m=20 if i == 4 else 0,
+        )
+        for i, name in enumerate(NAMES)
+    }
 
 
 def scenarios():
@@ -42,7 +55,15 @@ def layout(config, base, changes, scenario):
             bus_polygon(dict(bus, cx=bus["cx"] - gap * cos(h), cy=bus["cy"] - gap * sin(h)))
         )
     polys.extend(bus_polygon(p) for p in config.get("other_obstructions", []))
-    return polys, emergence(scenario["pedestrian_mode"], config["crossing"], bus, config)
+    x, y = emergence(scenario["pedestrian_mode"], config["crossing"], bus, config)
+    if scenario["pedestrian_mode"] == B and changes.get("guardrail_m", 0) > 0:
+        # Fixed infrastructure starts at the DESIGN nose. A bus stopping short can
+        # expose an unprotected path upstream. Open rail is not a sight obstruction.
+        start = max(d * px for px, _ in polys[0]) - scenario["longitudinal_offset_m"]
+        end = start + changes["guardrail_m"]
+        if start <= d * x < end:
+            x = d * end
+    return polys, (x, y)
 
 
 def classify(nominal, worst, baseline, count, unknown):
@@ -92,8 +113,10 @@ def compare(config, bus, speeds, eps_d, eps_v, calibration=None):
         entry = x0 if direction == 1 else x1
         lane = config["approach_y_m"][str(direction)]
         for name in NAMES:
-            changes = config["candidates"][name]
-            v = changes.get("target_kmh") or speeds[direction]
+            changes = config["candidates"].get(name)
+            if name == NAMES[4] and changes is None:
+                changes = dict(config["candidates"][NAMES[3]], guardrail_m=20)
+            v = min(changes.get("target_kmh") or speeds[direction], speeds[direction])
             valid, nominal = [], None
             first_row = len(rows)
             for scenario in scenarios():
@@ -104,6 +127,13 @@ def compare(config, bus, speeds, eps_d, eps_v, calibration=None):
                     direction=direction,
                     target_x=x,
                     target_y=y,
+                    guardrail_m=changes.get("guardrail_m", 0),
+                    redirected=bool(
+                        changes.get("guardrail_m")
+                        and scenario["pedestrian_mode"] == B
+                        and bus["facing"] * x
+                        > max(bus["facing"] * px for px, _ in polys[0]) + 1.000001
+                    ),
                     speed_kmh=v,
                     pruned_reason="",
                 )
@@ -144,6 +174,7 @@ def compare(config, bus, speeds, eps_d, eps_v, calibration=None):
                 direction=direction,
                 candidate=name,
                 speed_kmh=v,
+                guardrail_m=changes.get("guardrail_m", 0),
                 nominal_margin_m=nominal["margin_m"] if nominal else None,
                 nominal_lower_bound=nominal["lower_bound"] if nominal else None,
                 worst_case_margin_m=worst,

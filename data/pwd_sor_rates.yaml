@@ -11,10 +11,11 @@ items:
   table: [Raised trapezoidal speed table, each, 85000, PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR]
   paving: [Recessed lay-by paving, sqm, 1900, PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR]
   pad: [Waiting pad, sqm, 1500, PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR]
-  railing: [Pedestrian railing, m, 2500, PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR]
+  pedestrian_guardrail_per_m: [Pedestrian guardrail, m, 2500, PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR]
 # Illustrative quantities per site, independent of number of simulated approaches
 quantities:
   Baseline: {}
   Candidate_1_Sign_And_Farside_Stop: {sign: 2, markings: 12}
   Candidate_2_Calming_Only: {strips: 2, table: 1}
-  Candidate_3_Integrated_Bay_And_Calming: {sign: 2, markings: 12, strips: 2, table: 1, paving: 105, pad: 15, railing: 20}
+  Candidate_3_Integrated_Bay_And_Calming: {sign: 2, markings: 12, strips: 2, table: 1, paving: 105, pad: 15}
+  Candidate_4_Bay_Calming_And_Channelization: {sign: 2, markings: 12, strips: 2, table: 1, paving: 105, pad: 15, pedestrian_guardrail_per_m: 20}

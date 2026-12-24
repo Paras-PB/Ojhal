@@ -19,8 +19,9 @@
       "file_size_mb": 0.106461,
       "size_bytes": 106461,
       "sha256": "6c81b26de22844fedfc98fc0c0d948559ce1c1151679795f4bfa82c74550715c",
-      "download_timestamp": "2026-12-23T19:50:35.255235+00:00",
       "source_url": "https://zenodo.org/api/records/18341896/files/Data%20description.pdf/content",
+      "download_timestamp": "2026-12-23T19:50:35.255235+00:00",
+      "scope": "full",
       "zenodo_checksum": "md5:194ab46431cc6df2e94328171c8360f8"
     },
     {
@@ -31,8 +32,9 @@
       "file_size_mb": 6.350653,
       "size_bytes": 6350653,
       "sha256": "d9f76ace355b7223f9d470de54a44a2bf10d57c1fa36f9aeb428cf89757a755d",
-      "download_timestamp": "2026-12-23T19:50:48.771823+00:00",
       "source_url": "https://zenodo.org/api/records/18341896/files/Reconstructed%20Chennai%20Trajectory%20Data%20Part%201%202.45-3.00%20PM%20(updated).xlsx/content",
+      "download_timestamp": "2026-12-23T19:50:48.771823+00:00",
+      "scope": "full",
       "zenodo_checksum": "md5:3b02640620c2a3b72205e2029f7cc637"
     },
     {
@@ -43,25 +45,184 @@
       "file_size_mb": 6.091931,
       "size_bytes": 6091931,
       "sha256": "819e2a6c70584a34ce1c1d6b12bf37ff6771c904516de3c572c582f49dee9917",
-      "download_timestamp": "2026-12-23T19:51:02.196307+00:00",
       "source_url": "https://zenodo.org/api/records/18341896/files/Reconstructed%20Chennai%20Trajectory%20data%20Part%202%203.00-3.15%20PM%20(updated).xlsx/content",
+      "download_timestamp": "2026-12-23T19:51:02.196307+00:00",
+      "scope": "full",
       "zenodo_checksum": "md5:8feb33c9f44565a41c70462ec534a30b"
     }
   ],
-  "records_checked": [
-    {
+  "sources": {
+    "18341896": {
+      "files": [],
+      "title": "Reconstructed Chennai vehicle trajectory data",
       "doi": "10.5281/zenodo.18341896",
       "license": "cc-by-4.0",
-      "files": {
+      "creators": [
+        {
+          "name": "Azam, Md Shafiul",
+          "affiliation": null,
+          "orcid": "0000-0002-3744-3679"
+        }
+      ],
+      "url": "https://zenodo.org/api/records/18341896",
+      "listed": {
         "Reconstructed Chennai Trajectory Data Part 1 2.45-3.00 PM (updated).xlsx": 6350653,
         "Reconstructed Chennai Trajectory data Part 2 3.00-3.15 PM (updated).xlsx": 6091931,
         "Data description.pdf": 106461
       }
     },
-    {
+    "21343860": {
+      "files": [
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Kinematic Validation in Heterogeneous Highway Work Zones",
+          "doi": "10.5281/zenodo.21343860",
+          "license": "cc-by-4.0",
+          "filename": "Drone_Laps_Work Zone Validation.zip",
+          "file_size_mb": 0.144266,
+          "size_bytes": 144266,
+          "sha256": "55c032d54c895dd55726d697203bd6df2bf3796a2c2478323923f0fbed7034be",
+          "source_url": "https://zenodo.org/api/records/21343860/files/Drone_Laps_Work%20Zone%20Validation.zip/content",
+          "download_timestamp": "2026-12-23T20:11:53.504752+00:00",
+          "scope": "full",
+          "zenodo_checksum": "md5:378b1f98c1ffc422c6dcf1613952ed40"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Kinematic Validation in Heterogeneous Highway Work Zones",
+          "doi": "10.5281/zenodo.21343860",
+          "license": "cc-by-4.0",
+          "filename": "V-Box Laps_Work Zone Validation.zip",
+          "file_size_mb": 0.183681,
+          "size_bytes": 183681,
+          "sha256": "29fa145fccced3c12ef156dff293476463d4a0798a5c4ffbe047082082529828",
+          "source_url": "https://zenodo.org/api/records/21343860/files/V-Box%20Laps_Work%20Zone%20Validation.zip/content",
+          "download_timestamp": "2026-12-23T20:11:54.631110+00:00",
+          "scope": "full",
+          "zenodo_checksum": "md5:08c01a652ea5ba9075394f396d1ecd86"
+        }
+      ],
+      "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Kinematic Validation in Heterogeneous Highway Work Zones",
+      "doi": "10.5281/zenodo.21343860",
+      "license": "cc-by-4.0",
+      "creators": [
+        {
+          "name": "Patel, Amit Kumar",
+          "affiliation": "Indian Institute of Technology Hyderabad",
+          "orcid": "0009-0001-8091-2426"
+        },
+        {
+          "name": "Pawar, Digvijay S.",
+          "affiliation": "Indian Institute of Technology Hyderabad",
+          "orcid": "0000-0003-4228-3283"
+        }
+      ],
+      "url": "https://zenodo.org/api/records/20398272",
+      "listed": {
+        "Drone_Laps_Work Zone Validation.zip": 144266,
+        "V-Box Laps_Work Zone Validation.zip": 183681
+      }
+    },
+    "16946653": {
+      "files": [
+        {
+          "title": "Accident Data of Selected Indian Highways for Accident Severity Prediction Using Machine Learning Models",
+          "doi": "10.5281/zenodo.16946653",
+          "license": "cc-by-4.0",
+          "filename": "ETP_4_New_Data_Accidents.csv",
+          "file_size_mb": 0.345984,
+          "size_bytes": 345984,
+          "sha256": "998219e737ee2eb2d9105644abd6fd4eb144980c9c2889d906e06a81907ca867",
+          "source_url": "https://zenodo.org/api/records/16946653/files/ETP_4_New_Data_Accidents.csv/content",
+          "download_timestamp": "2026-12-23T20:11:57.065763+00:00",
+          "scope": "full",
+          "zenodo_checksum": "md5:d56fc2265d1a5819ab7638cc50613592"
+        }
+      ],
+      "title": "Accident Data of Selected Indian Highways for Accident Severity Prediction Using Machine Learning Models",
+      "doi": "10.5281/zenodo.16946653",
+      "license": "cc-by-4.0",
+      "creators": [
+        {
+          "name": "Khanum, Humera",
+          "affiliation": "Symbiosis International University Symbiosis Institute of Technology",
+          "orcid": "0000-0003-2689-6370"
+        },
+        {
+          "name": "Garg, Anshul",
+          "affiliation": "Lovely Professional University",
+          "orcid": "0000-0002-7759-9408"
+        },
+        {
+          "name": "Faheem, Dr Mir Iqbal",
+          "affiliation": "Deccan College of Engineering and Technology",
+          "orcid": "0000-0003-1674-4883"
+        },
+        {
+          "name": "Kulkarni, Rushikesh",
+          "affiliation": "Symbiosis International University Symbiosis Institute of Technology",
+          "orcid": "0000-0002-1755-8794"
+        }
+      ],
+      "url": "https://zenodo.org/api/records/16946653",
+      "listed": {
+        "ETP_4_New_Data_Accidents.csv": 345984
+      }
+    },
+    "17745348": {
+      "files": [
+        {
+          "title": "Microscopic Vehicle Trajectories from Heterogeneous and Area-Based Traffic",
+          "doi": "10.5281/zenodo.17745348",
+          "license": "cc-by-4.0",
+          "filename": "del2_prefix.csv",
+          "file_size_mb": 40.0,
+          "size_bytes": 40000000,
+          "sha256": "a7227a25d12e97b5201a0e127382dc6f074a77aa21b36ef7a2c97646863db26e",
+          "source_url": "https://zenodo.org/api/records/17745348/files/Micropscopic%20Vehicle%20Trajectories.csv/content",
+          "download_timestamp": "2026-12-23T20:12:25.307109+00:00",
+          "scope": "bytes 0-39999999 of 495174997",
+          "zenodo_checksum": "md5:b63f3e792c0c1ec74e2198de1f647d4a"
+        },
+        {
+          "title": "Microscopic Vehicle Trajectories from Heterogeneous and Area-Based Traffic",
+          "doi": "10.5281/zenodo.17745348",
+          "license": "cc-by-4.0",
+          "filename": "Readme.txt",
+          "file_size_mb": 0.002969,
+          "size_bytes": 2969,
+          "sha256": "170bea9b168edfa865bc5ad57ba324415f80f515ad78298de35262089f5fd755",
+          "source_url": "https://zenodo.org/api/records/17745348/files/Readme.txt/content",
+          "download_timestamp": "2026-12-23T20:12:25.912745+00:00",
+          "scope": "full",
+          "zenodo_checksum": "md5:e92ee192cd65fc935048b2a4e7670578"
+        }
+      ],
+      "title": "Microscopic Vehicle Trajectories from Heterogeneous and Area-Based Traffic",
       "doi": "10.5281/zenodo.17745348",
       "license": "cc-by-4.0",
-      "files": {
+      "creators": [
+        {
+          "name": "Ali, Yawar",
+          "affiliation": "Indian Institute of Technology Delhi",
+          "orcid": "0000-0002-7188-2579"
+        },
+        {
+          "name": "Rao, K Ramachandra",
+          "affiliation": "Indian Institute of Technology Delhi",
+          "orcid": "0000-0002-7229-519X"
+        },
+        {
+          "name": "Bhaskar, Ashish",
+          "affiliation": "Queensland University of Technology",
+          "orcid": "0000-0001-9679-5706"
+        },
+        {
+          "name": "Chatterjee, Niladri",
+          "affiliation": "Indian Institute of Technology",
+          "orcid": "0000-0003-3832-4003"
+        }
+      ],
+      "url": "https://zenodo.org/api/records/17745348",
+      "listed": {
         "VK.png": 225552,
         "Micropscopic Vehicle Trajectories.csv": 495174997,
         "VQ.png": 225423,
@@ -70,7 +231,436 @@
         "Lateral Acceleration.png": 83716,
         "QK.png": 192902,
         "Readme.txt": 2969
+      },
+      "skipped_full": "495174997 bytes exceeds both 200 MB and 350 MB. HTTP 206 prefix only."
+    },
+    "20398273": {
+      "files": [
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "DFS extraction_L1.xlsx",
+          "file_size_mb": 0.026894,
+          "size_bytes": 26894,
+          "sha256": "37b78bf7f257763959d4c190eb860cb0adb79034247b26b7f0b4a21d0fdc67fe",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:12:48.660348+00:00",
+          "scope": "validation_data/DataFromSky_Trajectory/DFS extraction_L1.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "DFS extraction_L2.xlsx",
+          "file_size_mb": 0.024331,
+          "size_bytes": 24331,
+          "sha256": "b0be4049947f3f23736b7e1ea90293ff8a8d6c946682f2b7ee975c3435a83acf",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:12:50.596958+00:00",
+          "scope": "validation_data/DataFromSky_Trajectory/DFS extraction_L2.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "DFS extraction_L3.xlsx",
+          "file_size_mb": 0.025001,
+          "size_bytes": 25001,
+          "sha256": "d2cadc269cc84e893eab9310cfa902702747c6934a6415370196925340bb3e64",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:12:52.635732+00:00",
+          "scope": "validation_data/DataFromSky_Trajectory/DFS extraction_L3.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "DFS extraction_L4.xlsx",
+          "file_size_mb": 0.026291,
+          "size_bytes": 26291,
+          "sha256": "c94e708c9a446aae69f99f5188ec91714a43637d819331ee9141743411e8cc6a",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:12:54.910932+00:00",
+          "scope": "validation_data/DataFromSky_Trajectory/DFS extraction_L4.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "DFS extraction_L5.xlsx",
+          "file_size_mb": 0.024577,
+          "size_bytes": 24577,
+          "sha256": "88229ba91a8069c973b62a463a2d70ef2041c95f0ee5f727f0e22bda1a482bc7",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:12:56.852067+00:00",
+          "scope": "validation_data/DataFromSky_Trajectory/DFS extraction_L5.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "DFS extraction_L6.xlsx",
+          "file_size_mb": 0.03599,
+          "size_bytes": 35990,
+          "sha256": "456512e69f7084c06b3fb5061d421d5fc8104514d2242e6e9ab2b8aca7eae8d9",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:12:59.520880+00:00",
+          "scope": "validation_data/DataFromSky_Trajectory/DFS extraction_L6.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "DFS extraction_L7.xlsx",
+          "file_size_mb": 0.032168,
+          "size_bytes": 32168,
+          "sha256": "d6a1311f2ab40129f57ba0beb1036a4b31fca6489aa6f89476868e519af3b278",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:13:33.775175+00:00",
+          "scope": "validation_data/DataFromSky_Trajectory/DFS extraction_L7.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "Pipeline extracted_L1.xlsx",
+          "file_size_mb": 0.025035,
+          "size_bytes": 25035,
+          "sha256": "d729a98d0ac00190e4b3059b4df5b09499cc36b07029ece1c988267f1e7eb0b4",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:13:36.007523+00:00",
+          "scope": "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L1.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "Pipeline extracted_L2.xlsx",
+          "file_size_mb": 0.023412,
+          "size_bytes": 23412,
+          "sha256": "c1ea1e18a6d59eb67bab190ad74e34e0de55854edcbb3a42efe72351bd348f27",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:13:37.868673+00:00",
+          "scope": "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L2.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "Pipeline extracted_L3.xlsx",
+          "file_size_mb": 0.023448,
+          "size_bytes": 23448,
+          "sha256": "79c126ddd983d7671a7e13e5057276a4d1d6a95d1aca4bc98273cb788a5e637e",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:13:40.251830+00:00",
+          "scope": "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L3.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "Pipeline extracted_L4.xlsx",
+          "file_size_mb": 0.025084,
+          "size_bytes": 25084,
+          "sha256": "8121690b06f4bbbeeeb477a18bf6c46da66c3c9632760aa8f33d0a878519d1ac",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:13:42.131872+00:00",
+          "scope": "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L4.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "Pipeline extracted_L5.xlsx",
+          "file_size_mb": 0.023257,
+          "size_bytes": 23257,
+          "sha256": "7ac91c55c2f374eda8d6e7f29cf922da4703c2f6ee0f0427f63daf43c65925a3",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:13:44.148801+00:00",
+          "scope": "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L5.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "Pipeline extracted_L6.xlsx",
+          "file_size_mb": 0.034858,
+          "size_bytes": 34858,
+          "sha256": "54ba561dbc8f8ae77c0ee46661bd444d106ca6bc1285d756ce586e6b61be7bc3",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:13:45.943425+00:00",
+          "scope": "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L6.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "Pipeline extracted_L7.xlsx",
+          "file_size_mb": 0.029614,
+          "size_bytes": 29614,
+          "sha256": "41e898ff935048646a1f0eb90424cfa671a7dd59eac6c4d8914c712ad06d81d3",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:13:47.832278+00:00",
+          "scope": "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L7.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "sample trajectory output.xlsx",
+          "file_size_mb": 12.920946,
+          "size_bytes": 12920946,
+          "sha256": "0f4a25fb20001e9c108cbc88b70ffe88aae69e9188b2ae3b6ad2e6bdf8249e60",
+          "source_url": "https://zenodo.org/api/records/20398273/files/sample_data.zip/content",
+          "download_timestamp": "2026-12-23T20:12:44.154317+00:00",
+          "scope": "sample_data/sample trajectory output.xlsx",
+          "zenodo_checksum": "md5:c2d264d09feef3586324f45af949f8ea"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "V-Box_L1.xlsx",
+          "file_size_mb": 0.02209,
+          "size_bytes": 22090,
+          "sha256": "b13ae9c1037880f0433e947da17f0a3aa824ce152cf7cef6885da51a3260cec5",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:13:50.039976+00:00",
+          "scope": "validation_data/V-Box_Trajectory/V-Box_L1.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "V-Box_L2.xlsx",
+          "file_size_mb": 0.015182,
+          "size_bytes": 15182,
+          "sha256": "43747700ca948710176d64213ee7aae974f5c3040f27bef3b536f3405ab46ac6",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:13:51.849940+00:00",
+          "scope": "validation_data/V-Box_Trajectory/V-Box_L2.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "V-Box_L3.xlsx",
+          "file_size_mb": 0.014828,
+          "size_bytes": 14828,
+          "sha256": "4c7497aee77e499a7501100957708da5c156af270c32cc17e5ef183b412f46d8",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:13:53.844166+00:00",
+          "scope": "validation_data/V-Box_Trajectory/V-Box_L3.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "V-Box_L4.xlsx",
+          "file_size_mb": 0.015899,
+          "size_bytes": 15899,
+          "sha256": "4b598ba36245e678ceda657a9ec282ba0476e424639697c42b25fab7c43e7290",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:13:55.721977+00:00",
+          "scope": "validation_data/V-Box_Trajectory/V-Box_L4.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "V-Box_L5.xlsx",
+          "file_size_mb": 0.014666,
+          "size_bytes": 14666,
+          "sha256": "864dc863b8e5526dfb4b656632e0b2079c82a40d35a0dbfebdb8d0cc6fa881e0",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:13:57.713049+00:00",
+          "scope": "validation_data/V-Box_Trajectory/V-Box_L5.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "V-Box_L6.xlsx",
+          "file_size_mb": 0.021514,
+          "size_bytes": 21514,
+          "sha256": "4f41567f1b794a4ba302e9e3f28f9581c39fb38c89f005ae6e05e1589d847c92",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:16:05.854225+00:00",
+          "scope": "validation_data/V-Box_Trajectory/V-Box_L6.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        },
+        {
+          "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+          "doi": "10.5281/zenodo.20398273",
+          "license": "cc-by-4.0",
+          "filename": "V-Box_L7.xlsx",
+          "file_size_mb": 0.011847,
+          "size_bytes": 11847,
+          "sha256": "bf01a8cdecea6c135a070c536f98363daebed85a738635c98ba27df72223a15b",
+          "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
+          "download_timestamp": "2026-12-23T20:16:10.527658+00:00",
+          "scope": "validation_data/V-Box_Trajectory/V-Box_L7.xlsx",
+          "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
+        }
+      ],
+      "title": "A UAV-Based Framework for Vehicle Trajectory Extraction and Validation in Highway Work Zones under Mixed Traffic Conditions",
+      "doi": "10.5281/zenodo.20398273",
+      "license": "cc-by-4.0",
+      "creators": [
+        {
+          "name": "Patel, Amit Kumar",
+          "affiliation": "Indian Institute of Technology Hyderabad",
+          "orcid": "0009-0001-8091-2426"
+        },
+        {
+          "name": "Pawar, Digvijay S.",
+          "affiliation": "Indian Institute of Technology Hyderabad",
+          "orcid": "0000-0003-4228-3283"
+        }
+      ],
+      "url": "https://zenodo.org/api/records/20398273",
+      "listed": {
+        "sample_data.zip": 6649839854,
+        "validation_data.zip": 5096130469
+      },
+      "skipped_full": "Archives over 350 MB. Only ZIP directory and selected spreadsheet members requested.",
+      "members": {
+        "sample_data.zip": {
+          "sample_data/": 0,
+          "sample_data/after stitching.png": 381659,
+          "sample_data/anova_inter_Autorickshaw.png": 71853,
+          "sample_data/anova_inter_Car.png": 79080,
+          "sample_data/anova_inter_CV.png": 66894,
+          "sample_data/anova_inter_Motorcycle.png": 71584,
+          "sample_data/anova_intra_Entry_to_Diversion.png": 82792,
+          "sample_data/anova_intra_Exit_from_Diversion.png": 82019,
+          "sample_data/before stitching.png": 366645,
+          "sample_data/sample output video.mp4": 2900859408,
+          "sample_data/sample trajectory output.xlsx": 12920946,
+          "sample_data/sample video.MP4": 3760590791,
+          "sample_data/sample_car_acceleration_histogram.png": 44354,
+          "sample_data/sample_car_acceleration_profile.png": 181043
+        },
+        "validation_data.zip": {
+          "validation_data/": 0,
+          "validation_data/DataFromSky_Trajectory/": 0,
+          "validation_data/DataFromSky_Trajectory/DFS extraction_L1.xlsx": 26894,
+          "validation_data/DataFromSky_Trajectory/DFS extraction_L2.xlsx": 24331,
+          "validation_data/DataFromSky_Trajectory/DFS extraction_L3.xlsx": 25001,
+          "validation_data/DataFromSky_Trajectory/DFS extraction_L4.xlsx": 26291,
+          "validation_data/DataFromSky_Trajectory/DFS extraction_L5.xlsx": 24577,
+          "validation_data/DataFromSky_Trajectory/DFS extraction_L6.xlsx": 35990,
+          "validation_data/DataFromSky_Trajectory/DFS extraction_L7.xlsx": 32168,
+          "validation_data/ProposedPipeline_Trajectory/": 0,
+          "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L1.xlsx": 25035,
+          "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L2.xlsx": 23412,
+          "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L3.xlsx": 23448,
+          "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L4.xlsx": 25084,
+          "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L5.xlsx": 23257,
+          "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L6.xlsx": 34858,
+          "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L7.xlsx": 29614,
+          "validation_data/UAV video/": 0,
+          "validation_data/UAV video/sample_DFS_annotated video.mp4": 1363174181,
+          "validation_data/UAV video/sample_validation_UAV_video.MP4": 3760708550,
+          "validation_data/V-Box_Trajectory/": 0,
+          "validation_data/V-Box_Trajectory/V-Box_L1.xlsx": 22090,
+          "validation_data/V-Box_Trajectory/V-Box_L2.xlsx": 15182,
+          "validation_data/V-Box_Trajectory/V-Box_L3.xlsx": 14828,
+          "validation_data/V-Box_Trajectory/V-Box_L4.xlsx": 15899,
+          "validation_data/V-Box_Trajectory/V-Box_L5.xlsx": 14666,
+          "validation_data/V-Box_Trajectory/V-Box_L6.xlsx": 21514,
+          "validation_data/V-Box_Trajectory/V-Box_L7.xlsx": 11847,
+          "validation_data/Validation_Plots/": 0,
+          "validation_data/Validation_Plots/DFS vs Proposed_Acceleration.png": 80654,
+          "validation_data/Validation_Plots/DFS vs Proposed_Speed.png": 66616,
+          "validation_data/Validation_Plots/V-Box vs Proposed_Acceleration.png": 119189,
+          "validation_data/Validation_Plots/V-Box vs Proposed_Speed.png": 92589
+        }
       }
+    },
+    "osm": {
+      "doi": null,
+      "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A60%5D%3B%0Anode%5Bhighway%3Dbus_stop%5D%2810.72%2C78.07%2C11.35%2C78.57%29-%3E.stops%3B%0Away%28around.stops%3A42%29%5Bhighway~%22%5E%28primary%7Csecondary%7Ctrunk%29%24%22%5D%5Blanes%3D2%5D%5Boneway%21~%22%5E%28yes%7C1%29%24%22%5D-%3E.ways%3B%0Anode.stops%28around.ways%3A42%29-%3E.s%3B%0A%28.s%3B%20.ways%3B%20way%28around.s%3A155%29%5Bhighway~%22%5E%28tertiary%7Cunclassified%7Cresidential%7Cliving_street%7Cservice%7Cprimary%7Csecondary%7Ctrunk%29%24%22%5D%3Bnode%28around.s%3A155%29%5Bhighway%3Dcrossing%5D%3Bnode%28around.s%3A1900%29%5Bplace~%22%5E%28village%7Chamlet%7Ctown%7Ccity%29%24%22%5D%3B%29%3B%0Aout%20body%20geom%3B",
+      "title": "Tamil Nadu village bus stops and junctions",
+      "license": "ODbL 1.0",
+      "attribution": "\u00a9 OpenStreetMap contributors",
+      "stamp": "REAL OSM RURAL VILLAGE GEOMETRY + PARAMETRIC OPERATING-SPEED SWEEP (LOCAL CAMERA SPEED SURVEY REQUIRED BEFORE CONSTRUCTION)",
+      "files": [
+        {
+          "doi": null,
+          "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A60%5D%3B%0Anode%5Bhighway%3Dbus_stop%5D%2810.72%2C78.07%2C11.35%2C78.57%29-%3E.stops%3B%0Away%28around.stops%3A42%29%5Bhighway~%22%5E%28primary%7Csecondary%7Ctrunk%29%24%22%5D%5Blanes%3D2%5D%5Boneway%21~%22%5E%28yes%7C1%29%24%22%5D-%3E.ways%3B%0Anode.stops%28around.ways%3A42%29-%3E.s%3B%0A%28.s%3B%20.ways%3B%20way%28around.s%3A155%29%5Bhighway~%22%5E%28tertiary%7Cunclassified%7Cresidential%7Cliving_street%7Cservice%7Cprimary%7Csecondary%7Ctrunk%29%24%22%5D%3Bnode%28around.s%3A155%29%5Bhighway%3Dcrossing%5D%3Bnode%28around.s%3A1900%29%5Bplace~%22%5E%28village%7Chamlet%7Ctown%7Ccity%29%24%22%5D%3B%29%3B%0Aout%20body%20geom%3B",
+          "title": "Tamil Nadu village bus stops and junctions",
+          "license": "ODbL 1.0",
+          "attribution": "\u00a9 OpenStreetMap contributors",
+          "stamp": "REAL OSM RURAL VILLAGE GEOMETRY + PARAMETRIC OPERATING-SPEED SWEEP (LOCAL CAMERA SPEED SURVEY REQUIRED BEFORE CONSTRUCTION)",
+          "filename": "osm.json",
+          "sha256": "dc946ea70aff6008939b9f32c10a88aad859331deb630db4d05055585342ac88",
+          "size_bytes": 173891,
+          "source_url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A60%5D%3B%0Anode%5Bhighway%3Dbus_stop%5D%2810.72%2C78.07%2C11.35%2C78.57%29-%3E.stops%3B%0Away%28around.stops%3A42%29%5Bhighway~%22%5E%28primary%7Csecondary%7Ctrunk%29%24%22%5D%5Blanes%3D2%5D%5Boneway%21~%22%5E%28yes%7C1%29%24%22%5D-%3E.ways%3B%0Anode.stops%28around.ways%3A42%29-%3E.s%3B%0A%28.s%3B%20.ways%3B%20way%28around.s%3A155%29%5Bhighway~%22%5E%28tertiary%7Cunclassified%7Cresidential%7Cliving_street%7Cservice%7Cprimary%7Csecondary%7Ctrunk%29%24%22%5D%3Bnode%28around.s%3A155%29%5Bhighway%3Dcrossing%5D%3Bnode%28around.s%3A1900%29%5Bplace~%22%5E%28village%7Chamlet%7Ctown%7Ccity%29%24%22%5D%3B%29%3B%0Aout%20body%20geom%3B",
+          "download_timestamp": "2026-12-23T20:17:48.874553+00:00"
+        }
+      ],
+      "http_status": 200,
+      "map_time": "2026-12-23T20:10:21Z"
     }
-  ]
+  },
+  "issues": [
+    {
+      "time": "2026-12-23T20:14:22.214827+00:00",
+      "source": "validation_data.zip",
+      "reason": "[WinError 10054] An existing connection was forcibly closed by the remote host"
+    }
+  ],
+  "api": {
+    "18341896": {
+      "url": "https://zenodo.org/api/records/18341896",
+      "status": 200,
+      "resolved": "10.5281/zenodo.18341896"
+    },
+    "20398272": {
+      "url": "https://zenodo.org/api/records/20398272",
+      "status": 200,
+      "resolved": "10.5281/zenodo.21343860"
+    },
+    "21343860": {
+      "url": "https://zenodo.org/api/records/21343860",
+      "status": 200,
+      "resolved": "10.5281/zenodo.21343860"
+    },
+    "16946653": {
+      "url": "https://zenodo.org/api/records/16946653",
+      "status": 200,
+      "resolved": "10.5281/zenodo.16946653"
+    },
+    "17745348": {
+      "url": "https://zenodo.org/api/records/17745348",
+      "status": 200,
+      "resolved": "10.5281/zenodo.17745348"
+    },
+    "20398273": {
+      "url": "https://zenodo.org/api/records/20398273",
+      "status": 200,
+      "resolved": "10.5281/zenodo.20398273"
+    }
+  }
 }

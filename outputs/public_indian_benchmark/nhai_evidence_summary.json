@@ -1,0 +1,132 @@
+{
+  "stamp": "DOI 10.5281/zenodo.16946653 | Pune\u2013Solapur, Barwa Adda\u2013Panagarh, Chengapally\u2013Walayar and Nagpur | national highways, retrospective records, no site-level attribution",
+  "doi": "10.5281/zenodo.16946653",
+  "license": "CC BY 4.0",
+  "codebooks": [
+    "https://doi.org/10.1016/j.mex.2025.103728",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10787871/"
+  ],
+  "reported_corridors": {
+    "Pune\u2013Solapur NH-9": 2804,
+    "Barwa Adda\u2013Panagarh NH-2": 3710,
+    "Chengapally\u2013Walayar": 422,
+    "Nagpur region": 1180
+  },
+  "notes": "Corridor counts are record metadata only. Accident_Location_A encodes urban/rural. No corridor or crash ID, crossing, intersection or overtaking column. No per-corridor severity assignment. Shares use all fatal + grievous rows as denominator. Missing second vehicles are unknown. Either vehicle field counts once per row. Bus codes 3/4, truck/MAV 5/15. 18:00\u201305:59 is a clock proxy, weather 2 is mist/fog. No visibility measurement. Overspeed uses Causes_D=2 from the authors' earlier Indian highway coding scheme. Categories overlap. Repeated records prevent treating row counts as unique crashes.",
+  "missing": {
+    "Date": 0,
+    "Day_of_Week": 0,
+    "Time_of_Accident": 0,
+    "Accident_Location_A": 0,
+    "Accident_Location_A_Chainage_km": 0,
+    "Accident_Location_A_Chainage_km_RoadSide": 0,
+    "Accident_Severity_C": 0,
+    "Causes_D": 0,
+    "Road_Feature_E": 0,
+    "Road_Condition_F": 0,
+    "Weather_Conditions_H": 0,
+    "Vehicle_Type_Involved_J_V1": 0,
+    "Vehicle_Type_Involved_J_V2": 6154
+  },
+  "duplicate_rows": 4063,
+  "matching_half_pairs": 4054,
+  "source_rows": {
+    "rows": 8116,
+    "severity": {
+      "Fatal": 708,
+      "Grievous": 2904,
+      "Minor": 3088,
+      "No injury": 1416
+    },
+    "severe": 3612,
+    "invalid_serious_times": 0,
+    "missing_v2_serious": 2670,
+    "shares": {
+      "Overspeed code 2": {
+        "rows": 1814,
+        "percent": 50.221483942414174
+      },
+      "Pedestrian code 9": {
+        "rows": 272,
+        "percent": 7.530454042081949
+      },
+      "Bus or minibus": {
+        "rows": 124,
+        "percent": 3.433001107419712
+      },
+      "Truck or multi-axle": {
+        "rows": 976,
+        "percent": 27.021040974529345
+      },
+      "Bus / heavy union": {
+        "rows": 1066,
+        "percent": 29.512735326688816
+      },
+      "18:00\u201305:59": {
+        "rows": 1864,
+        "percent": 51.605758582502766
+      },
+      "Mist or fog": {
+        "rows": 540,
+        "percent": 14.950166112956811
+      },
+      "Night or mist/fog": {
+        "rows": 2110,
+        "percent": 58.41638981173865
+      }
+    }
+  },
+  "distinct_rows": {
+    "rows": 4053,
+    "severity": {
+      "Fatal": 352,
+      "Grievous": 1450,
+      "Minor": 1542,
+      "No injury": 709
+    },
+    "severe": 1802,
+    "invalid_serious_times": 0,
+    "missing_v2_serious": 1333,
+    "shares": {
+      "Overspeed code 2": {
+        "rows": 907,
+        "percent": 50.33296337402886
+      },
+      "Pedestrian code 9": {
+        "rows": 136,
+        "percent": 7.547169811320755
+      },
+      "Bus or minibus": {
+        "rows": 61,
+        "percent": 3.3851276359600444
+      },
+      "Truck or multi-axle": {
+        "rows": 486,
+        "percent": 26.9700332963374
+      },
+      "Bus / heavy union": {
+        "rows": 530,
+        "percent": 29.41176470588235
+      },
+      "18:00\u201305:59": {
+        "rows": 931,
+        "percent": 51.664816870144286
+      },
+      "Mist or fog": {
+        "rows": 268,
+        "percent": 14.872364039955604
+      },
+      "Night or mist/fog": {
+        "rows": 1052,
+        "percent": 58.379578246392896
+      }
+    }
+  },
+  "unavailable": [
+    "corridor-specific severity",
+    "overtaking",
+    "junction manoeuvre",
+    "crossing action",
+    "measured visibility"
+  ]
+}

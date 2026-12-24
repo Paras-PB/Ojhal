@@ -83,3 +83,27 @@ def posted_status(v_mps, posted_limit_kmh):
         if v_mps * 3.6 <= posted_limit_kmh
         else "ABOVE_VERIFIED_POSTED_LIMIT"
     )
+
+
+SENSITIVITY_LABEL = "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2"
+
+
+def parametric_sensitivity_sweep(d_available_m):
+    """Fixed independent scenarios only. No weather or tyre measurements assumed."""
+    if d_available_m < 0 or not isfinite(d_available_m):
+        raise ValueError("Invalid reveal distance")
+    rows = []
+    for f in (0.25, 0.30, 0.35):
+        for v in (25, 30, 40, 50, 60, 80):
+            ssd = continuous_ssd_m(v / 3.6, f=f)
+            rows.append(
+                dict(
+                    label=SENSITIVITY_LABEL,
+                    f=f,
+                    speed_kmh=v,
+                    d_available_m=d_available_m,
+                    ssd_m=ssd,
+                    margin_m=d_available_m - ssd,
+                )
+            )
+    return rows

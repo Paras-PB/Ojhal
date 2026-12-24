@@ -15,9 +15,9 @@ def main():
     summary, rows, cars = benchmark(data, manifest)
     OUT.mkdir(parents=True, exist_ok=True)
     write_json(OUT / "benchmark_summary.json", summary)
-    pd.DataFrame(rows).assign(watermark=PUBLIC, doi=manifest["doi"]).to_csv(
-        OUT / "benchmark_scenarios.csv", index=False
-    )
+    pd.DataFrame(rows).assign(
+        watermark=PUBLIC, doi=manifest["doi"], location=summary["location"]
+    ).to_csv(OUT / "benchmark_scenarios.csv", index=False)
     plot(OUT, summary, rows, cars)
     publish(OUT, summary)
     print(PUBLIC)
@@ -31,6 +31,7 @@ def main():
         ].to_string(index=False)
     )
     print(OUT)
+    return summary
 
 
 if __name__ == "__main__":

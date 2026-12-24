@@ -4,7 +4,6 @@
     "title": "Reconstructed Chennai vehicle trajectory data",
     "doi": "10.5281/zenodo.18341896",
     "license": "cc-by-4.0",
-    "watermark": "PUBLIC INDIAN MIXED-TRAFFIC TRAJECTORY BENCHMARK (URBAN/UAV DOMAIN TRANSFER TEST - NOT RURAL TWO-LANE FIELD SITE)",
     "creators": [
       {
         "name": "Azam, Md Shafiul",
@@ -21,8 +20,9 @@
         "file_size_mb": 0.106461,
         "size_bytes": 106461,
         "sha256": "6c81b26de22844fedfc98fc0c0d948559ce1c1151679795f4bfa82c74550715c",
-        "download_timestamp": "2026-12-23T19:50:35.255235+00:00",
         "source_url": "https://zenodo.org/api/records/18341896/files/Data%20description.pdf/content",
+        "download_timestamp": "2026-12-23T19:50:35.255235+00:00",
+        "scope": "full",
         "zenodo_checksum": "md5:194ab46431cc6df2e94328171c8360f8"
       },
       {
@@ -33,8 +33,9 @@
         "file_size_mb": 6.350653,
         "size_bytes": 6350653,
         "sha256": "d9f76ace355b7223f9d470de54a44a2bf10d57c1fa36f9aeb428cf89757a755d",
-        "download_timestamp": "2026-12-23T19:50:48.771823+00:00",
         "source_url": "https://zenodo.org/api/records/18341896/files/Reconstructed%20Chennai%20Trajectory%20Data%20Part%201%202.45-3.00%20PM%20(updated).xlsx/content",
+        "download_timestamp": "2026-12-23T19:50:48.771823+00:00",
+        "scope": "full",
         "zenodo_checksum": "md5:3b02640620c2a3b72205e2029f7cc637"
       },
       {
@@ -45,34 +46,10 @@
         "file_size_mb": 6.091931,
         "size_bytes": 6091931,
         "sha256": "819e2a6c70584a34ce1c1d6b12bf37ff6771c904516de3c572c582f49dee9917",
-        "download_timestamp": "2026-12-23T19:51:02.196307+00:00",
         "source_url": "https://zenodo.org/api/records/18341896/files/Reconstructed%20Chennai%20Trajectory%20data%20Part%202%203.00-3.15%20PM%20(updated).xlsx/content",
+        "download_timestamp": "2026-12-23T19:51:02.196307+00:00",
+        "scope": "full",
         "zenodo_checksum": "md5:8feb33c9f44565a41c70462ec534a30b"
-      }
-    ],
-    "records_checked": [
-      {
-        "doi": "10.5281/zenodo.18341896",
-        "license": "cc-by-4.0",
-        "files": {
-          "Reconstructed Chennai Trajectory Data Part 1 2.45-3.00 PM (updated).xlsx": 6350653,
-          "Reconstructed Chennai Trajectory data Part 2 3.00-3.15 PM (updated).xlsx": 6091931,
-          "Data description.pdf": 106461
-        }
-      },
-      {
-        "doi": "10.5281/zenodo.17745348",
-        "license": "cc-by-4.0",
-        "files": {
-          "VK.png": 225552,
-          "Micropscopic Vehicle Trajectories.csv": 495174997,
-          "VQ.png": 225423,
-          "Longitudinal Acceleration.png": 74722,
-          "Speeds (kmph).png": 92507,
-          "Lateral Acceleration.png": 83716,
-          "QK.png": 192902,
-          "Readme.txt": 2969
-        }
       }
     ]
   },
@@ -1190,22 +1167,32 @@
       "Baseline": {
         "shift_m": 0,
         "recess_m": 0,
-        "target_kmh": null
+        "target_kmh": null,
+        "guardrail_m": 0
       },
       "Candidate_1_Sign_And_Farside_Stop": {
         "shift_m": 26,
         "recess_m": 0,
-        "target_kmh": null
+        "target_kmh": null,
+        "guardrail_m": 0
       },
       "Candidate_2_Calming_Only": {
         "shift_m": 0,
         "recess_m": 0,
-        "target_kmh": 30
+        "target_kmh": 30,
+        "guardrail_m": 0
       },
       "Candidate_3_Integrated_Bay_And_Calming": {
         "shift_m": 26,
         "recess_m": 3,
-        "target_kmh": 30
+        "target_kmh": 30,
+        "guardrail_m": 0
+      },
+      "Candidate_4_Bay_Calming_And_Channelization": {
+        "shift_m": 26,
+        "recess_m": 3,
+        "target_kmh": 30,
+        "guardrail_m": 20
       }
     }
   },
@@ -1214,6 +1201,7 @@
       "direction": 1,
       "candidate": "Baseline",
       "speed_kmh": 44.67331664552937,
+      "guardrail_m": 0,
       "nominal_margin_m": -52.19771793659987,
       "nominal_lower_bound": false,
       "worst_case_margin_m": -53.44771793659987,
@@ -1238,6 +1226,7 @@
       "direction": 1,
       "candidate": "Candidate_1_Sign_And_Farside_Stop",
       "speed_kmh": 44.67331664552937,
+      "guardrail_m": 0,
       "nominal_margin_m": 138.21381330243105,
       "nominal_lower_bound": true,
       "worst_case_margin_m": -53.44771793659987,
@@ -1262,6 +1251,7 @@
       "direction": 1,
       "candidate": "Candidate_2_Calming_Only",
       "speed_kmh": 30,
+      "guardrail_m": 0,
       "nominal_margin_m": -29.696111030208893,
       "nominal_lower_bound": false,
       "worst_case_margin_m": -30.946111030208893,
@@ -1286,6 +1276,7 @@
       "direction": 1,
       "candidate": "Candidate_3_Integrated_Bay_And_Calming",
       "speed_kmh": 30,
+      "guardrail_m": 0,
       "nominal_margin_m": 160.71542020882202,
       "nominal_lower_bound": true,
       "worst_case_margin_m": -26.946111030208893,
@@ -1303,6 +1294,31 @@
       "offset_plus_15": "4/8",
       "lateral_zero": "6/12",
       "lateral_one": "6/12",
+      "status": "RESIDUAL_DEFICIT",
+      "cost_inr": 354272
+    },
+    {
+      "direction": 1,
+      "candidate": "Candidate_4_Bay_Calming_And_Channelization",
+      "speed_kmh": 30,
+      "guardrail_m": 20,
+      "nominal_margin_m": 160.71542020882202,
+      "nominal_lower_bound": true,
+      "worst_case_margin_m": -26.946111030208893,
+      "deficit_count": 6,
+      "valid_scenario_count": 24,
+      "indeterminate_count": 0,
+      "pruned_count": 0,
+      "overall": "6/24",
+      "mode_A": "0/12",
+      "mode_B": "6/12",
+      "single_bus": "3/12",
+      "double_bus": "3/12",
+      "offset_minus_15": "4/8",
+      "offset_zero": "0/8",
+      "offset_plus_15": "2/8",
+      "lateral_zero": "2/12",
+      "lateral_one": "4/12",
       "status": "RESIDUAL_DEFICIT",
       "cost_inr": 404272
     }
@@ -1399,8 +1415,62 @@
       "source": "PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR"
     },
     {
-      "candidate": "Candidate_3_Integrated_Bay_And_Calming",
-      "item": "Pedestrian railing",
+      "candidate": "Candidate_4_Bay_Calming_And_Channelization",
+      "item": "90 cm triangular retroreflective warning sign installed",
+      "quantity": 2,
+      "unit": "each",
+      "rate_inr": 7166,
+      "cost_inr": 14332,
+      "source": "Puducherry PWD SOR 2024-25 rounded"
+    },
+    {
+      "candidate": "Candidate_4_Bay_Calming_And_Channelization",
+      "item": "Hot-applied thermoplastic",
+      "quantity": 12,
+      "unit": "sqm",
+      "rate_inr": 745,
+      "cost_inr": 8940,
+      "source": "Puducherry PWD SOR 2024-25 rounded"
+    },
+    {
+      "candidate": "Candidate_4_Bay_Calming_And_Channelization",
+      "item": "Transverse rumble strips",
+      "quantity": 2,
+      "unit": "set",
+      "rate_inr": 12000,
+      "cost_inr": 24000,
+      "source": "PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR"
+    },
+    {
+      "candidate": "Candidate_4_Bay_Calming_And_Channelization",
+      "item": "Raised trapezoidal speed table",
+      "quantity": 1,
+      "unit": "each",
+      "rate_inr": 85000,
+      "cost_inr": 85000,
+      "source": "PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR"
+    },
+    {
+      "candidate": "Candidate_4_Bay_Calming_And_Channelization",
+      "item": "Recessed lay-by paving",
+      "quantity": 105,
+      "unit": "sqm",
+      "rate_inr": 1900,
+      "cost_inr": 199500,
+      "source": "PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR"
+    },
+    {
+      "candidate": "Candidate_4_Bay_Calming_And_Channelization",
+      "item": "Waiting pad",
+      "quantity": 15,
+      "unit": "sqm",
+      "rate_inr": 1500,
+      "cost_inr": 22500,
+      "source": "PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR"
+    },
+    {
+      "candidate": "Candidate_4_Bay_Calming_And_Channelization",
+      "item": "Pedestrian guardrail",
       "quantity": 20,
       "unit": "m",
       "rate_inr": 2500,
@@ -1465,8 +1535,8 @@
         1500,
         "PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR"
       ],
-      "railing": [
-        "Pedestrian railing",
+      "pedestrian_guardrail_per_m": [
+        "Pedestrian guardrail",
         "m",
         2500,
         "PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR"
@@ -1488,8 +1558,16 @@
         "strips": 2,
         "table": 1,
         "paving": 105,
+        "pad": 15
+      },
+      "Candidate_4_Bay_Calming_And_Channelization": {
+        "sign": 2,
+        "markings": 12,
+        "strips": 2,
+        "table": 1,
+        "paving": 105,
         "pad": 15,
-        "railing": 20
+        "pedestrian_guardrail_per_m": 20
       }
     }
   }

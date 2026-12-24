@@ -1,6 +1,7 @@
 """Local 300 dpi plots and a timestamp-synchronised, two-panel MP4."""
 
 import cv2
+import imageio_ffmpeg
 import matplotlib
 
 matplotlib.use("Agg")
@@ -14,7 +15,7 @@ from .speed_validator import interval_at
 from .stress_test import layout, NAMES, scenarios
 
 INK, TEAL, RED, GOLD, SLATE = "#142c3a", "#007e79", "#c43f36", "#f5bc57", "#536f80"
-LABELS = ["Baseline", "Farside + signs", "Calming", "Integrated"]
+LABELS = ["Baseline", "Farside + signs", "Calming", "Bay + calming", "Bay + rail"]
 FIGS = [
     "fig1_bus_absent_vs_stopped",
     "fig2_mode_a_vs_mode_b_geometry",
@@ -156,16 +157,20 @@ def figures(out, result, cfg, footprint):
             for r in data
         ]
         ax.imshow(
-            np.reshape(vals, (4, 24)), aspect="auto", cmap=ListedColormap(colors), vmin=0, vmax=3
+            np.reshape(vals, (len(LABELS), 24)),
+            aspect="auto",
+            cmap=ListedColormap(colors),
+            vmin=0,
+            vmax=3,
         )
         ax.set_xticks(range(24), range(1, 25))
-        ax.set_yticks(range(4), LABELS)
+        ax.set_yticks(range(len(LABELS)), LABELS)
         ax.text(
             -0.02, 1.07, f"Travel {direction:+d}", transform=ax.transAxes, ha="right", weight="bold"
         )
         for j, offset in enumerate(("−15 m", "0 m", "+15 m")):
             ax.text((j + 0.5) / 3, 1.07, offset, transform=ax.transAxes, ha="center", weight="bold")
-        for y in (0.5, 1.5, 2.5):
+        for y in (0.5, 1.5, 2.5, 3.5):
             ax.axhline(y, color="white", lw=1)
         for x in range(1, 24):
             ax.axvline(x - 0.5, color="white", lw=3 if x % 8 == 0 else 1)
@@ -259,10 +264,31 @@ def dashed(im, a, b, color):
         )
 
 
+class BrowserVideo:
+    """Stream BGR frames to the locally bundled encoder for browser playback."""
+
+    def __init__(self, path):
+        self.pipe = imageio_ffmpeg.write_frames(
+            str(path),
+            (1280, 720),
+            fps=30,
+            codec="libx264",
+            pix_fmt_in="bgr24",
+            pix_fmt_out="yuv420p",
+            quality=None,
+            output_params=["-crf", "17", "-preset", "veryfast", "-movflags", "+faststart"],
+        )
+        self.pipe.send(None)
+
+    def write(self, frame):
+        self.pipe.send(np.ascontiguousarray(frame))
+
+    def release(self):
+        self.pipe.close()
+
+
 def video(out, path, cfg, footprint, tracks, h, result, privacy):
-    writer = cv2.VideoWriter(str(out), cv2.VideoWriter_fourcc(*"mp4v"), 30, (1280, 720))
-    if not writer.isOpened():
-        raise ValueError("Cannot open demo MP4 writer")
+    writer = BrowserVideo(out)
     d = cfg["directions"][0]
     target = cfg["crossing"]
     x0, x1, y0, y1 = cfg["bounds"]
