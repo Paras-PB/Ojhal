@@ -13,9 +13,10 @@ HERE = Path(__file__).parent
 def presets(reports):
     items = []
 
-    def add(name, stamp, bus, cfg, speed, eps=(0.0, 0.0), limit=None):
+    def add(key, name, stamp, bus, cfg, speed, eps=(0.0, 0.0), limit=None):
         items.append(
             dict(
+                key=key,
                 name=name,
                 stamp=stamp,
                 domain=(
@@ -51,6 +52,7 @@ def presets(reports):
         ep = r["clean"]["episodes"][0]
         err = r["interpolation_proxy"]
         add(
+            "chennai",
             "Chennai",
             r["watermark"] + " · 10.5281/zenodo.18341896 · Chennai, six-lane urban arterial",
             ep["bus"],
@@ -61,14 +63,15 @@ def presets(reports):
     for key in ("del2", "nh65"):
         if key in reports:
             m = reports[key]["scenario"]
-            add(m["name"], m["stamp"], m["bus"], m["config"], m["speed_kmh"], m["uncertainty"])
+            add(key, m["name"], m["stamp"], m["bus"], m["config"], m["speed_kmh"], m["uncertainty"])
     for site in reports.get("osm", {}).get("sites", []):
         m = site["sweeps"][1]
-        add(m["name"], m["stamp"], m["bus"], m["config"], 50)
+        add(str(site["stop_id"]), m["name"], m["stamp"], m["bus"], m["config"], 50)
     cfg = read_json(ROOT / "data/sample_synthetic/site_config.json")
     foot = read_json(ROOT / "data/sample_synthetic/bus_footprints.json")
     s = read_json(ROOT / "outputs/summary.json")
     add(
+        "synthetic",
         "Synthetic",
         MARK,
         foot["bus"],
@@ -83,6 +86,9 @@ def presets(reports):
 def generate(reports):
     template = (HERE / "workbench.html").read_text(encoding="utf8")
     js = (HERE / "raycast.js").read_text(encoding="utf8")
+    layout_costs = [
+        c["cost_inr"] for c in read_json(ROOT / "outputs/summary.json")["candidates"][:5]
+    ]
     data = json.dumps(presets(reports), allow_nan=False).replace("<", r"\u003c")
     header = head(
         "Workbench", active="Workbench", replay=bool({"chennai", "del2"} & reports.keys())
@@ -93,6 +99,9 @@ def generate(reports):
         template.replace("{{HEAD}}", header)
         .replace("/*CORE*/", js)
         .replace("/*PRESETS*/", data)
+        .replace("/*COSTS*/", json.dumps(layout_costs))
+        .replace("/*SCENE*/", (HERE / "road_plan.js").read_text(encoding="utf8"))
+        .replace("/*APP*/", (HERE / "workbench.js").read_text(encoding="utf8"))
         .replace("{{SENSITIVITY}}", SENSITIVITY_LABEL)
     )
     (ROOT / "outputs/ojhal_interactive_workbench.html").write_text(page, encoding="utf8")

@@ -115,6 +115,7 @@ def run():
         info += f"""<main class="paper"><div class="eyebrow">Tamil Nadu · {escape(site["ref"])} · Mapped stop</div>
         <h1>{escape(name)}</h1><p>{escape(site["road"])}</p>
         {facts([("Along road to junction", f"{site['l_m']:.2f} m"), ("Assumed width", f"{site['width_m']:.1f} m"), ("Proposed shift", f"{shift:.2f} m"), ("Bay recess", "3 m")])}
+        <div class="actions"><a href="../ojhal_interactive_workbench.html#{stop}">Inspect in workbench</a></div>
         <small class="source">{escape(stamp)}</small>
         <h2>Deficits by approach speed</h2>
         <p>A fixes the crossing. B follows the bus front or the end of the guardrail. Each column counts deficits per valid scenario. Calming caps the assumed speed at 30 km/h.</p>"""

@@ -138,3 +138,25 @@ def test_manifest_and_outputs():
             assert verified(entry["filename"]).stat().st_size == entry["size_bytes"]
     for name, n in [("benchmark", 120), ("nh65", 120), ("del2", 120), ("osm", 1440)]:
         assert len(pd.read_csv(OUT / f"{name}_scenarios.csv")) == n
+
+
+def test_workbench_bundle_is_current_and_self_contained():
+    page = (ROOT / "outputs/ojhal_interactive_workbench.html").read_text(encoding="utf8")
+    for name in ["workbench.css", "road_plan.js", "workbench.js", "raycast.js"]:
+        assert (ROOT / "src" / name).read_text(encoding="utf8") in page
+    assert "data:font/woff2;base64," in page and "SIL OPEN FONT LICENSE" in page.upper()
+    assert "<script src" not in page and "<link rel=" not in page
+    engine = page.split("const presets=", 1)[1]
+    items, end = json.JSONDecoder().raw_decode(engine)
+    assert items == presets(results())
+    assert len({item["key"] for item in items}) == 7
+    costs, _ = json.JSONDecoder().raw_decode(engine[end:].split("costs=", 1)[1])
+    assert costs == [s["cost_inr"] for s in read_json(ROOT / "outputs/summary.json")["candidates"]]
+    node = shutil.which("node")
+    if node:
+        subprocess.run(
+            [node, "--check", "-"],
+            input=page.split("<script>")[1].split("</script>")[0],
+            encoding="utf8",
+            check=True,
+        )
