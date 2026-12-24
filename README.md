@@ -82,7 +82,14 @@ python scripts/package_submission.py
 
 The [manifest](data/public_indian_benchmark/dataset_manifest.json) records source identifiers, creators, licences, sizes, timestamps, SHA-256 digests and download issues. Zenodo inputs are CC BY 4.0. DEL2 uses a 40 MB prefix in ID order. The older NH-65 ZIPs are read by byte range for workbook members only. A new Overpass response may reflect later edits. The mapped geometry is derived from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL 1.0. Keep the cached files for an exact rerun. Missing sources are flagged on the master page. The archive omits raw files and the workbook integration test requires fetching them.
 
-For workbench comparisons select a preset, drag the bus or edit the sliders, choose an emergence mode and run the matrix. The DEL2 passing speed starts below the scenario slider range and is retained until edited. Posted limits for public presets are hypothetical. Primary results use level grade and f = 0.35. Lower friction results carry the label **PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2**.
+**Try a layout in the [offline workbench](outputs/ojhal_interactive_workbench.html)**
+
+1. Choose a site and layout. Start with Chennai and compare the baseline with **4 · Bay + calming + rail**. Drag the bus or enter exact offsets. Select **Reset** to restore the site baseline.
+2. Play or scrub the modelled approach. **At reveal** moves the car to the first sustained clear view, or to the edge of coverage for a lower bound. The reported margin describes the full approach. **Replay** opens the separate reconstruction of recorded urban traffic.
+3. Select **Check 24 scenarios**. Pick a cell to see its geometry, then open **Sight distance** to inspect its margin. The two column groups test 0 m and 1 m encroachment. **Return to layout** clears the case. **Export CSV** saves all 24 cases with the current assumptions.
+4. Open **Source & method** for the dataset and assumptions. **Evidence** compares sites and links to detailed audits. Extract the complete ZIP to follow local links. The workbench itself includes its scripts, styles and [IBM Plex Sans font licence](src/fonts/OFL.txt) for offline use.
+
+The DEL2 passing speed starts below the scenario slider range and is retained until edited. Public posted limits are hypothetical. Primary results use level grade and f = 0.35. Lower friction results carry the label **PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2**.
 
 **SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE**
 

@@ -34,6 +34,17 @@ STYLE = """
 .sheet small{display:block}
 .sheet:last-child{border:0}
 details:target>summary{color:var(--blue)}
+.compare{max-height:none}
+.compare th{position:static}
+.compare .bar i{background:#697374}
+.compare td:nth-child(n+4) .bar i{background:#cf4b19}
+.narrow{display:none}
+@media(max-width:800px){
+.narrow{display:inline}.wide{display:none}
+.compare table{table-layout:fixed}.compare td,.compare th,.compare td:first-child,.compare th[colspan]{min-width:0;white-space:normal;padding:8px 3px;font-size:12px}
+.compare th[rowspan]{width:34%}.compare .bar{display:block;width:90%;height:4px;margin:3px 0}
+.compare small{font-size:11px}.paper{padding:17px 12px;margin-top:0;width:100%}
+}
 """
 
 
@@ -74,8 +85,8 @@ def overview(reports, synth):
     rows.append(("Synthetic", "Test fixture", 50, synth["candidates"], "ojhal_audit_report.html"))
     grid = [
         """<div class="scroll compare" tabindex="0"><table aria-label="Deficits by layout and pedestrian position"><thead>
-    <tr><th rowspan="2">Site / input speed</th><th colspan="2">3 · Bay and calming</th><th colspan="2">4 · Add 20 m guardrail</th></tr>
-    <tr><th>A · Crossing</th><th>B · Bus front</th><th>A · Crossing</th><th>B · Rail end or gap</th></tr></thead><tbody>"""
+    <tr><th rowspan="2">Site / speed</th><th colspan="2">3 · Bay<span class="wide"> and calming</span></th><th colspan="2">4 · <span class="wide">Add 20 m guardrail</span><span class="narrow">Add rail</span></th></tr>
+    <tr><th>A<span class="wide"> · Crossing</span></th><th>B<span class="wide"> · Bus front</span></th><th>A<span class="wide"> · Crossing</span></th><th>B<span class="wide"> · Rail end or gap</span></th></tr></thead><tbody>"""
     ]
     for name, context, v, layouts, url in rows:
         grid.append(
@@ -162,6 +173,8 @@ def source(key, r):
                 f'<div class="sheet"><a href="{SUB}site_{site["stop_id"]}.html">{escape(site["name"])} · {escape(site["ref"])}<small>Stop {site["stop_id"]}</small></a><span>{site["l_m"]:.2f} m to junction</span></div>'
             )
     body.append(f'<div class="actions"><a href="{SUB}{FILES[key]}_summary.json">Results JSON</a>')
+    if key in ("chennai", "del2", "nh65"):
+        body.append(f'<a href="ojhal_interactive_workbench.html#{key}">Inspect in workbench</a>')
     if key != "crashes":
         body.append(f'<a href="{SUB}{FILES[key]}_scenarios.csv">Scenarios CSV</a>')
     body.append("</div>")
@@ -178,8 +191,8 @@ def generate(reports, issues):
     page = [
         header,
         """<main class="paper"><div class="eyebrow">Intervention comparison</div>
-    <h1>Where does the stopping deficit remain?</h1>
-    <p>Each bar counts deficits in up to 12 scenarios. Shorter bars mean fewer deficits. The guardrail changes where a passenger can step into the road. A bus stopping early can leave a gap.</p>""",
+    <h1>Stopping deficits by site</h1>
+    <p>Each bar shows deficits in up to 12 scenarios. A tests the fixed crossing. B tests the bus front or the end of a guardrail. Select a site for the full audit.</p>""",
         overview(reports, synth),
         '<p class="muted">Both layouts assume a 3 m recess and a 30 km/h speed ceiling. Mapped stops use a 50 km/h approach for comparison. No local camera survey has been conducted.</p>',
         fold(
@@ -198,7 +211,7 @@ def generate(reports, issues):
             "Synthetic verification and friction sensitivity",
             f"<small>{MARK}</small>"
             + comparison(synth)
-            + '<div class="actions"><a href="ojhal_audit_report.html">Audit report</a><a href="ojhal_demo.mp4">Synthetic demo</a></div>'
+            + '<div class="actions"><a href="ojhal_audit_report.html">Audit report</a><a href="ojhal_interactive_workbench.html#synthetic">Inspect in workbench</a><a href="ojhal_demo.mp4">Synthetic demo</a></div>'
             + fold(
                 "Friction sensitivity",
                 f"<small>{SENSITIVITY_LABEL}</small>"
