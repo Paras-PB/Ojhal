@@ -1,0 +1,48 @@
+{
+  "mode": "field",
+  "video": "road.mp4",
+  "control_points": [],
+  "bounds": null,
+  "road_width_m": null,
+  "crossing": null,
+  "reference_lines_x": null,
+  "posted_limit_kmh": null,
+  "grade_pct": 0,
+  "driver_to_bumper_m": 2,
+  "directions": [
+    1
+  ],
+  "approach_y_m": {
+    "1": null,
+    "-1": null
+  },
+  "mode_b_curb": false,
+  "mode_b_offset_m": 0.5,
+  "zones": {
+    "approach_zone": null,
+    "conflict_zone": null,
+    "exit_zone": null
+  },
+  "other_obstructions": [],
+  "overtaking_track_ids": [],
+  "candidates": {
+    "Baseline": {
+      "shift_m": 0,
+      "recess_m": 0
+    },
+    "Candidate_1_Sign_And_Farside_Stop": {
+      "shift_m": 26,
+      "recess_m": 0
+    },
+    "Candidate_2_Calming_Only": {
+      "shift_m": 0,
+      "recess_m": 0,
+      "target_kmh": 30
+    },
+    "Candidate_3_Integrated_Bay_And_Calming": {
+      "shift_m": 26,
+      "recess_m": 3,
+      "target_kmh": 30
+    }
+  }
+}

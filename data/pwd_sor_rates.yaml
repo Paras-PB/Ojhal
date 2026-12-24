@@ -1,0 +1,20 @@
+source: https://pwd.py.gov.in/sites/default/files/psr-2024-25-puducherry-region.pdf
+survey_kit_inr:
+  tripod: [1000, 2000]
+  tape_or_wheel: [1000, 3000]
+  power_bank: [1000, 2000]
+  existing_phone_and_laptop: [0, 0]
+items:
+  sign: [90 cm triangular retroreflective warning sign installed, each, 7166, Puducherry PWD SOR 2024-25 rounded]
+  markings: [Hot-applied thermoplastic, sqm, 745, Puducherry PWD SOR 2024-25 rounded]
+  strips: [Transverse rumble strips, set, 12000, PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR]
+  table: [Raised trapezoidal speed table, each, 85000, PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR]
+  paving: [Recessed lay-by paving, sqm, 1900, PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR]
+  pad: [Waiting pad, sqm, 1500, PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR]
+  railing: [Pedestrian railing, m, 2500, PLANNING_ESTIMATE_VERIFY_LOCAL_STATE_SOR]
+# Illustrative quantities per site, independent of number of simulated approaches
+quantities:
+  Baseline: {}
+  Candidate_1_Sign_And_Farside_Stop: {sign: 2, markings: 12}
+  Candidate_2_Calming_Only: {strips: 2, table: 1}
+  Candidate_3_Integrated_Bay_And_Calming: {sign: 2, markings: 12, strips: 2, table: 1, paving: 105, pad: 15, railing: 20}
