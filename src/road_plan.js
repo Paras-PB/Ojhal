@@ -190,7 +190,7 @@ function paint(canvas, p, r, remaining, zoom, start, drag) {
   vehicle(carX, y, 4.3 * sx, Math.min(sy * 1.76, 3 * sx), p.dir, false);
   for (const b of r.boxes) vehicle(X(b.x), Y(b.y), sx * b.l, sy * b.w, 1, true);
   if (p.rail) {
-    const ry = Y(p.y + p.dy + p.width / 2 + p.offset);
+    const ry = Y(p.y - 3 + p.width / 2 + p.offset);
     line(X(r.rail), ry, X(r.rail + 20), ry, "#192929", 4);
     for (let i = 0; i <= 20; i += 2) rect(X(r.rail + i) - 1.5, ry - 4, 3, 8, "#536765");
   }

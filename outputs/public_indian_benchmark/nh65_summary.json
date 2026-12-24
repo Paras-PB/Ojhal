@@ -5,6 +5,21 @@
   "lap_doi": "10.5281/zenodo.21343860",
   "sample_doi": "10.5281/zenodo.20398273",
   "validation": {
+    "label": "EXTERNAL UAV-VS-VBOX TELEMETRY VALIDATION (NOT OJHAL ROADSIDE CAMERA TRACKER VALIDATION)",
+    "out_of_sample": {
+      "n": 370,
+      "mae_kmh": 2.2409297297296917,
+      "bias_kmh": -0.1436378378378398,
+      "rmse_kmh": 3.0872622604606335,
+      "max_error_kmh": 8.470000000000027
+    },
+    "out_of_sample_reverse": {
+      "n": 439,
+      "mae_kmh": 4.524088838268992,
+      "bias_kmh": -3.176653758542242,
+      "rmse_kmh": 6.152616047672075,
+      "max_error_kmh": 18.143999999999913
+    },
     "aligned": {
       "n": 833,
       "mae_kmh": 1.4368175270108203,
@@ -19,10 +34,28 @@
       "rmse_kmh": 14.76840953619137,
       "max_error_kmh": 39.463999999999714
     },
+    "max_offset_drift_s": 3.0,
     "pairs": [
       {
         "drone": 2,
         "vbox": 1,
+        "delta_t_h1_s": 8.0,
+        "delta_t_h2_s": 5.0,
+        "offset_stability_s": 3.0,
+        "oos_h1_to_h2": {
+          "n": 115,
+          "mae_kmh": 1.832095652173894,
+          "bias_kmh": -1.832095652173894,
+          "rmse_kmh": 1.8822518174643212,
+          "max_error_kmh": 2.6300000000000594
+        },
+        "oos_h2_to_h1": {
+          "n": 117,
+          "mae_kmh": 5.683153846153918,
+          "bias_kmh": -4.023239316239365,
+          "rmse_kmh": 7.052616958070678,
+          "max_error_kmh": 12.468000000000185
+        },
         "lag_s": 7.8,
         "drone_samples": 234,
         "vbox_samples": 312,
@@ -41,6 +74,23 @@
       {
         "drone": 3,
         "vbox": 2,
+        "delta_t_h1_s": 2.8,
+        "delta_t_h2_s": 0.5,
+        "offset_stability_s": 2.3,
+        "oos_h1_to_h2": {
+          "n": 67,
+          "mae_kmh": 5.357044776119295,
+          "bias_kmh": 5.26558208955213,
+          "rmse_kmh": 6.277219091475677,
+          "max_error_kmh": 8.470000000000027
+        },
+        "oos_h2_to_h1": {
+          "n": 95,
+          "mae_kmh": 1.711221052631623,
+          "bias_kmh": -1.711221052631623,
+          "rmse_kmh": 1.9134452531604487,
+          "max_error_kmh": 5.844000000000001
+        },
         "lag_s": 0.7,
         "drone_samples": 190,
         "vbox_samples": 190,
@@ -59,6 +109,23 @@
       {
         "drone": 5,
         "vbox": 5,
+        "delta_t_h1_s": 17.7,
+        "delta_t_h2_s": 15.7,
+        "offset_stability_s": 2.0,
+        "oos_h1_to_h2": {
+          "n": 121,
+          "mae_kmh": 1.855181818181778,
+          "bias_kmh": -1.8537768595041,
+          "rmse_kmh": 1.9304347795292733,
+          "max_error_kmh": 2.9839999999992664
+        },
+        "oos_h2_to_h1": {
+          "n": 121,
+          "mae_kmh": 6.857008264463432,
+          "bias_kmh": -3.5734214876035946,
+          "rmse_kmh": 8.789868956986995,
+          "max_error_kmh": 18.143999999999913
+        },
         "lag_s": 17.6,
         "drone_samples": 242,
         "vbox_samples": 467,
@@ -77,6 +144,23 @@
       {
         "drone": 6,
         "vbox": 6,
+        "delta_t_h1_s": 8.4,
+        "delta_t_h2_s": 7.0,
+        "offset_stability_s": 1.4000000000000004,
+        "oos_h1_to_h2": {
+          "n": 67,
+          "mae_kmh": 0.5231940298507499,
+          "bias_kmh": 0.43370149253731816,
+          "rmse_kmh": 0.6483074404273313,
+          "max_error_kmh": 1.4050000000000002
+        },
+        "oos_h2_to_h1": {
+          "n": 106,
+          "mae_kmh": 3.1026603773584873,
+          "bias_kmh": -3.1026603773584873,
+          "rmse_kmh": 3.2246070698174933,
+          "max_error_kmh": 6.074000000000009
+        },
         "lag_s": 8.3,
         "drone_samples": 213,
         "vbox_samples": 257,
@@ -93,9 +177,9 @@
         "max_error_kmh": 6.322999999999997
       }
     ],
-    "method": "V-Box Velocity interpreted as km/h by acceleration consistency. Compare filtered UAV km/h minus V-Box. Clocks have different origins. One fitted 0.1 s lag per published pair minimizes speed RMSE with at least 75% of the shorter series retained. No dynamic warping. Results are conditional on in-sample alignment, not independent clock validation."
+    "method": "V-Box Velocity interpreted as km/h by acceleration consistency. Each lap is split chronologically into H1 and H2. Primary metrics fit one 0.1 s lag strictly on H1 and evaluate strictly on held-out H2 (reverse H2 to H1 also logged with |delta_t_h1 - delta_t_h2|). Full-lap in-sample alignment is retained as a secondary diagnostic only."
   },
-  "video": "No eligible clip. Latest record lists two lap archives. Earlier archive videos are 1,363,174,181 to 3,760,708,550 bytes, above the 250 MB limit. No real-video FPS or privacy test.",
+  "video": "No eligible clip. Latest record lists two lap archives. Earlier archive videos are 1,363,174,181 to 3,760,708,550 bytes, above the 350 MB limit. No real-video FPS or privacy test.",
   "profiles": [
     {
       "vehicle_class": "Overall",
@@ -196,7 +280,7 @@
     },
     "uncertainty": [
       0.0,
-      0.39911597972522783
+      0.6224804804804699
     ],
     "candidates": [
       {
@@ -204,7 +288,7 @@
         "candidate": "Baseline",
         "speed_kmh": 34.160788202898615,
         "guardrail_m": 0,
-        "nominal_margin_m": -34.585215702705916,
+        "nominal_margin_m": -34.382090702705916,
         "nominal_lower_bound": false,
         "worst_case_margin_m": -36.835215702705916,
         "deficit_count": 22,
@@ -221,6 +305,11 @@
         "offset_plus_15": "6/8",
         "lateral_zero": "11/12",
         "lateral_one": "11/12",
+        "mode_b_by_offset": {
+          "minus_15": "4/4",
+          "zero": "4/4",
+          "plus_15": "4/4"
+        },
         "status": "REJECTED",
         "cost_inr": 0
       },
@@ -246,6 +335,11 @@
         "offset_plus_15": "4/8",
         "lateral_zero": "7/12",
         "lateral_one": "7/12",
+        "mode_b_by_offset": {
+          "minus_15": "4/4",
+          "zero": "4/4",
+          "plus_15": "4/4"
+        },
         "status": "RESIDUAL_DEFICIT",
         "cost_inr": 23272
       },
@@ -254,7 +348,7 @@
         "candidate": "Candidate_2_Calming_Only",
         "speed_kmh": 30,
         "guardrail_m": 0,
-        "nominal_margin_m": -28.696111030208893,
+        "nominal_margin_m": -28.492986030208893,
         "nominal_lower_bound": false,
         "worst_case_margin_m": -30.946111030208893,
         "deficit_count": 20,
@@ -271,6 +365,11 @@
         "offset_plus_15": "6/8",
         "lateral_zero": "9/12",
         "lateral_one": "11/12",
+        "mode_b_by_offset": {
+          "minus_15": "4/4",
+          "zero": "4/4",
+          "plus_15": "4/4"
+        },
         "status": "REJECTED",
         "cost_inr": 109000
       },
@@ -281,7 +380,7 @@
         "guardrail_m": 0,
         "nominal_margin_m": 99.0538889697911,
         "nominal_lower_bound": true,
-        "worst_case_margin_m": -29.946111030208893,
+        "worst_case_margin_m": -29.899236030208893,
         "deficit_count": 12,
         "valid_scenario_count": 24,
         "indeterminate_count": 0,
@@ -296,6 +395,11 @@
         "offset_plus_15": "4/8",
         "lateral_zero": "6/12",
         "lateral_one": "6/12",
+        "mode_b_by_offset": {
+          "minus_15": "4/4",
+          "zero": "4/4",
+          "plus_15": "4/4"
+        },
         "status": "RESIDUAL_DEFICIT",
         "cost_inr": 354272
       },
@@ -306,7 +410,7 @@
         "guardrail_m": 20,
         "nominal_margin_m": 99.0538889697911,
         "nominal_lower_bound": true,
-        "worst_case_margin_m": -29.946111030208893,
+        "worst_case_margin_m": -29.899236030208893,
         "deficit_count": 8,
         "valid_scenario_count": 24,
         "indeterminate_count": 0,
@@ -321,6 +425,11 @@
         "offset_plus_15": "4/8",
         "lateral_zero": "4/12",
         "lateral_one": "4/12",
+        "mode_b_by_offset": {
+          "minus_15": "4/4",
+          "zero": "0/4",
+          "plus_15": "4/4"
+        },
         "status": "RESIDUAL_DEFICIT",
         "cost_inr": 404272
       }
@@ -486,145 +595,145 @@
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.25,
         "speed_kmh": 25,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 27.19297831640679,
-        "margin_m": -24.94297831640679
+        "margin_m": -24.73985331640679
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.25,
         "speed_kmh": 30,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 34.991222108959114,
-        "margin_m": -32.741222108959114
+        "margin_m": -32.538097108959114
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.25,
         "speed_kmh": 40,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 52.94735782333471,
-        "margin_m": -50.69735782333471
+        "margin_m": -50.49423282333471
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.25,
         "speed_kmh": 50,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 74.04969104340495,
-        "margin_m": -71.79969104340495
+        "margin_m": -71.59656604340495
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.25,
         "speed_kmh": 60,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 98.2982217691698,
-        "margin_m": -96.0482217691698
+        "margin_m": -95.8450967691698
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.25,
         "speed_kmh": 80,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 156.2338757377833,
-        "margin_m": -153.9838757377833
+        "margin_m": -153.7807507377833
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.3,
         "speed_kmh": 25,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 25.554333782190845,
-        "margin_m": -23.304333782190845
+        "margin_m": -23.101208782190845
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.3,
         "speed_kmh": 30,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 32.631573979688156,
-        "margin_m": -30.381573979688156
+        "margin_m": -30.178448979688156
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.3,
         "speed_kmh": 40,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 48.752427815741896,
-        "margin_m": -46.502427815741896
+        "margin_m": -46.299302815741896
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.3,
         "speed_kmh": 50,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 67.49511290654115,
-        "margin_m": -65.24511290654115
+        "margin_m": -65.04198790654115
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.3,
         "speed_kmh": 60,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 88.85962925208594,
-        "margin_m": -86.60962925208594
+        "margin_m": -86.40650425208594
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.3,
         "speed_kmh": 80,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 139.454155707412,
-        "margin_m": -137.204155707412
+        "margin_m": -137.001030707412
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.35,
         "speed_kmh": 25,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 24.383873400608024,
-        "margin_m": -22.133873400608024
+        "margin_m": -21.930748400608024
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.35,
         "speed_kmh": 30,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 30.946111030208893,
-        "margin_m": -28.696111030208893
+        "margin_m": -28.492986030208893
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.35,
         "speed_kmh": 40,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 45.75604923888988,
-        "margin_m": -43.50604923888988
+        "margin_m": -43.30292423888988
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.35,
         "speed_kmh": 50,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 62.81327138020988,
-        "margin_m": -60.56327138020988
+        "margin_m": -60.36014638020988
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.35,
         "speed_kmh": 60,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 82.1177774541689,
-        "margin_m": -79.8677774541689
+        "margin_m": -79.6646524541689
       },
       {
         "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
         "f": 0.35,
         "speed_kmh": 80,
-        "d_available_m": 2.25,
+        "d_available_m": 2.453125,
         "ssd_m": 127.46864140000396,
-        "margin_m": -125.21864140000396
+        "margin_m": -125.01551640000396
       }
     ]
   },
@@ -632,7 +741,7 @@
     "threshold_kmh": 5,
     "episodes": [
       {
-        "bus_id": "H-1073",
+        "bus_id": "H-Entry to Diversion-1073",
         "start_s": 128.0,
         "end_s": 130.5,
         "bus": {
@@ -648,23 +757,7 @@
         "flagged": 0
       },
       {
-        "bus_id": "H-1492",
-        "start_s": 156.4,
-        "end_s": 169.6,
-        "bus": {
-          "cx": -169.51668614697638,
-          "cy": 13.49125976438773,
-          "facing": 1,
-          "length_m": 5.21,
-          "width_m": 2.66
-        },
-        "median_front_m": -166.9116861469764,
-        "observations": 133,
-        "mean_speed_kmh": 0.3928421052631621,
-        "flagged": 0
-      },
-      {
-        "bus_id": "H-1793",
+        "bus_id": "H-Entry to Diversion-1793",
         "start_s": 184.5,
         "end_s": 188.5,
         "bus": {
@@ -680,23 +773,7 @@
         "flagged": 0
       },
       {
-        "bus_id": "H-1879",
-        "start_s": 184.6,
-        "end_s": 204.5,
-        "bus": {
-          "cx": -169.57950094291255,
-          "cy": 12.283083397052764,
-          "facing": 1,
-          "length_m": 5.94,
-          "width_m": 2.6
-        },
-        "median_front_m": -166.60950094291255,
-        "observations": 200,
-        "mean_speed_kmh": 0.7485000000000019,
-        "flagged": 0
-      },
-      {
-        "bus_id": "H-311",
+        "bus_id": "H-Entry to Diversion-311",
         "start_s": 40.8,
         "end_s": 47.2,
         "bus": {
@@ -712,7 +789,7 @@
         "flagged": 0
       },
       {
-        "bus_id": "H-808",
+        "bus_id": "H-Entry to Diversion-808",
         "start_s": 95.5,
         "end_s": 101.6,
         "bus": {
@@ -728,7 +805,39 @@
         "flagged": 0
       },
       {
-        "bus_id": "H-819",
+        "bus_id": "H-Exit from Diversion-1492",
+        "start_s": 156.4,
+        "end_s": 169.6,
+        "bus": {
+          "cx": -169.51668614697638,
+          "cy": 13.49125976438773,
+          "facing": 1,
+          "length_m": 5.21,
+          "width_m": 2.66
+        },
+        "median_front_m": -166.9116861469764,
+        "observations": 133,
+        "mean_speed_kmh": 0.3928421052631621,
+        "flagged": 0
+      },
+      {
+        "bus_id": "H-Exit from Diversion-1879",
+        "start_s": 184.6,
+        "end_s": 204.5,
+        "bus": {
+          "cx": -169.57950094291255,
+          "cy": 12.283083397052764,
+          "facing": 1,
+          "length_m": 5.94,
+          "width_m": 2.6
+        },
+        "median_front_m": -166.60950094291255,
+        "observations": 200,
+        "mean_speed_kmh": 0.7485000000000019,
+        "flagged": 0
+      },
+      {
+        "bus_id": "H-Exit from Diversion-819",
         "start_s": 90.5,
         "end_s": 121.5,
         "bus": {
@@ -744,7 +853,7 @@
         "flagged": 0
       },
       {
-        "bus_id": "H-819",
+        "bus_id": "H-Exit from Diversion-819",
         "start_s": 122.7,
         "end_s": 134.2,
         "bus": {
@@ -762,100 +871,100 @@
     ],
     "passes": [
       {
-        "bus_id": "H-1793",
+        "bus_id": "H-Entry to Diversion-1793",
         "start_s": 184.5,
         "end_s": 188.5,
-        "track_id": "H-1827",
+        "track_id": "H-Entry to Diversion-1827",
         "vehicle_class": "Motorcycle",
         "clearance_m": 3.296601453013209,
         "speed_kmh": 16.912583459164967,
         "y_m": 8.324215580406525
       },
       {
-        "bus_id": "H-1793",
+        "bus_id": "H-Entry to Diversion-1793",
         "start_s": 184.5,
         "end_s": 188.5,
-        "track_id": "H-1837",
+        "track_id": "H-Entry to Diversion-1837",
         "vehicle_class": "Car",
         "clearance_m": 0.9865152628215288,
         "speed_kmh": 17.382858943821642,
         "y_m": 10.573846279790459
       },
       {
-        "bus_id": "H-1879",
-        "start_s": 184.6,
-        "end_s": 204.5,
-        "track_id": "H-1886",
-        "vehicle_class": "Car",
-        "clearance_m": 1.5151818709094145,
-        "speed_kmh": 18.235154769869606,
-        "y_m": 8.394482923939917
-      },
-      {
-        "bus_id": "H-311",
+        "bus_id": "H-Entry to Diversion-311",
         "start_s": 40.8,
         "end_s": 47.2,
-        "track_id": "H-313",
+        "track_id": "H-Entry to Diversion-313",
         "vehicle_class": "Motorcycle",
         "clearance_m": 4.08046150489221,
         "speed_kmh": 18.905569233056706,
         "y_m": 4.529555306445022
       },
       {
-        "bus_id": "H-311",
+        "bus_id": "H-Entry to Diversion-311",
         "start_s": 40.8,
         "end_s": 47.2,
-        "track_id": "H-337",
+        "track_id": "H-Entry to Diversion-337",
         "vehicle_class": "Motorcycle",
         "clearance_m": 4.149656371497248,
         "speed_kmh": 11.193323287073728,
         "y_m": 4.836451002508612
       },
       {
-        "bus_id": "H-311",
+        "bus_id": "H-Entry to Diversion-311",
         "start_s": 40.8,
         "end_s": 47.2,
-        "track_id": "H-343",
+        "track_id": "H-Entry to Diversion-343",
         "vehicle_class": "Car",
         "clearance_m": 0.15044411920940348,
         "speed_kmh": 14.152396697896657,
         "y_m": 8.325389287315014
       },
       {
-        "bus_id": "H-808",
+        "bus_id": "H-Entry to Diversion-808",
         "start_s": 95.5,
         "end_s": 101.6,
-        "track_id": "H-818",
+        "track_id": "H-Entry to Diversion-818",
         "vehicle_class": "Car",
         "clearance_m": 1.1990482692280184,
         "speed_kmh": 8.841691376955735,
         "y_m": 9.007139047211327
       },
       {
-        "bus_id": "H-819",
+        "bus_id": "H-Exit from Diversion-1879",
+        "start_s": 184.6,
+        "end_s": 204.5,
+        "track_id": "H-Exit from Diversion-1886",
+        "vehicle_class": "Car",
+        "clearance_m": 1.5151818709094145,
+        "speed_kmh": 18.235154769869606,
+        "y_m": 8.394482923939917
+      },
+      {
+        "bus_id": "H-Exit from Diversion-819",
         "start_s": 90.5,
         "end_s": 121.5,
-        "track_id": "H-1002",
+        "track_id": "H-Exit from Diversion-1002",
         "vehicle_class": "Car",
         "clearance_m": 2.109185290609203,
         "speed_kmh": 39.48789335074044,
         "y_m": 7.857516776469292
       },
       {
-        "bus_id": "H-819",
+        "bus_id": "H-Exit from Diversion-819",
         "start_s": 90.5,
         "end_s": 121.5,
-        "track_id": "H-951",
+        "track_id": "H-Exit from Diversion-951",
         "vehicle_class": "Car",
         "clearance_m": 3.8472719364797925,
         "speed_kmh": 37.18369804591381,
         "y_m": 6.135047599975047
       },
       {
-        "bus_id": "H-819",
+        "bus_id": "H-Exit from Diversion-819",
         "start_s": 90.5,
         "end_s": 121.5,
-        "track_id": "H-972",
+        "track_id": "H-Exit from Diversion-972",
         "vehicle_class": "Car",
         "clearance_m": 3.307409592188418,
         "speed_kmh": 36.84743962555182,
@@ -864,15 +973,15 @@
     ],
     "events": [
       {
-        "bus_id": "H-1793",
+        "bus_id": "H-Entry to Diversion-1793",
         "start_s": 184.5,
         "end_s": 188.5,
-        "track_id": "H-1827",
+        "track_id": "H-Entry to Diversion-1827",
         "vehicle_class": "Motorcycle",
         "clearance_m": 3.296601453013209,
         "ssd_m": 18.252056714255147,
         "margin_m": -13.718011464171305,
-        "eps_margin_m": 0.021986479952725995,
+        "eps_margin_m": 0.025391345651032734,
         "stopping_status": "INDETERMINATE_FOV_LIMITED",
         "reveal_status": "INDETERMINATE_FOV_LIMITED",
         "d_available_m": 4.534045250083843,
@@ -888,21 +997,21 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-1793",
+        "bus_id": "H-Entry to Diversion-1793",
         "start_s": 184.5,
         "end_s": 188.5,
-        "track_id": "H-1827",
+        "track_id": "H-Entry to Diversion-1827",
         "vehicle_class": "Motorcycle",
         "clearance_m": 3.296601453013209,
-        "ssd_m": 17.30620664952888,
-        "margin_m": -15.056206649528882,
-        "eps_margin_m": 0.021734912341878417,
+        "ssd_m": 17.316314921579426,
+        "margin_m": -15.058502421579426,
+        "eps_margin_m": 0.025104523401670683,
         "stopping_status": "DEFICIT",
         "reveal_status": "REVEALED_IN_FOV",
-        "d_available_m": 2.25,
+        "d_available_m": 2.2578125,
         "lower_bound": false,
-        "v_reveal_kmh": 19.049389954210024,
-        "v_ref_kmh": 3.0859156453532086,
+        "v_reveal_kmh": 19.058393977386075,
+        "v_ref_kmh": 3.0961426535723193,
         "mode": "mode_b_bus_adjacent",
         "conflict_time_s": 185.08330914227102,
         "conflict_x_m": 33.345302251407794,
@@ -912,15 +1021,15 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-1793",
+        "bus_id": "H-Entry to Diversion-1793",
         "start_s": 184.5,
         "end_s": 188.5,
-        "track_id": "H-1837",
+        "track_id": "H-Entry to Diversion-1837",
         "vehicle_class": "Car",
         "clearance_m": 0.9865152628215288,
         "ssd_m": 22.67162574812082,
         "margin_m": -6.71320742292532,
-        "eps_margin_m": 0.023110933914534715,
+        "eps_margin_m": 0.026687345283335946,
         "stopping_status": "INDETERMINATE_FOV_LIMITED",
         "reveal_status": "INDETERMINATE_FOV_LIMITED",
         "d_available_m": 15.9584183251955,
@@ -936,21 +1045,21 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-1793",
+        "bus_id": "H-Entry to Diversion-1793",
         "start_s": 184.5,
         "end_s": 188.5,
-        "track_id": "H-1837",
+        "track_id": "H-Entry to Diversion-1837",
         "vehicle_class": "Car",
         "clearance_m": 0.9865152628215288,
-        "ssd_m": 15.029551427685195,
-        "margin_m": -14.529551427685195,
-        "eps_margin_m": 0.021111399836829876,
+        "ssd_m": 14.866161314889535,
+        "margin_m": -14.166942564889535,
+        "eps_margin_m": 0.02432999012680328,
         "stopping_status": "DEFICIT",
         "reveal_status": "REVEALED_IN_FOV",
-        "d_available_m": 0.5,
+        "d_available_m": 0.69921875,
         "lower_bound": false,
-        "v_reveal_kmh": 16.978323209413887,
-        "v_ref_kmh": 0.7118019827097449,
+        "v_reveal_kmh": 16.826231475542915,
+        "v_ref_kmh": 0.990984974912194,
         "mode": "mode_b_bus_adjacent",
         "conflict_time_s": 188.19688690867218,
         "conflict_x_m": 37.00542313925242,
@@ -960,63 +1069,15 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-1879",
-        "start_s": 184.6,
-        "end_s": 204.5,
-        "track_id": "H-1886",
-        "vehicle_class": "Car",
-        "clearance_m": 1.5151818709094145,
-        "ssd_m": 13.238723893302675,
-        "margin_m": -10.467692298808807,
-        "eps_margin_m": 0.020601309222262332,
-        "stopping_status": "INDETERMINATE_FOV_LIMITED",
-        "reveal_status": "INDETERMINATE_FOV_LIMITED",
-        "d_available_m": 2.771031594493868,
-        "lower_bound": true,
-        "v_reveal_kmh": 15.284000000000116,
-        "v_ref_kmh": 3.7613665399110725,
-        "mode": "mode_a_fixed_crossing",
-        "conflict_time_s": 185.79016495010913,
-        "conflict_x_m": -165.60950094291255,
-        "approach_m": 2.771031594493868,
-        "pass_y_m": 8.401647455569698,
-        "pass_kmh": 18.170560830371024,
-        "flagged_samples": 0
-      },
-      {
-        "bus_id": "H-1879",
-        "start_s": 184.6,
-        "end_s": 204.5,
-        "track_id": "H-1886",
-        "vehicle_class": "Car",
-        "clearance_m": 1.5151818709094145,
-        "ssd_m": 15.82709096612748,
-        "margin_m": -15.07709096612748,
-        "eps_margin_m": 0.021332846735094384,
-        "stopping_status": "DEFICIT",
-        "reveal_status": "REVEALED_IN_FOV",
-        "d_available_m": 0.75,
-        "lower_bound": false,
-        "v_reveal_kmh": 17.713883928758502,
-        "v_ref_kmh": 1.061759255745497,
-        "mode": "mode_b_bus_adjacent",
-        "conflict_time_s": 185.811370353967,
-        "conflict_x_m": -165.50196802171283,
-        "approach_m": 2.8788031179137805,
-        "pass_y_m": 8.394482923939917,
-        "pass_kmh": 18.235154769869606,
-        "flagged_samples": 0
-      },
-      {
-        "bus_id": "H-311",
+        "bus_id": "H-Entry to Diversion-311",
         "start_s": 40.8,
         "end_s": 47.2,
-        "track_id": "H-313",
+        "track_id": "H-Entry to Diversion-313",
         "vehicle_class": "Motorcycle",
         "clearance_m": 4.08046150489221,
         "ssd_m": 18.189318277429877,
         "margin_m": -13.498505441216135,
-        "eps_margin_m": 0.02196992172838878,
+        "eps_margin_m": 0.025372261319097877,
         "stopping_status": "INDETERMINATE_FOV_LIMITED",
         "reveal_status": "INDETERMINATE_FOV_LIMITED",
         "d_available_m": 4.69081283621374,
@@ -1032,15 +1093,15 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-311",
+        "bus_id": "H-Entry to Diversion-311",
         "start_s": 40.8,
         "end_s": 47.2,
-        "track_id": "H-313",
+        "track_id": "H-Entry to Diversion-313",
         "vehicle_class": "Motorcycle",
         "clearance_m": 4.08046150489221,
         "ssd_m": 18.189318277429877,
         "margin_m": -15.393357620596186,
-        "eps_margin_m": 0.02196992172838878,
+        "eps_margin_m": 0.025372261319097877,
         "stopping_status": "INDETERMINATE_FOV_LIMITED",
         "reveal_status": "INDETERMINATE_FOV_LIMITED",
         "d_available_m": 2.79596065683369,
@@ -1056,15 +1117,15 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-311",
+        "bus_id": "H-Entry to Diversion-311",
         "start_s": 40.8,
         "end_s": 47.2,
-        "track_id": "H-337",
+        "track_id": "H-Entry to Diversion-337",
         "vehicle_class": "Motorcycle",
         "clearance_m": 4.149656371497248,
         "ssd_m": 25.397351306211284,
         "margin_m": -11.086987104287203,
-        "eps_margin_m": 0.02376754277416116,
+        "eps_margin_m": 0.027444125791516203,
         "stopping_status": "INDETERMINATE_FOV_LIMITED",
         "reveal_status": "INDETERMINATE_FOV_LIMITED",
         "d_available_m": 14.31036420192408,
@@ -1080,21 +1141,21 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-311",
+        "bus_id": "H-Entry to Diversion-311",
         "start_s": 40.8,
         "end_s": 47.2,
-        "track_id": "H-337",
+        "track_id": "H-Entry to Diversion-337",
         "vehicle_class": "Motorcycle",
         "clearance_m": 4.149656371497248,
-        "ssd_m": 11.13766613192356,
-        "margin_m": -7.8876661319235595,
-        "eps_margin_m": 0.019977901745576128,
+        "ssd_m": 11.280578585652059,
+        "margin_m": -7.850891085652059,
+        "eps_margin_m": 0.023126278961825415,
         "stopping_status": "DEFICIT",
         "reveal_status": "REVEALED_IN_FOV",
-        "d_available_m": 3.25,
+        "d_available_m": 3.4296875,
         "lower_bound": false,
-        "v_reveal_kmh": 13.213282118693858,
-        "v_ref_kmh": 4.370879310871557,
+        "v_reveal_kmh": 13.357201786697699,
+        "v_ref_kmh": 4.596841771130665,
         "mode": "mode_b_bus_adjacent",
         "conflict_time_s": 43.918950810143485,
         "conflict_x_m": 36.9662373525684,
@@ -1104,15 +1165,15 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-311",
+        "bus_id": "H-Entry to Diversion-311",
         "start_s": 40.8,
         "end_s": 47.2,
-        "track_id": "H-343",
+        "track_id": "H-Entry to Diversion-343",
         "vehicle_class": "Car",
         "clearance_m": 0.15044411920940348,
         "ssd_m": 28.035695520893434,
         "margin_m": -6.7448079084849155,
-        "eps_margin_m": 0.024379896016013626,
+        "eps_margin_m": 0.02814989908525242,
         "stopping_status": "INDETERMINATE_FOV_LIMITED",
         "reveal_status": "INDETERMINATE_FOV_LIMITED",
         "d_available_m": 21.29088761240852,
@@ -1128,15 +1189,15 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-311",
+        "bus_id": "H-Entry to Diversion-311",
         "start_s": 40.8,
         "end_s": 47.2,
-        "track_id": "H-343",
+        "track_id": "H-Entry to Diversion-343",
         "vehicle_class": "Car",
         "clearance_m": 0.15044411920940348,
         "ssd_m": 12.078599490571557,
         "margin_m": -12.078599490571557,
-        "eps_margin_m": 0.02026063028886312,
+        "eps_margin_m": 0.023402201937065905,
         "stopping_status": "DEFICIT",
         "reveal_status": "OCCLUDED_TO_CONFLICT",
         "d_available_m": 0.0,
@@ -1152,15 +1213,15 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-808",
+        "bus_id": "H-Entry to Diversion-808",
         "start_s": 95.5,
         "end_s": 101.6,
-        "track_id": "H-818",
+        "track_id": "H-Entry to Diversion-818",
         "vehicle_class": "Car",
         "clearance_m": 1.1990482692280184,
         "ssd_m": 7.593154863032536,
         "margin_m": -2.6879139613223426,
-        "eps_margin_m": 0.01885396496675017,
+        "eps_margin_m": 0.021780937036811873,
         "stopping_status": "INDETERMINATE_FOV_LIMITED",
         "reveal_status": "INDETERMINATE_FOV_LIMITED",
         "d_available_m": 4.905240901710194,
@@ -1176,21 +1237,21 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-808",
+        "bus_id": "H-Entry to Diversion-808",
         "start_s": 95.5,
         "end_s": 101.6,
-        "track_id": "H-818",
+        "track_id": "H-Entry to Diversion-818",
         "vehicle_class": "Car",
         "clearance_m": 1.1990482692280184,
-        "ssd_m": 7.199559649411424,
-        "margin_m": -6.449559649411424,
-        "eps_margin_m": 0.01872268097124606,
+        "ssd_m": 7.209657143648509,
+        "margin_m": -6.412782143648509,
+        "eps_margin_m": 0.021633526964328458,
         "stopping_status": "DEFICIT",
         "reveal_status": "REVEALED_IN_FOV",
-        "d_available_m": 0.75,
+        "d_available_m": 0.796875,
         "lower_bound": false,
-        "v_reveal_kmh": 9.04392547862154,
-        "v_ref_kmh": 1.061759255745497,
+        "v_reveal_kmh": 9.055172240020548,
+        "v_ref_kmh": 1.1269505518140832,
         "mode": "mode_b_bus_adjacent",
         "conflict_time_s": 96.52038577880533,
         "conflict_x_m": 35.165906608169216,
@@ -1200,15 +1261,63 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-819",
+        "bus_id": "H-Exit from Diversion-1879",
+        "start_s": 184.6,
+        "end_s": 204.5,
+        "track_id": "H-Exit from Diversion-1886",
+        "vehicle_class": "Car",
+        "clearance_m": 1.5151818709094145,
+        "ssd_m": 13.238723893302675,
+        "margin_m": -10.467692298808807,
+        "eps_margin_m": 0.023794854537718967,
+        "stopping_status": "INDETERMINATE_FOV_LIMITED",
+        "reveal_status": "INDETERMINATE_FOV_LIMITED",
+        "d_available_m": 2.771031594493868,
+        "lower_bound": true,
+        "v_reveal_kmh": 15.284000000000116,
+        "v_ref_kmh": 3.7613665399110725,
+        "mode": "mode_a_fixed_crossing",
+        "conflict_time_s": 185.79016495010913,
+        "conflict_x_m": -165.60950094291255,
+        "approach_m": 2.771031594493868,
+        "pass_y_m": 8.401647455569698,
+        "pass_kmh": 18.170560830371024,
+        "flagged_samples": 0
+      },
+      {
+        "bus_id": "H-Exit from Diversion-1879",
+        "start_s": 184.6,
+        "end_s": 204.5,
+        "track_id": "H-Exit from Diversion-1886",
+        "vehicle_class": "Car",
+        "clearance_m": 1.5151818709094145,
+        "ssd_m": 15.737583253826099,
+        "margin_m": -14.886020753826099,
+        "eps_margin_m": 0.02460954296450787,
+        "stopping_status": "DEFICIT",
+        "reveal_status": "REVEALED_IN_FOV",
+        "d_available_m": 0.8515625,
+        "lower_bound": false,
+        "v_reveal_kmh": 17.631887451672366,
+        "v_ref_kmh": 1.2028397533729085,
+        "mode": "mode_b_bus_adjacent",
+        "conflict_time_s": 185.811370353967,
+        "conflict_x_m": -165.50196802171283,
+        "approach_m": 2.8788031179137805,
+        "pass_y_m": 8.394482923939917,
+        "pass_kmh": 18.235154769869606,
+        "flagged_samples": 0
+      },
+      {
+        "bus_id": "H-Exit from Diversion-819",
         "start_s": 90.5,
         "end_s": 121.5,
-        "track_id": "H-1002",
+        "track_id": "H-Exit from Diversion-1002",
         "vehicle_class": "Car",
         "clearance_m": 2.109185290609203,
         "ssd_m": 45.69551785961481,
         "margin_m": -44.973487289254045,
-        "eps_margin_m": 0.028030833953056274,
+        "eps_margin_m": 0.03235782078296085,
         "stopping_status": "INDETERMINATE_FOV_LIMITED",
         "reveal_status": "INDETERMINATE_FOV_LIMITED",
         "d_available_m": 0.7220305703607639,
@@ -1224,15 +1333,15 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-819",
+        "bus_id": "H-Exit from Diversion-819",
         "start_s": 90.5,
         "end_s": 121.5,
-        "track_id": "H-1002",
+        "track_id": "H-Exit from Diversion-1002",
         "vehicle_class": "Car",
         "clearance_m": 2.109185290609203,
         "ssd_m": 45.69551785961481,
         "margin_m": -44.64389788326091,
-        "eps_margin_m": 0.028030833953056274,
+        "eps_margin_m": 0.03235782078296085,
         "stopping_status": "INDETERMINATE_FOV_LIMITED",
         "reveal_status": "INDETERMINATE_FOV_LIMITED",
         "d_available_m": 1.0516199763538978,
@@ -1248,15 +1357,15 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-819",
+        "bus_id": "H-Exit from Diversion-819",
         "start_s": 90.5,
         "end_s": 121.5,
-        "track_id": "H-951",
+        "track_id": "H-Exit from Diversion-951",
         "vehicle_class": "Car",
         "clearance_m": 3.8472719364797925,
         "ssd_m": 41.87670512668385,
         "margin_m": -40.935215866687294,
-        "eps_margin_m": 0.027296250909732776,
+        "eps_margin_m": 0.03151117042076009,
         "stopping_status": "INDETERMINATE_FOV_LIMITED",
         "reveal_status": "INDETERMINATE_FOV_LIMITED",
         "d_available_m": 0.9414892599965594,
@@ -1272,15 +1381,15 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-819",
+        "bus_id": "H-Exit from Diversion-819",
         "start_s": 90.5,
         "end_s": 121.5,
-        "track_id": "H-951",
+        "track_id": "H-Exit from Diversion-951",
         "vehicle_class": "Car",
         "clearance_m": 3.8472719364797925,
         "ssd_m": 41.87670512668385,
         "margin_m": -40.855830436018294,
-        "eps_margin_m": 0.027296250909732776,
+        "eps_margin_m": 0.03151117042076009,
         "stopping_status": "INDETERMINATE_FOV_LIMITED",
         "reveal_status": "INDETERMINATE_FOV_LIMITED",
         "d_available_m": 1.0208746906655548,
@@ -1296,15 +1405,15 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-819",
+        "bus_id": "H-Exit from Diversion-819",
         "start_s": 90.5,
         "end_s": 121.5,
-        "track_id": "H-972",
+        "track_id": "H-Exit from Diversion-972",
         "vehicle_class": "Car",
         "clearance_m": 3.307409592188418,
         "ssd_m": 41.361316445443975,
         "margin_m": -40.40019213826906,
-        "eps_margin_m": 0.027195095211963637,
+        "eps_margin_m": 0.0313945825020308,
         "stopping_status": "INDETERMINATE_FOV_LIMITED",
         "reveal_status": "INDETERMINATE_FOV_LIMITED",
         "d_available_m": 0.9611243071749119,
@@ -1320,15 +1429,15 @@
         "flagged_samples": 0
       },
       {
-        "bus_id": "H-819",
+        "bus_id": "H-Exit from Diversion-819",
         "start_s": 90.5,
         "end_s": 121.5,
-        "track_id": "H-972",
+        "track_id": "H-Exit from Diversion-972",
         "vehicle_class": "Car",
         "clearance_m": 3.307409592188418,
         "ssd_m": 41.361316445443975,
         "margin_m": -40.296948186195486,
-        "eps_margin_m": 0.027195095211963637,
+        "eps_margin_m": 0.0313945825020308,
         "stopping_status": "INDETERMINATE_FOV_LIMITED",
         "reveal_status": "INDETERMINATE_FOV_LIMITED",
         "d_available_m": 1.0643682592484924,
@@ -1346,28 +1455,28 @@
     ],
     "excluded": [
       {
-        "bus_id": "H-1073",
+        "bus_id": "H-Entry to Diversion-1073",
         "start_s": 128.0,
         "end_s": 130.5,
-        "track_id": "H-1091",
+        "track_id": "H-Entry to Diversion-1091",
         "vehicle_class": "Motorcycle",
         "clearance_m": -0.21157624322607926,
         "reason": "overlapping bodies"
       },
       {
-        "bus_id": "H-819",
+        "bus_id": "H-Exit from Diversion-819",
         "start_s": 90.5,
         "end_s": 121.5,
-        "track_id": "H-1032",
+        "track_id": "H-Exit from Diversion-1032",
         "vehicle_class": "Car",
         "clearance_m": -1.1897616311714898,
         "reason": "overlapping bodies"
       },
       {
-        "bus_id": "H-819",
+        "bus_id": "H-Exit from Diversion-819",
         "start_s": 90.5,
         "end_s": 121.5,
-        "track_id": "H-1049",
+        "track_id": "H-Exit from Diversion-1049",
         "vehicle_class": "Car",
         "clearance_m": -1.166698161410909,
         "reason": "overlapping bodies"
@@ -1389,11 +1498,12 @@
     },
     "unique_vehicles": 10,
     "interpolation_proxy": {
-      "n": 55440,
-      "eps_d_m": 0.0066967661290584036,
-      "eps_v_mps": 0.0037212652316821527
+      "n": 55698,
+      "source": "raw_pre_resample",
+      "eps_d_m": 0.007769047036315999,
+      "eps_v_mps": 0.004288978060253565
     },
-    "interpretation": "CV is a commercial-vehicle obstruction proxy, not a confirmed heavy class. Separate entry/exit tracks rotated to median motion. Assume approximate centre contacts and interpolate to 0.1 s. Diversion curvature limits straight-axis interpretation."
+    "interpretation": "CV is a commercial-vehicle obstruction proxy, not a confirmed heavy class. Separate entry and exit tracks are rotated to median motion. Approximate centre contacts are interpolated to 0.1 s. Diversion curvature limits straight-axis interpretation."
   },
-  "notes": "The sample workbook uses per-vehicle average speeds. Work-zone V85 is not free-flow highway speed. Project its median CV dimensions and V85 onto an assumed level 7 m template, 3.1 m passing line, nose 2.5 m before crossing. Speed uncertainty is aligned lap MAE. No roadside position error measured. Campus validation files are separate and excluded."
+  "notes": "The sample workbook uses per-vehicle average speeds. Work-zone V85 is not free-flow highway speed. Median CV dimensions and V85 are projected onto an assumed level 7 m template with a 3.1 m passing line and nose 2.5 m before crossing. Speed uncertainty uses held-out split-half (H1 to H2) UAV minus V-Box MAE. No roadside position error is measured. Campus validation files are excluded."
 }

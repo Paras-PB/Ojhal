@@ -4,7 +4,13 @@ import io
 import numpy as np
 import pandas as pd
 from .datasets import verified, DEL, model, export
-from .public_indian_benchmark import profiles, interpolation_errors, evaluate_episodes
+from .geometry import A, B
+from .physics import classify_margin, continuous_ssd_m
+from .public_indian_benchmark import profiles, evaluate_episodes, STATES
+
+IRC_HIGHWAY_MIN_SPEED_KMH = 20.0
+FRAME_LABEL = "NON-LANE-BASED CONGESTED TRAFFIC INGESTION STRESS TEST"
+CONGESTION_SENSITIVITY_LABEL = "NON-IRC URBAN CONGESTION SENSITIVITY: T = 1.0 s"
 
 HEADER = {
     "Track ID": "id",
@@ -16,6 +22,29 @@ HEADER = {
     "Speed [km/h]": "speed_kmh",
     "Time [s]": "time_s",
 }
+
+
+def raw_interpolation_errors(source, dt):
+    """Midpoint linear-interpolation proxy computed on raw observations before resampling."""
+    usable = source.sort_values(["track_id", "time_s"])
+    grouped = usable.groupby("track_id")[["time_s", "x_m", "y_m", "speed_kmh"]]
+    a, b = grouped.shift(1), grouped.shift(-1)
+    tol = max(0.015, dt * 0.15)
+    ok = (
+        np.isclose(usable.time_s - a.time_s, dt, atol=tol)
+        & np.isclose(b.time_s - usable.time_s, dt, atol=tol)
+    )
+    mid = (a + b) / 2
+    dist = np.hypot(mid.x_m - usable.x_m, mid.y_m - usable.y_m)[ok]
+    dv = ((mid.speed_kmh - usable.speed_kmh) / 3.6)[ok]
+    if not len(dist):
+        raise ValueError("No continuous raw midpoint checks")
+    return dict(
+        n=int(len(dist)),
+        source="raw_pre_resample",
+        eps_d_m=float(np.sqrt((dist**2).mean())),
+        eps_v_mps=float(abs(dv).mean()),
+    )
 
 
 def align_tracks(source, dt):
@@ -39,6 +68,63 @@ def align_tracks(source, dt):
         out["vy"] = 0.0
         blocks.append(out)
     return pd.concat(blocks, ignore_index=True)
+
+
+def annotate_regime_and_sensitivity(events, err):
+    """Tag passing events against IRC minimum design speed and add T = 1.0 s sensitivity."""
+    for e in events["events"]:
+        e["regime_flag"] = (
+            "CONGESTED_CRAWL_OUT_OF_IRC_REGIME"
+            if e["pass_kmh"] < IRC_HIGHWAY_MIN_SPEED_KMH
+            else "WITHIN_IRC_SPEED_REGIME"
+        )
+    for p in events["passes"]:
+        p["regime_flag"] = (
+            "CONGESTED_CRAWL_OUT_OF_IRC_REGIME"
+            if p["speed_kmh"] < IRC_HIGHWAY_MIN_SPEED_KMH
+            else "WITHIN_IRC_SPEED_REGIME"
+        )
+    total_passes = len(events["passes"])
+    crawl_passes = sum(p["speed_kmh"] < IRC_HIGHWAY_MIN_SPEED_KMH for p in events["passes"])
+    free_passes = total_passes - crawl_passes
+    regime_counts = {}
+    for flag in ("CONGESTED_CRAWL_OUT_OF_IRC_REGIME", "WITHIN_IRC_SPEED_REGIME"):
+        regime_counts[flag] = {
+            m: sum(
+                1 for e in events["events"] if e["mode"] == m and e["regime_flag"] == flag
+            )
+            for m in (A, B)
+        }
+    t1_counts = {m: {s: 0 for s in STATES} for m in (A, B)}
+    for e in events["events"]:
+        res = classify_margin(
+            e["d_available_m"],
+            e["v_reveal_kmh"] / 3.6,
+            err["eps_d_m"],
+            err["eps_v_mps"],
+            T=1.0,
+        )
+        if e["reveal_status"] == "OCCLUDED_TO_CONFLICT":
+            st = "DEFICIT"
+        elif e["lower_bound"]:
+            st = "NO_DEFICIT" if res["margin_m"] > res["eps_margin_m"] else "INDETERMINATE_FOV_LIMITED"
+        else:
+            st = res["stopping_status"]
+        t1_counts[e["mode"]][st] += 1
+    events["regime_summary"] = dict(
+        irc_min_speed_kmh=IRC_HIGHWAY_MIN_SPEED_KMH,
+        total_passes=total_passes,
+        congested_crawl_passes=crawl_passes,
+        congested_crawl_pct=100.0 * crawl_passes / total_passes if total_passes else 0.0,
+        free_flow_passes=free_passes,
+        free_flow_pct=100.0 * free_passes / total_passes if total_passes else 0.0,
+        by_mode=regime_counts,
+    )
+    events["urban_congestion_sensitivity"] = dict(
+        label=CONGESTION_SENSITIVITY_LABEL,
+        reaction_time_s=1.0,
+        counts=t1_counts,
+    )
 
 
 def load():
@@ -82,13 +168,16 @@ def run():
     data, info = load()
     _, profile, road = profiles(data)
     dt = 0.1001
+    err = raw_interpolation_errors(data, dt)
     aligned = align_tracks(data, dt)
-    err = interpolation_errors(aligned, dt)
     events = evaluate_episodes(aligned, err, True, dt, True)
+    annotate_regime_and_sensitivity(events, err)
     passes = events["passes"]
     if not passes:
         raise ValueError("No observed DEL2 passes with both targets in coverage")
     v85 = float(np.percentile([p["speed_kmh"] for p in passes], 85))
+    ssd_irc_v85 = continuous_ssd_m(v85 / 3.6, T=2.5)
+    ssd_t1_v85 = continuous_ssd_m(v85 / 3.6, T=1.0)
     # Most simultaneous passing observations, tied by earliest episode.
     eligible = [
         e
@@ -119,10 +208,20 @@ def run():
     )
     r = dict(
         stamp=DEL,
+        frame_label=FRAME_LABEL,
         doi="10.5281/zenodo.17745348",
         license="CC BY 4.0",
         sample=info,
-        notes="First 40 MB in ID order. Time and fleet selection bias. Last partial ID and pedestrian excluded. Main travel band uses median source Y >= 0 and decreasing X. Reverse X and add half length for the estimated front. Common 0.1001 s interpolation grid. Main-band body envelope is not survey width. Each pass is the first front-order change per vehicle and episode with positive clearance and both targets in support. Use the episode with most passes among those with room for all offsets and rail-end targets. 30 km/h is a ceiling, never an imposed speed increase.",
+        irc_v85_ssd_m=ssd_irc_v85,
+        t1_v85_ssd_m=ssd_t1_v85,
+        notes=(
+            f"{FRAME_LABEL}. First 40 MB in ID order introduces time and fleet selection bias. "
+            "The last partial ID and pedestrians are excluded. Main travel band uses median source Y >= 0 and decreasing X. "
+            "X is reversed and half length is added to estimate the front bumper. Interpolation uncertainty is computed on raw "
+            "observations before 0.1001 s resampling. Main-band body envelope is not survey width. "
+            f"At passing V85 {v85:.2f} km/h, IRC T=2.5 s requires {ssd_irc_v85:.2f} m SSD, inflating crawl-regime deficits. "
+            "30 km/h is a ceiling, never an imposed speed increase."
+        ),
         trajectories=data.track_id.nunique(),
         samples=len(data),
         profiles=profile,

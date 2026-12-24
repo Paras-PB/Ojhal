@@ -6,9 +6,13 @@ import numpy as np
 from .datasets import verified, OUT, OSM, model, export
 from .report_generator import table
 from .interface import head, facts, fold
+from .stress_test import compare, NAMES
 
 # Fixed OSM IDs keep the site selection reproducible when the surrounding map changes.
 SITES = [(3120621130, 3122400853), (3120674422, 3122400851), (5338398529, 5338398528)]
+APPROACH_UPSTREAM_M = 200.0
+PARTIAL_CALMING_KMH = 40.0
+PARTIAL_CALMING_LABEL = "PARTIAL-COMPLIANCE CALMING SENSITIVITY: 40 km/h"
 
 
 def measure(elements, stop_id, place_id):
@@ -53,7 +57,7 @@ def measure(elements, stop_id, place_id):
             if (
                 w["id"] != road["id"]
                 and node in w["nodes"]
-                and w["tags"].get("ref") != road["tags"]["ref"]
+                and w["tags"].get("ref") != road["tags"].get("ref")
             ):
                 candidates.append((abs(cum[j] - along), j, w["id"], node))
         if node in nodes and nodes[node]["tags"].get("highway") == "crossing":
@@ -105,34 +109,61 @@ def run():
         stamp = f"{OSM} | Tamil Nadu, India | {name} {site['ref']} two-lane way {site['way_id']} / node {stop} | © OpenStreetMap contributors, ODbL 1.0"
         bus = dict(cx=-site["l_m"] - 5.5, cy=0.1, length_m=11.0, width_m=2.5, facing=1)
         shift = min(30.0, 18.0 - bus["cx"])
-        site.update(stamp=stamp, sweeps=[], relocation_m=shift)
+        bounds = [-APPROACH_UPSTREAM_M, 110.0, -8.0, site["width_m"] + 4.0]
+        site.update(
+            stamp=stamp,
+            sweeps=[],
+            relocation_m=shift,
+            approach_upstream_m=APPROACH_UPSTREAM_M,
+            partial_calming_sensitivity=[],
+        )
         for v in (40, 50, 60, 80):
-            scenario, items = model(name, bus, v, 2.66, site["width_m"], stamp, shift=shift)
+            scenario, items = model(
+                name, bus, v, 2.66, site["width_m"], stamp, bounds=bounds, shift=shift
+            )
             rows.extend(dict(s, site=name, node=stop, sweep_kmh=v, stamp=stamp) for s in items)
             site["sweeps"].append(scenario)
+        # Partial-compliance sensitivity: Candidates 3 and 4 at 40 km/h calming ceiling.
+        base_cfg = dict(site["sweeps"][0]["config"])
+        sens_cands = {k: dict(v) for k, v in base_cfg["candidates"].items()}
+        for idx in (3, 4):
+            sens_cands[NAMES[idx]]["target_kmh"] = PARTIAL_CALMING_KMH
+        sens_cfg = dict(base_cfg, candidates=sens_cands)
+        sens_summaries, _ = compare(sens_cfg, bus, {1: 50.0}, 0.0, 0.0)
+        for idx in (3, 4):
+            entry = dict(sens_summaries[idx], label=PARTIAL_CALMING_LABEL)
+            site["partial_calming_sensitivity"].append(entry)
         sites.append(site)
-        info = head(name, "../")
+        replay_exists = (OUT.parent / "ojhal_real_indian_demo.mp4").is_file()
+        info = head(name, "../", replay=replay_exists)
         info += f"""<main class="paper"><div class="eyebrow">Tamil Nadu · {escape(site["ref"])} · Mapped stop</div>
         <h1>{escape(name)}</h1><p>{escape(site["road"])}</p>
-        {facts([("Along road to junction", f"{site['l_m']:.2f} m"), ("Assumed width", f"{site['width_m']:.1f} m"), ("Proposed shift", f"{shift:.2f} m"), ("Bay recess", "3 m")])}
+        {facts([("Along road to junction", f"{site['l_m']:.2f} m"), ("Assumed width", f"{site['width_m']:.1f} m"), ("Proposed shift", f"{shift:.2f} m"), ("Approach corridor", f"{APPROACH_UPSTREAM_M:.0f} m")])}
         <div class="actions"><a href="../ojhal_interactive_workbench.html#{stop}">Inspect in workbench</a></div>
         <small class="source">{escape(stamp)}</small>
-        <h2>Deficits by approach speed</h2>
-        <p>A fixes the crossing. B follows the bus front or the end of the guardrail. Each column counts deficits per valid scenario. Calming caps the assumed speed at 30 km/h.</p>"""
+        <h2>Margins and deficits by approach speed</h2>
+        <p>A fixes the crossing. B follows the bus front or the end of the guardrail. The upstream corridor spans {APPROACH_UPSTREAM_M:.0f} m so unobstructed 80 km/h approaches (127.47 m SSD) avoid artificial FOV truncation. Calming assumes a 30 km/h ceiling unless marked as partial-compliance sensitivity.</p>"""
         for sample in site["sweeps"]:
             info += fold(
                 f"{sample['speed_kmh']} km/h",
                 table(
                     sample["candidates"],
-                    "candidate mode_A mode_B overall indeterminate_count pruned_count status cost_inr".split(),
+                    "candidate nominal_margin_m worst_case_margin_m mode_A mode_B overall indeterminate_count pruned_count status cost_inr".split(),
                 ),
-                sample["speed_kmh"] == 50,
+                sample["speed_kmh"] in (40, 80),
             )
+        info += fold(
+            PARTIAL_CALMING_LABEL,
+            table(
+                site["partial_calming_sensitivity"],
+                "candidate speed_kmh nominal_margin_m worst_case_margin_m mode_A mode_B overall indeterminate_count status".split(),
+            ),
+        )
         geometry = f"""
         <p><a href="https://www.openstreetmap.org/node/{stop}">Stop {stop}</a> at {site["lat"]}, {site["lon"]} on {escape(site["road"])}.
         From the stop projected onto the centreline, junction {site["junction_node"]} is {site["l_m"]:.2f} m along the way. The direct distance is {site["straight_line_to_junction_m"]:.2f} m.
-        Bearing toward the junction is {site["bearing_deg"]:.1f}°, chord / path over {site["straightness_span_m"]:.1f} m is {site["straightness"]:.4f}.</p>
-        <p>Assumptions include a {site["width_m"]:.1f} m road without tagged width, an 11 × 2.5 m bus with nose at the projected stop, a 2.66 m passing line, level approach from 130 m upstream and a potential crossing at the junction. The relocation moves the bus {shift:.2f} m, placing its centre {bus["cx"] + shift:.2f} m beyond the junction (18 m target, 30 m maximum shift). Neither travel direction nor stop side is verified. Mapped distances do not establish sight distance.</p>
+        Bearing toward the junction is {site["bearing_deg"]:.1f} degrees, chord over path over {site["straightness_span_m"]:.1f} m is {site["straightness"]:.4f}.</p>
+        <p>Assumptions include a {site["width_m"]:.1f} m road without tagged width, an 11 by 2.5 m bus with nose at the projected stop, a 2.66 m passing line, level approach from {APPROACH_UPSTREAM_M:.0f} m upstream and a potential crossing at the junction. The relocation moves the bus {shift:.2f} m, placing its centre {bus["cx"] + shift:.2f} m beyond the junction (18 m target, 30 m maximum shift). Neither travel direction nor stop side is verified. Mapped distances do not establish sight distance.</p>
         <p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, ODbL 1.0</a></p>"""
         info += fold("Coordinates and geometry", geometry)
         info += fold(

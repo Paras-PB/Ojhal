@@ -1,9 +1,10 @@
-"""Assemble the static workbench with local JavaScript and verified preset values."""
+"""Assemble the static offline workbench using verified Indian benchmark presets."""
 
 import json
 from pathlib import Path
-from . import ROOT, MARK, read_json
+from . import ROOT
 from .stress_test import NAMES
+from .cost_table import cost_table
 from .interface import head
 from .physics import SENSITIVITY_LABEL
 
@@ -24,11 +25,11 @@ def presets(reports):
                     if stamp.startswith("REAL OSM")
                     else "Six-lane urban arterial · Reconstructed trajectories"
                     if name == "Chennai"
-                    else "Urban midblock · UAV sample"
+                    else "Urban midblock · Non-lane-based congested UAV sample"
                     if name.startswith("DEL2")
                     else "Highway work zone · Speed from UAV tracks"
                     if name.startswith("NH-65")
-                    else "Synthetic verification · No field observations"
+                    else "Field survey"
                 ),
                 x=bus["cx"],
                 y=bus["cy"],
@@ -36,9 +37,12 @@ def presets(reports):
                 width=bus["width_m"],
                 road=cfg["road_width_m"],
                 lane=cfg["approach_y_m"]["1"],
+                laneNeg=cfg["approach_y_m"].get("-1", cfg["road_width_m"] * 0.75),
+                grade=cfg.get("grade_pct", 0.0),
                 crossing=cfg["crossing"][0],
                 speed=speed,
                 offset=cfg["mode_b_offset_m"],
+                curb=bool(cfg.get("mode_b_curb", False)),
                 bounds=cfg["bounds"],
                 ed=eps[0],
                 ev=eps[1],
@@ -65,30 +69,25 @@ def presets(reports):
             m = reports[key]["scenario"]
             add(key, m["name"], m["stamp"], m["bus"], m["config"], m["speed_kmh"], m["uncertainty"])
     for site in reports.get("osm", {}).get("sites", []):
-        m = site["sweeps"][1]
+        m = next(x for x in site["sweeps"] if x["speed_kmh"] == 50)
         add(str(site["stop_id"]), m["name"], m["stamp"], m["bus"], m["config"], 50)
-    cfg = read_json(ROOT / "data/sample_synthetic/site_config.json")
-    foot = read_json(ROOT / "data/sample_synthetic/bus_footprints.json")
-    s = read_json(ROOT / "outputs/summary.json")
-    add(
-        "synthetic",
-        "Synthetic",
-        MARK,
-        foot["bus"],
-        cfg,
-        50,
-        (s["calibration"]["val_rmse_m"], s["speed"]["mae_kmh"] / 3.6),
-        60,
-    )
     return items
+
+
+def _default_costs(reports):
+    for key in ("chennai", "del2", "nh65"):
+        if key in reports:
+            cands = reports[key].get("candidates") or reports[key]["scenario"]["candidates"]
+            return [c["cost_inr"] for c in cands[:5]]
+    summaries = [dict(candidate=n, guardrail_m=20 if i == 4 else 0) for i, n in enumerate(NAMES)]
+    cost_table(summaries)
+    return [s["cost_inr"] for s in summaries]
 
 
 def generate(reports):
     template = (HERE / "workbench.html").read_text(encoding="utf8")
     js = (HERE / "raycast.js").read_text(encoding="utf8")
-    layout_costs = [
-        c["cost_inr"] for c in read_json(ROOT / "outputs/summary.json")["candidates"][:5]
-    ]
+    layout_costs = _default_costs(reports)
     data = json.dumps(presets(reports), allow_nan=False).replace("<", r"\u003c")
     header = head(
         "Workbench", active="Workbench", replay=bool({"chennai", "del2"} & reports.keys())

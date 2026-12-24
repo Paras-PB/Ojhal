@@ -34,8 +34,6 @@ def head(title, prefix="", active="Evidence", replay=True):
             state = ' aria-current="page"' if active == label else ""
             if label == "Workbench" and title == "Chennai trajectory benchmark":
                 url += "#chennai"
-            if label == "Workbench" and title == "Sight-distance audit":
-                url += "#synthetic"
             nav += f'<a href="{prefix}{url}"{state}>{label}</a>'
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

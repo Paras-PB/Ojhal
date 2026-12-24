@@ -1,4 +1,4 @@
-"""Count source rows, never infer missing corridor or manoeuvre fields."""
+"""Report deduplicated exact-row records as primary counts alongside raw source hygiene."""
 
 import pandas as pd
 import matplotlib
@@ -9,9 +9,9 @@ from .datasets import verified, CRASH, OUT
 from . import write_json
 
 CORRIDORS = {
-    "Pune–Solapur NH-9": 2804,
-    "Barwa Adda–Panagarh NH-2": 3710,
-    "Chengapally–Walayar": 422,
+    "Pune-Solapur NH-9": 2804,
+    "Barwa Adda-Panagarh NH-2": 3710,
+    "Chengapally-Walayar": 422,
     "Nagpur region": 1180,
 }
 SEVERITY = {1: "Fatal", 2: "Grievous", 3: "Minor", 4: "No injury"}
@@ -30,7 +30,7 @@ def stats(d):
         "Bus or minibus": both.isin([3, 4]).any(axis=1),
         "Truck or multi-axle": both.isin([5, 15]).any(axis=1),
         "Bus / heavy union": both.isin([3, 4, 5, 15]).any(axis=1),
-        "18:00–05:59": night,
+        "18:00-05:59": night,
         "Mist or fog": fog,
         "Night or mist/fog": night | fog,
     }
@@ -52,33 +52,46 @@ def run():
     d = pd.read_csv(verified("ETP_4_New_Data_Accidents.csv"))
     if not d.Accident_Severity_C.isin(SEVERITY).all():
         raise ValueError("Unexpected severity code")
-    first = d.iloc[: len(d) // 2].reset_index(drop=True)
-    last = d.iloc[len(d) // 2 :].reset_index(drop=True)
-    matched = (first.fillna(-1) == last.fillna(-1)).all(axis=1)
+    if len(d) % 2 == 0:
+        first = d.iloc[: len(d) // 2].reset_index(drop=True)
+        last = d.iloc[len(d) // 2 :].reset_index(drop=True)
+        matched_pairs = int(((first == last) | (first.isna() & last.isna())).all(axis=1).sum())
+    else:
+        matched_pairs = 0
+    distinct = d.drop_duplicates().reset_index(drop=True)
+    dup_count = int(len(d) - len(distinct))
+    primary = stats(distinct)
+    raw = stats(d)
+    data_hygiene_note = (
+        f"Raw CSV contains {len(d):,} rows, with {dup_count:,} exact duplicate rows removed "
+        f"({matched_pairs:,} matching positional half-pairs). Primary counts and percentages use "
+        f"{len(distinct):,} distinct rows ({primary['severe']:,} fatal or grievous)."
+    )
     notes = (
-        "Corridor counts are record metadata only. Accident_Location_A encodes urban/rural. "
-        "No corridor or crash ID, crossing, intersection or overtaking column. No per-corridor severity assignment. "
-        "Shares use all fatal + grievous rows as denominator. Missing second vehicles are unknown. "
-        "Either vehicle field counts once per row. Bus codes 3/4, truck/MAV 5/15. "
-        "18:00–05:59 is a clock proxy, weather 2 is mist/fog. No visibility measurement. "
-        "Overspeed uses Causes_D=2 from the authors' earlier Indian highway coding scheme. "
-        "Categories overlap. Repeated records prevent treating row counts as unique crashes."
+        "Corridor counts are published metadata only. Accident_Location_A encodes urban or rural. "
+        "There is no corridor ID, crash ID, crossing, intersection, or overtaking column. "
+        "Shares use deduplicated fatal and grievous rows as denominator. Missing second vehicles are unknown. "
+        "Either vehicle field counts once per row. Bus codes are 3 and 4; truck and MAV codes are 5 and 15. "
+        "18:00 to 05:59 is a clock proxy, weather code 2 is mist or fog, and no visibility is measured. "
+        "Overspeed uses Causes_D=2 from the authors' earlier Indian highway coding scheme. Categories overlap."
     )
     r = dict(
         stamp=CRASH,
         doi="10.5281/zenodo.16946653",
         license="CC BY 4.0",
+        primary_sample="distinct_rows",
         codebooks=[
             "https://doi.org/10.1016/j.mex.2025.103728",
             "https://pmc.ncbi.nlm.nih.gov/articles/PMC10787871/",
         ],
         reported_corridors=CORRIDORS,
+        data_hygiene_note=data_hygiene_note,
         notes=notes,
         missing={k: int(v) for k, v in d.isna().sum().items()},
-        duplicate_rows=int(d.duplicated().sum()),
-        matching_half_pairs=int(matched.sum()),
-        source_rows=stats(d),
-        distinct_rows=stats(d.drop_duplicates()),
+        duplicate_rows=dup_count,
+        matching_half_pairs=matched_pairs,
+        distinct_rows=primary,
+        source_rows=raw,
         unavailable=[
             "corridor-specific severity",
             "overtaking",
@@ -89,11 +102,11 @@ def run():
     )
     write_json(OUT / "nhai_evidence_summary.json", r)
     fig, axes = plt.subplots(1, 2, figsize=(14, 6.5), gridspec_kw={"width_ratios": [0.85, 1.15]})
-    fig.subplots_adjust(left=0.095, right=0.97, bottom=0.23, top=0.76, wspace=0.47)
+    fig.subplots_adjust(left=0.095, right=0.97, bottom=0.25, top=0.76, wspace=0.47)
     fig.text(
         0.045,
         0.915,
-        "Four highway projects    /    What the released records show",
+        "Four highway projects / Deduplicated records",
         weight="bold",
         fontsize=19,
         color="#153746",
@@ -101,16 +114,16 @@ def run():
     fig.text(
         0.045,
         0.855,
-        f"{len(d):,} source rows   •   {r['duplicate_rows']:,} exact repeats beyond the first   •   {r['source_rows']['severe']:,} fatal or grievous rows",
-        fontsize=12,
+        f"{primary['rows']:,} distinct rows  |  {primary['severe']:,} fatal or grievous  |  {dup_count:,} exact duplicates removed from {len(d):,} raw rows",
+        fontsize=11.5,
     )
     for ax, values, title in zip(
         axes,
         [
-            r["source_rows"]["severity"],
-            {k: v["percent"] for k, v in r["source_rows"]["shares"].items()},
+            primary["severity"],
+            {k: v["percent"] for k, v in primary["shares"].items()},
         ],
-        ["Severity · source rows", "Recorded factors · % of serious rows"],
+        ["Severity (distinct rows)", "Recorded factors (% of distinct serious rows)"],
     ):
         bars = ax.barh(list(values), list(values.values()), color="#0b827a", height=0.6)
         ax.bar_label(bars, fmt="%.1f%%" if ax is axes[1] else "%.0f", padding=6)
@@ -122,9 +135,9 @@ def run():
         ax.set_title(title, loc="left", weight="bold", pad=12)
     fig.text(
         0.045,
-        0.135,
-        "No unique crash ID or corridor field. Factors overlap. The clock window is a proxy for night. Source counts cannot establish causal effects.",
-        fontsize=10,
+        0.145,
+        f"Data hygiene: {dup_count:,} exact duplicate rows removed from {len(d):,} raw source rows. No unique crash ID or corridor field. Factors overlap.",
+        fontsize=9.8,
     )
     fig.text(0.045, 0.06, CRASH, fontsize=8.4, color="#9d412c", weight="bold")
     fig.savefig(OUT / "fig_nhai_crash_evidence.png", dpi=300)

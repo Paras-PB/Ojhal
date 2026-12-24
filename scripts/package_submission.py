@@ -68,18 +68,23 @@ def public_results(reports):
             f"| {name} | {r['trajectories']:,} | {len(e['episodes'])} | {len(e['passes'])} | {counts(A)} | {counts(B)} | {v:.2f} |"
         )
     h = reports["nh65"]
+    oos = h["validation"]["out_of_sample"]
+    oos_rev = h["validation"]["out_of_sample_reverse"]
     a = h["validation"]["aligned"]
     p = h["profiles"][0]
     c = reports["crashes"]
-    d = c["source_rows"]
+    d = c["distinct_rows"]
+    raw_c = c["source_rows"]
+    rs = reports["del2"]["events"]["regime_summary"]
+    t1 = reports["del2"]["events"]["urban_congestion_sensitivity"]["counts"]
     lines.extend(
         [
             "",
-            "[Chennai](https://doi.org/10.5281/zenodo.18341896) is a six-lane urban arterial. The [detailed report](outputs/public_indian_benchmark/public_indian_benchmark_report.html) compares unflagged and adjusted records. [DEL2](https://doi.org/10.5281/zenodo.17745348) is an urban three-lane UAV midblock in the National Capital Region. Its sampled vehicle envelope is a proxy for width. The prefix can bias speed and fleet composition. The replay shows reconstructed vehicle motion with hypothetical pedestrian targets.",
+            f"[Chennai](https://doi.org/10.5281/zenodo.18341896) is a six-lane urban arterial. The [detailed report](outputs/public_indian_benchmark/public_indian_benchmark_report.html) compares unflagged and adjusted records. [DEL2](https://doi.org/10.5281/zenodo.17745348) is a non-lane-based congested traffic ingestion stress test from an urban three-lane UAV midblock in the National Capital Region. Of {rs['total_passes']} passing events, {rs['congested_crawl_passes']} ({rs['congested_crawl_pct']:.1f}%) occur below the 20 km/h IRC speed regime. At passing V85 {reports['del2']['scenario']['speed_kmh']:.2f} km/h, IRC T = 2.5 s requires {reports['del2']['irc_v85_ssd_m']:.2f} m stopping distance. Under a non-IRC urban congestion sensitivity (T = 1.0 s), Mode A deficits change to {t1[A]['DEFICIT']}/{rs['total_passes']} and Mode B deficits change to {t1[B]['DEFICIT']}/{rs['total_passes']}. Its sampled vehicle envelope is a proxy for width. The replay shows reconstructed vehicle motion with hypothetical pedestrian targets.",
             "",
-            f"[NH-65, Sangareddy](https://doi.org/10.5281/zenodo.20398272) links [v2 laps](https://doi.org/10.5281/zenodo.21343860) and a [v1 work-zone sample](https://doi.org/10.5281/zenodo.20398273). After fitting a single clock lag per pair on the same speed data, {a['n']} UAV minus V-Box comparisons give MAE {a['mae_kmh']:.3f}, bias {a['bias_kmh']:+.3f}, RMSE {a['rmse_kmh']:.3f} and maximum absolute error {a['max_error_kmh']:.3f} km/h. Equal-start MAE was {h['validation']['equal_start']['mae_kmh']:.2f} km/h. The {p['count']} work-zone vehicles average {p['mean_kmh']:.2f} km/h with V85 {p['v85_kmh']:.2f} km/h. Commercial vehicles stand in for large occluders. {h['video']}",
+            f"[NH-65, Sangareddy](https://doi.org/10.5281/zenodo.20398272) links [v2 laps](https://doi.org/10.5281/zenodo.21343860) and a [v1 work-zone sample](https://doi.org/10.5281/zenodo.20398273). This is external UAV-vs-V-Box telemetry validation, not Ojhal roadside camera tracker validation. Fitting one constant 0.1 s clock offset strictly on the first half of each lap (H1) and evaluating strictly on the held-out second half (H2) across {oos['n']} samples gives MAE {oos['mae_kmh']:.3f}, bias {oos['bias_kmh']:+.3f}, RMSE {oos['rmse_kmh']:.3f}, and maximum absolute error {oos['max_error_kmh']:.3f} km/h. Reverse validation (H2 fit to H1 eval) gives MAE {oos_rev['mae_kmh']:.3f} km/h across {oos_rev['n']} samples, with maximum offset drift {h['validation']['max_offset_drift_s']:.1f} s. Secondary full-lap in-sample alignment gives MAE {a['mae_kmh']:.3f} km/h across {a['n']} samples (equal-start MAE {h['validation']['equal_start']['mae_kmh']:.2f} km/h). The {p['count']} work-zone vehicles average {p['mean_kmh']:.2f} km/h with V85 {p['v85_kmh']:.2f} km/h. Commercial vehicles stand in for large occluders. {h['video']}",
             "",
-            f"[Four national highway projects](https://doi.org/10.5281/zenodo.16946653) contain {d['rows']:,} rows, including {c['duplicate_rows']:,} exact repeats beyond the first. Of {d['severe']:,} fatal or grievous rows, "
+            f"[Four national highway projects](https://doi.org/10.5281/zenodo.16946653) contain {d['rows']:,} deduplicated distinct rows ({raw_c['rows']:,} raw rows with {c['duplicate_rows']:,} exact duplicates removed). Of {d['severe']:,} distinct fatal or grievous rows, "
             + ", ".join(
                 f"{k.lower()} accounts for {d['shares'][k]['rows']:,} ({d['shares'][k]['percent']:.2f}%)"
                 for k in [
@@ -89,19 +94,24 @@ def public_results(reports):
                     "Night or mist/fog",
                 ]
             )
-            + ". Categories overlap. There are no unique crash IDs or corridor, crossing, overtaking or junction fields. The [evidence summary](outputs/public_indian_benchmark/nhai_evidence_summary.json) gives coding references, missing values and a distinct-row comparison.",
+            + ". Categories overlap. There are no unique crash IDs or corridor, crossing, overtaking, or junction fields. The [evidence summary](outputs/public_indian_benchmark/nhai_evidence_summary.json) records coding references, missing values, and raw-row audit counts.",
             "",
             reports["osm"]["stamp"],
             "",
-            "Road width is assumed to be 7 m. Distances follow the mapped road to the nearest connected junction. Each sheet covers 40, 50, 60 and 80 km/h. Deficits are shown below for the 50 km/h approach with the proposed calming ceiling.",
+            "Road width is assumed to be 7 m with a 200 m upstream approach corridor so unobstructed 80 km/h approaches (127.47 m SSD) do not hit artificial FOV truncation. Each sheet covers 40, 50, 60, and 80 km/h plus a 40 km/h partial-compliance calming sensitivity. Table below compares 40 km/h vs 80 km/h margins for Baseline and Candidate 1, plus Candidate 4 Mode B offset-stratified deficits at 50 km/h.",
             "",
+            "| Site | To junction (m) | Baseline worst 40 / 80 km/h (m) | C1 worst 40 / 80 km/h (m) | C4 Mode B -15 / 0 / +15 m | Status |",
+            "|---|---:|---|---|---|---|\n",
         ]
     )
     for site in reports["osm"]["sites"]:
-        sweep = next(x for x in site["sweeps"] if x["speed_kmh"] == 50)
-        v = sweep["candidates"][4]
+        s40 = next(x for x in site["sweeps"] if x["speed_kmh"] == 40)
+        s50 = next(x for x in site["sweeps"] if x["speed_kmh"] == 50)
+        s80 = next(x for x in site["sweeps"] if x["speed_kmh"] == 80)
+        mb = s50["candidates"][4]["mode_b_by_offset"]
+        v = s50["candidates"][4]
         lines.append(
-            f"- [{site['name']} · {site['ref']}](outputs/public_indian_benchmark/site_{site['stop_id']}.html) · {site['l_m']:.2f} m · Candidate 4 A {v['mode_A']}, B {v['mode_B']} · INR {v['cost_inr']:,} · {v['status']}"
+            f"| [{site['name']} · {site['ref']}](outputs/public_indian_benchmark/site_{site['stop_id']}.html) | {site['l_m']:.2f} | {s40['candidates'][0]['worst_case_margin_m']:.2f} / {s80['candidates'][0]['worst_case_margin_m']:.2f} | {s40['candidates'][1]['worst_case_margin_m']:.2f} / {s80['candidates'][1]['worst_case_margin_m']:.2f} | {mb['minus_15']} / {mb['zero']} / {mb['plus_15']} | {v['status']} |"
         )
     return "\n".join(lines)
 
@@ -131,7 +141,7 @@ def update_readme():
         path.write_text(updated, encoding="utf8")
 
 
-def audit(folder):
+def audit(folder, strict_links=False):
     def inspect(v):
         if isinstance(v, dict):
             if "candidate" in v and "status" in v and v["status"] not in STATUS:
@@ -149,11 +159,19 @@ def audit(folder):
             raise ValueError(f"Forbidden certification in {path}")
         if path.suffix.lower() == ".json":
             inspect(read_json(path))
+    if strict_links:
+        readme = (ROOT / "README.md").read_text(encoding="utf8")
+        if "[INSERT " in readme:
+            raise ValueError("Unfilled [INSERT ...] placeholder remains in README.md (--strict-links)")
+    if not (folder / "ojhal_master_report.html").is_file():
+        raise ValueError("Missing master report")
     page = (folder / "ojhal_master_report.html").read_text(encoding="utf8")
     for key in ("chennai", "del2", "nh65", "crashes", "osm"):
         if f'id="{key}"' not in page:
             raise ValueError(f"Missing latest report for {key}")
     for target in re.findall(r'(?:href|src)="([^"#]+)"', page):
+        if target.startswith(("http://", "https://")):
+            continue
         if not (folder / target).is_file():
             raise ValueError(f"Missing report attachment {target}")
 
@@ -175,6 +193,8 @@ def files():
                 continue
             if rel.parts[0] not in {"src", "tests", "scripts", "outputs", "data"} and name not in {
                 "README.md",
+                "LICENSE",
+                "DATA_LICENSES.md",
                 "requirements.txt",
                 "requirements-vision.txt",
                 "run_pipeline.py",
@@ -190,11 +210,12 @@ def files():
 
 
 def main():
+    strict_links = "--strict-links" in sys.argv
     if not shutil.which("node"):
         raise RuntimeError("Install Node.js to verify the workbench before packaging")
     tests(ROOT)
     update_readme()
-    audit(ROOT / "outputs")
+    audit(ROOT / "outputs", strict_links=strict_links)
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
     final = dist / "ojhal_poc_submission.zip"
@@ -209,7 +230,7 @@ def main():
             raise ValueError(f"ZIP exceeds budget at {size} bytes")
         with zipfile.ZipFile(archive) as z:
             z.extractall(folder)
-        audit(folder / "ojhal/outputs")
+        audit(folder / "ojhal/outputs", strict_links=strict_links)
         tests(folder / "ojhal")
         archive.replace(final)
         print(f"ZIP verified from clean extraction: {final} ({size:,} bytes)")

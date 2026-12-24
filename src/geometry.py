@@ -65,9 +65,8 @@ def segment_intersects_polygon(p1, p2, poly_vertices):
     return inside
 
 
-def sample_path(trajectory, speeds, conflict_x, step):
-    """Clip at first crossing, walk in reverse arc length, include exact entry."""
-    if step <= 0 or len(trajectory) < 2:
+def _build_edges(trajectory, speeds, conflict_x):
+    if len(trajectory) < 2:
         raise ValueError("Need a positive sampling step and approaching path")
     if isinstance(speeds, Real):
         speeds = [speeds] * len(trajectory)
@@ -83,9 +82,25 @@ def sample_path(trajectory, speeds, conflict_x, step):
         hit = 0 <= t <= 1
         edges.append((x, y, dx, dy, length, t if hit else 1.0, speeds[i], speeds[i + 1]))
         if hit:
-            break
-    else:
-        raise ValueError("Trajectory does not reach the conflict")
+            return edges
+    raise ValueError("Trajectory does not reach the conflict")
+
+
+def _pose_at_distance(rev_edges, distance):
+    offset = 0.0
+    for i, (x, y, dx, dy, length, t, v, w) in enumerate(rev_edges):
+        end = offset + length * t
+        if distance <= end + EPS or i == len(rev_edges) - 1:
+            u = max(0.0, min(t, t - (distance - offset) / length))
+            return (x + dx * u, y + dy * u), (dx / length, dy / length), v + (w - v) * u
+        offset = end
+
+
+def sample_path(trajectory, speeds, conflict_x, step):
+    """Clip at first crossing, walk in reverse arc length, include exact entry."""
+    if step <= 0:
+        raise ValueError("Need a positive sampling step and approaching path")
+    edges = _build_edges(trajectory, speeds, conflict_x)
     distance = offset = 0.0
     for i, (x, y, dx, dy, length, t, v, w) in enumerate(reversed(edges)):
         end = offset + length * t
@@ -110,8 +125,20 @@ def evaluate_conflict_event(
     eps_v_mps=0.0,
     grade_pct=0.0,
     scene_at_distance=None,
+    bisect_iters=6,
 ):
     """Optionally interpolate an observed moving scene at each reversed path distance."""
+    if step_m <= 0:
+        raise ValueError("Need a positive sampling step and approaching path")
+    edges = _build_edges(trajectory_xy, speed_mps_at_points, conflict_x)
+    rev_edges = list(reversed(edges))
+
+    def is_blocked(dist):
+        (px, py), (ptx, pty), spd = _pose_at_distance(rev_edges, dist)
+        eye = px - ptx * driver_to_bumper_m, py - pty * driver_to_bumper_m
+        target, polys = scene_at_distance(dist) if scene_at_distance else (target_xy, obstructions)
+        return any(segment_intersects_polygon(eye, target, p) for p in polys), spd
+
     previous = None
     for d, (x, y), (tx, ty), speed in sample_path(
         trajectory_xy, speed_mps_at_points, conflict_x, step_m
@@ -122,7 +149,16 @@ def evaluate_conflict_event(
             if previous is None:
                 status = "OCCLUDED_TO_CONFLICT"
             else:
-                d, speed = previous
+                lo, lo_speed = previous
+                hi = d
+                for _ in range(bisect_iters):
+                    mid = (lo + hi) / 2.0
+                    blocked_mid, mid_speed = is_blocked(mid)
+                    if blocked_mid:
+                        hi = mid
+                    else:
+                        lo, lo_speed = mid, mid_speed
+                d, speed = lo, lo_speed
                 status = "REVEALED_IN_FOV"
             break
         previous = d, speed
@@ -131,7 +167,7 @@ def evaluate_conflict_event(
     result = classify_margin(d, speed, eps_d_m, eps_v_mps, grade_pct=grade_pct)
     bound = status == "VISIBLE_AT_FOV_ENTRY_SUFFICIENT"
     if bound:
-        if result["margin_m"] >= result["eps_margin_m"]:
+        if result["margin_m"] > result["eps_margin_m"]:
             result["stopping_status"] = "NO_DEFICIT"
         else:
             status = result["stopping_status"] = "INDETERMINATE_FOV_LIMITED"
@@ -151,7 +187,7 @@ def overlay(position, tangent, target, obstructions, driver_to_bumper_m=2.0, gra
     """Instantaneous plotting values only. Do not classify a track from these."""
     eye = tuple(a - b * driver_to_bumper_m for a, b in zip(position, tangent))
     blocked = any(segment_intersects_polygon(eye, target, p) for p in obstructions)
-    d = max(0.0, (target[0] - position[0]) / tangent[0])
+    d = 0.0 if abs(tangent[0]) < EPS else max(0.0, (target[0] - position[0]) / tangent[0])
     return dict(
         is_sightline_blocked=blocked,
         current_dist_to_conflict_m=d,

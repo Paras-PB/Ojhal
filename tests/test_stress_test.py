@@ -76,46 +76,26 @@ def test_status_priority():
 
 
 def test_validation_points_do_not_leak():
-    cfg = read_json(ROOT / "data/sample_synthetic/site_config.json")
+    pts = [
+        ([0, 0], [0, 0], "fit"),
+        ([100, 0], [20, 0], "fit"),
+        ([100, 50], [20, 7], "fit"),
+        ([0, 50], [0, 7], "fit"),
+        ([25, 0], [5, 0], "val"),
+        ([75, 0], [15, 0], "val"),
+        ([75, 50], [15, 7], "val"),
+        ([25, 50], [5, 7], "val"),
+    ]
+    cfg = dict(
+        bounds=[0, 20, 0, 7],
+        control_points=[dict(id=i, pixel_xy=p, world_xy=w, split=s) for i, (p, w, s) in enumerate(pts, 1)],
+    )
     h = Homography(cfg)
     assert h.audit["passed"] and not h.is_in_calibrated_bounds(200, 3)
     cfg["control_points"][-1]["world_xy"][0] += 5
     bad = Homography(cfg)
     assert not bad.audit["passed"]
     assert (h.H == bad.H).all()
-
-
-def test_synthetic_manual_adapter_and_validation():
-    from src.tracker import read_tracks
-    from src.speed_validator import validate_speed, sight_checks, score
-
-    root = ROOT / "data/sample_synthetic"
-    cfg = read_json(root / "site_config.json")
-    foot = read_json(root / "bus_footprints.json")
-    h = Homography(cfg)
-    tracks, times, origin, stats = read_tracks(
-        root, root / cfg["video"], h, root / "missing-model.pt"
-    )
-    assert origin == "assisted_manual" and len(times) == 450 and stats["accepted_tracks"] == 15
-    pairs, errors = validate_speed(root, cfg, tracks, times)
-    assert len(pairs) == 15 and errors["mae_kmh"] < 0.001
-    assert abs(errors["bias_kmh"]) < 0.0001
-    rows, mae = sight_checks(root)
-    assert len(rows) == 4 and mae <= 0.3
-    events, segments, zones, exclusions, speeds = score(
-        root, cfg, foot, tracks, h.audit["val_rmse_m"], errors["mae_kmh"] / 3.6
-    )
-    assert all(r["excluded"] == 0 for r in exclusions)
-    assert len(zones) == 6 and abs(speeds[1] - 50) < 0.01
-    passing = [e for e in events if e["direction"] == 1 and e["bus_present"]]
-    assert len(passing) == 5
-    assert all(
-        e["posted_status"] == "WITHIN_VERIFIED_POSTED_LIMIT" and e["stopping_status"] == "DEFICIT"
-        for e in passing
-    )
-    assert all(
-        e["stopping_status"].startswith("INDETERMINATE") for e in events if not e["bus_present"]
-    )
 
 
 def test_zero_container_timestamp_fallback(monkeypatch):

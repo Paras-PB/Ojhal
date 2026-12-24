@@ -53,7 +53,16 @@ def test_lateral_overtaking_shift():
 
 @pytest.mark.parametrize("lane", [2, 3.3, 4])
 def test_similar_triangles_exact_analytical(lane):
-    assert abs(event(y=lane)["d_available_m"] - lane * 3 / 1) <= 0.30
+    assert abs(event(y=lane)["d_available_m"] - lane * 3 / 1) <= 0.02
+
+
+def test_overlay_vertical_tangent_and_boundary():
+    from src.geometry import overlay
+
+    res = overlay((0, 0), (0, 1), (0, 5), [])
+    assert res["current_dist_to_conflict_m"] == 0.0
+    ev_eq = evaluate_conflict_event([(-10, 0), (0, 0)], 0.0, (0, 1), 0.0, [], eps_d_m=10.0)
+    assert ev_eq["stopping_status"] == "INDETERMINATE_FOV_LIMITED"
 
 
 def test_fov_truncation_never_false_deficits():

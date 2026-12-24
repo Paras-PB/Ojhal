@@ -59,8 +59,8 @@ class Homography:
     @staticmethod
     def project(matrix, x, y):
         u, v, z = matrix @ (x, y, 1.0)
-        if abs(z) < 1e-10:
-            raise ValueError("Projection at horizon")
+        if not np.isfinite(z) or z <= 1e-10:
+            raise ValueError("Projection at or behind horizon")
         return float(u / z), float(v / z)
 
     def pixel_to_world(self, u, v):
@@ -72,5 +72,6 @@ class Homography:
     def is_in_calibrated_bounds(self, x, y):
         if self.bounds:
             x0, x1, y0, y1 = self.bounds
-            return x0 <= x <= x1 and y0 <= y <= y1
+            if not (x0 <= x <= x1 and y0 <= y <= y1):
+                return False
         return cv2.pointPolygonTest(self.hull, (float(x), float(y)), False) >= 0

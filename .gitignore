@@ -11,3 +11,7 @@ data/field_site/*.mkv
 outputs/field/
 dist/
 data/public_indian_benchmark/raw/
+Thumbs.db
+.DS_Store
+*.log
+*.swp

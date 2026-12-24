@@ -2,17 +2,19 @@
   "stamp": "DOI 10.5281/zenodo.16946653 | Pune\u2013Solapur, Barwa Adda\u2013Panagarh, Chengapally\u2013Walayar and Nagpur | national highways, retrospective records, no site-level attribution",
   "doi": "10.5281/zenodo.16946653",
   "license": "CC BY 4.0",
+  "primary_sample": "distinct_rows",
   "codebooks": [
     "https://doi.org/10.1016/j.mex.2025.103728",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC10787871/"
   ],
   "reported_corridors": {
-    "Pune\u2013Solapur NH-9": 2804,
-    "Barwa Adda\u2013Panagarh NH-2": 3710,
-    "Chengapally\u2013Walayar": 422,
+    "Pune-Solapur NH-9": 2804,
+    "Barwa Adda-Panagarh NH-2": 3710,
+    "Chengapally-Walayar": 422,
     "Nagpur region": 1180
   },
-  "notes": "Corridor counts are record metadata only. Accident_Location_A encodes urban/rural. No corridor or crash ID, crossing, intersection or overtaking column. No per-corridor severity assignment. Shares use all fatal + grievous rows as denominator. Missing second vehicles are unknown. Either vehicle field counts once per row. Bus codes 3/4, truck/MAV 5/15. 18:00\u201305:59 is a clock proxy, weather 2 is mist/fog. No visibility measurement. Overspeed uses Causes_D=2 from the authors' earlier Indian highway coding scheme. Categories overlap. Repeated records prevent treating row counts as unique crashes.",
+  "data_hygiene_note": "Raw CSV contains 8,116 rows, with 4,063 exact duplicate rows removed (4,054 matching positional half-pairs). Primary counts and percentages use 4,053 distinct rows (1,802 fatal or grievous).",
+  "notes": "Corridor counts are published metadata only. Accident_Location_A encodes urban or rural. There is no corridor ID, crash ID, crossing, intersection, or overtaking column. Shares use deduplicated fatal and grievous rows as denominator. Missing second vehicles are unknown. Either vehicle field counts once per row. Bus codes are 3 and 4; truck and MAV codes are 5 and 15. 18:00 to 05:59 is a clock proxy, weather code 2 is mist or fog, and no visibility is measured. Overspeed uses Causes_D=2 from the authors' earlier Indian highway coding scheme. Categories overlap.",
   "missing": {
     "Date": 0,
     "Day_of_Week": 0,
@@ -30,52 +32,6 @@
   },
   "duplicate_rows": 4063,
   "matching_half_pairs": 4054,
-  "source_rows": {
-    "rows": 8116,
-    "severity": {
-      "Fatal": 708,
-      "Grievous": 2904,
-      "Minor": 3088,
-      "No injury": 1416
-    },
-    "severe": 3612,
-    "invalid_serious_times": 0,
-    "missing_v2_serious": 2670,
-    "shares": {
-      "Overspeed code 2": {
-        "rows": 1814,
-        "percent": 50.221483942414174
-      },
-      "Pedestrian code 9": {
-        "rows": 272,
-        "percent": 7.530454042081949
-      },
-      "Bus or minibus": {
-        "rows": 124,
-        "percent": 3.433001107419712
-      },
-      "Truck or multi-axle": {
-        "rows": 976,
-        "percent": 27.021040974529345
-      },
-      "Bus / heavy union": {
-        "rows": 1066,
-        "percent": 29.512735326688816
-      },
-      "18:00\u201305:59": {
-        "rows": 1864,
-        "percent": 51.605758582502766
-      },
-      "Mist or fog": {
-        "rows": 540,
-        "percent": 14.950166112956811
-      },
-      "Night or mist/fog": {
-        "rows": 2110,
-        "percent": 58.41638981173865
-      }
-    }
-  },
   "distinct_rows": {
     "rows": 4053,
     "severity": {
@@ -108,7 +64,7 @@
         "rows": 530,
         "percent": 29.41176470588235
       },
-      "18:00\u201305:59": {
+      "18:00-05:59": {
         "rows": 931,
         "percent": 51.664816870144286
       },
@@ -119,6 +75,52 @@
       "Night or mist/fog": {
         "rows": 1052,
         "percent": 58.379578246392896
+      }
+    }
+  },
+  "source_rows": {
+    "rows": 8116,
+    "severity": {
+      "Fatal": 708,
+      "Grievous": 2904,
+      "Minor": 3088,
+      "No injury": 1416
+    },
+    "severe": 3612,
+    "invalid_serious_times": 0,
+    "missing_v2_serious": 2670,
+    "shares": {
+      "Overspeed code 2": {
+        "rows": 1814,
+        "percent": 50.221483942414174
+      },
+      "Pedestrian code 9": {
+        "rows": 272,
+        "percent": 7.530454042081949
+      },
+      "Bus or minibus": {
+        "rows": 124,
+        "percent": 3.433001107419712
+      },
+      "Truck or multi-axle": {
+        "rows": 976,
+        "percent": 27.021040974529345
+      },
+      "Bus / heavy union": {
+        "rows": 1066,
+        "percent": 29.512735326688816
+      },
+      "18:00-05:59": {
+        "rows": 1864,
+        "percent": 51.605758582502766
+      },
+      "Mist or fog": {
+        "rows": 540,
+        "percent": 14.950166112956811
+      },
+      "Night or mist/fog": {
+        "rows": 2110,
+        "percent": 58.41638981173865
       }
     }
   },

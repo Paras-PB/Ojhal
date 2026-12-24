@@ -46,7 +46,8 @@ function load(i) {
     ...site,
     dx: 0,
     dy: 0,
-    limit: site.limit || 60,
+    limit: site.limit ?? null,
+    limitEdited: false,
     f: 0.35,
     mode: "A",
     rail: false,
@@ -55,6 +56,7 @@ function load(i) {
   };
   $("title").textContent = site.name;
   $("domain").textContent = site.domain;
+  $("provenance").textContent = site.stamp;
   $("stamp").textContent = site.stamp;
   $("origin").textContent =
     "Initial speed " +
@@ -89,8 +91,12 @@ function custom() {
     layout = 5;
 }
 function mode(i) {
-  if (i === 2 && !p.rail) {
-    applyLayout(4);
+  if (i === 2) {
+    if (!p.rail || layout === 5) applyLayout(4);
+    else {
+      p.mode = "B";
+      refresh();
+    }
     return;
   }
   p.mode = i ? "B" : "A";
@@ -156,8 +162,10 @@ for (const [id, name, unit, lo, hi, step] of specs) {
       input.value !== "" &&
       Number.isFinite(input.valueAsNumber) &&
       !(id === "speed" && p.speed < lo && input.valueAsNumber === Number(fixed(p.speed)))
-    )
+    ) {
       p[id] = clamp(input.valueAsNumber, lo, hi);
+      if (id === "limit") p.limitEdited = true;
+    }
     if (id === "dx" || id === "dy") custom();
     refresh();
   }
@@ -182,8 +190,8 @@ function refresh() {
   if (checking) rows = matrix(p);
   $("layout").selectedIndex = layout;
   $("cost").textContent =
-    layout === 5
-      ? "Reprice required"
+    layout === 5 || (layout >= 2 && layout <= 4 && p.speed > 30) || p.f !== reference
+      ? "Custom / reprice required"
       : layout === 0
         ? "No works"
         : "₹" + costs[layout].toLocaleString("en-IN");
@@ -205,8 +213,10 @@ function refresh() {
         ? "Speed overrides the 30 km/h calming assumption."
         : "";
   for (const [id] of specs) {
-    $(id).value = p[id];
-    $(id + "Num").value = Number(fixed(p[id]));
+    const val = id === "limit" && p.limit === null ? 60 : p[id];
+    $(id).value = val;
+    $(id + "Num").value = id === "limit" && p.limit === null ? "" : Number(fixed(val));
+    $(id + "Num").placeholder = id === "limit" && p.limit === null ? "—" : "";
     fill($(id));
   }
   $("warning").hidden = p.f === reference;
@@ -227,7 +237,12 @@ function readout() {
   $("margin").textContent = r.pruned ? "—" : bound + (r.margin > 0 ? "+" : "") + fixed(r.margin);
   $("referenceSpeed").textContent = r.pruned ? "—" : bound + fixed(r.ref);
   $("posted").textContent =
-    (p.speed <= p.limit ? "Within" : "Above") + " assumed " + p.limit + " km/h limit";
+    p.limit === null
+      ? "Posted limit unverified"
+      : (p.speed <= p.limit ? "Within" : "Above") +
+        (p.limitEdited ? " entered " : " assumed ") +
+        p.limit +
+        " km/h limit";
   $("detail").textContent = r.pruned
     ? "Outside the mapped area or opposing lane constraint."
     : (r.bound ? "Visible at entry · lower bound. " : "") +
@@ -490,7 +505,7 @@ $("export").onclick = () => {
       p.rail ? 20 : 0,
       p.dir,
       p.speed,
-      p.limit,
+      p.limit === null ? "" : p.limit,
       p.f,
       p.f === reference ? "Continuous passenger car" : $("warning").textContent,
       i + 1,

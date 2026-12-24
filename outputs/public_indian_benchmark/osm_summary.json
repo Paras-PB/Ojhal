@@ -51,7 +51,7 @@
             "grade_pct": 0.0,
             "mode_b_offset_m": -1.25,
             "bounds": [
-              -130.0,
+              -200.0,
               110.0,
               -8.0,
               11.0
@@ -99,7 +99,7 @@
               "candidate": "Baseline",
               "speed_kmh": 40,
               "guardrail_m": 0,
-              "nominal_margin_m": -34.25604923888988,
+              "nominal_margin_m": -34.24433048888988,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -45.75604923888988,
               "deficit_count": 24,
@@ -116,6 +116,11 @@
               "offset_plus_15": "8/8",
               "lateral_zero": "12/12",
               "lateral_one": "12/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 0
             },
@@ -124,7 +129,7 @@
               "candidate": "Candidate_1_Sign_And_Farside_Stop",
               "speed_kmh": 40,
               "guardrail_m": 0,
-              "nominal_margin_m": 84.24395076111011,
+              "nominal_margin_m": 154.2439507611101,
               "nominal_lower_bound": true,
               "worst_case_margin_m": -45.75604923888988,
               "deficit_count": 18,
@@ -141,6 +146,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "9/12",
               "lateral_one": "9/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 23272
             },
@@ -149,7 +159,7 @@
               "candidate": "Candidate_2_Calming_Only",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": -19.446111030208893,
+              "nominal_margin_m": -19.434392280208893,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -30.946111030208893,
               "deficit_count": 22,
@@ -166,6 +176,11 @@
               "offset_plus_15": "8/8",
               "lateral_zero": "10/12",
               "lateral_one": "12/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 109000
             },
@@ -174,9 +189,9 @@
               "candidate": "Candidate_3_Integrated_Bay_And_Calming",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 12,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -191,6 +206,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "6/12",
               "lateral_one": "6/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 354272
             },
@@ -199,9 +219,9 @@
               "candidate": "Candidate_4_Bay_Calming_And_Channelization",
               "speed_kmh": 30,
               "guardrail_m": 20,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 8,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -216,6 +236,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "4/12",
               "lateral_one": "4/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "0/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 404272
             }
@@ -381,145 +406,145 @@
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 25,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 27.19297831640679,
-              "margin_m": -15.69297831640679
+              "margin_m": -15.68125956640679
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 30,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 34.991222108959114,
-              "margin_m": -23.491222108959114
+              "margin_m": -23.479503358959114
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 40,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 52.94735782333471,
-              "margin_m": -41.44735782333471
+              "margin_m": -41.43563907333471
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 50,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 74.04969104340495,
-              "margin_m": -62.54969104340495
+              "margin_m": -62.53797229340495
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 60,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 98.2982217691698,
-              "margin_m": -86.7982217691698
+              "margin_m": -86.7865030191698
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 80,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 156.2338757377833,
-              "margin_m": -144.7338757377833
+              "margin_m": -144.7221569877833
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 25,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 25.554333782190845,
-              "margin_m": -14.054333782190845
+              "margin_m": -14.042615032190845
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 30,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 32.631573979688156,
-              "margin_m": -21.131573979688156
+              "margin_m": -21.119855229688156
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 40,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 48.752427815741896,
-              "margin_m": -37.252427815741896
+              "margin_m": -37.240709065741896
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 50,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 67.49511290654115,
-              "margin_m": -55.99511290654115
+              "margin_m": -55.98339415654115
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 60,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 88.85962925208594,
-              "margin_m": -77.35962925208594
+              "margin_m": -77.34791050208594
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 80,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 139.454155707412,
-              "margin_m": -127.95415570741201
+              "margin_m": -127.94243695741201
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 25,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 24.383873400608024,
-              "margin_m": -12.883873400608024
+              "margin_m": -12.872154650608024
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 30,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 30.946111030208893,
-              "margin_m": -19.446111030208893
+              "margin_m": -19.434392280208893
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 40,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 45.75604923888988,
-              "margin_m": -34.25604923888988
+              "margin_m": -34.24433048888988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 50,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 62.81327138020988,
-              "margin_m": -51.31327138020988
+              "margin_m": -51.30155263020988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 60,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 82.1177774541689,
-              "margin_m": -70.6177774541689
+              "margin_m": -70.6060587041689
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 80,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 127.46864140000396,
-              "margin_m": -115.96864140000396
+              "margin_m": -115.95692265000396
             }
           ]
         },
@@ -550,7 +575,7 @@
             "grade_pct": 0.0,
             "mode_b_offset_m": -1.25,
             "bounds": [
-              -130.0,
+              -200.0,
               110.0,
               -8.0,
               11.0
@@ -598,7 +623,7 @@
               "candidate": "Baseline",
               "speed_kmh": 50,
               "guardrail_m": 0,
-              "nominal_margin_m": -51.31327138020988,
+              "nominal_margin_m": -51.30155263020988,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -62.81327138020988,
               "deficit_count": 24,
@@ -615,6 +640,11 @@
               "offset_plus_15": "8/8",
               "lateral_zero": "12/12",
               "lateral_one": "12/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 0
             },
@@ -623,7 +653,7 @@
               "candidate": "Candidate_1_Sign_And_Farside_Stop",
               "speed_kmh": 50,
               "guardrail_m": 0,
-              "nominal_margin_m": 67.18672861979012,
+              "nominal_margin_m": 137.18672861979013,
               "nominal_lower_bound": true,
               "worst_case_margin_m": -62.81327138020988,
               "deficit_count": 18,
@@ -640,6 +670,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "9/12",
               "lateral_one": "9/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 23272
             },
@@ -648,7 +683,7 @@
               "candidate": "Candidate_2_Calming_Only",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": -19.446111030208893,
+              "nominal_margin_m": -19.434392280208893,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -30.946111030208893,
               "deficit_count": 22,
@@ -665,6 +700,11 @@
               "offset_plus_15": "8/8",
               "lateral_zero": "10/12",
               "lateral_one": "12/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 109000
             },
@@ -673,9 +713,9 @@
               "candidate": "Candidate_3_Integrated_Bay_And_Calming",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 12,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -690,6 +730,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "6/12",
               "lateral_one": "6/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 354272
             },
@@ -698,9 +743,9 @@
               "candidate": "Candidate_4_Bay_Calming_And_Channelization",
               "speed_kmh": 30,
               "guardrail_m": 20,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 8,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -715,6 +760,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "4/12",
               "lateral_one": "4/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "0/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 404272
             }
@@ -880,145 +930,145 @@
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 25,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 27.19297831640679,
-              "margin_m": -15.69297831640679
+              "margin_m": -15.68125956640679
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 30,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 34.991222108959114,
-              "margin_m": -23.491222108959114
+              "margin_m": -23.479503358959114
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 40,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 52.94735782333471,
-              "margin_m": -41.44735782333471
+              "margin_m": -41.43563907333471
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 50,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 74.04969104340495,
-              "margin_m": -62.54969104340495
+              "margin_m": -62.53797229340495
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 60,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 98.2982217691698,
-              "margin_m": -86.7982217691698
+              "margin_m": -86.7865030191698
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 80,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 156.2338757377833,
-              "margin_m": -144.7338757377833
+              "margin_m": -144.7221569877833
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 25,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 25.554333782190845,
-              "margin_m": -14.054333782190845
+              "margin_m": -14.042615032190845
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 30,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 32.631573979688156,
-              "margin_m": -21.131573979688156
+              "margin_m": -21.119855229688156
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 40,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 48.752427815741896,
-              "margin_m": -37.252427815741896
+              "margin_m": -37.240709065741896
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 50,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 67.49511290654115,
-              "margin_m": -55.99511290654115
+              "margin_m": -55.98339415654115
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 60,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 88.85962925208594,
-              "margin_m": -77.35962925208594
+              "margin_m": -77.34791050208594
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 80,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 139.454155707412,
-              "margin_m": -127.95415570741201
+              "margin_m": -127.94243695741201
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 25,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 24.383873400608024,
-              "margin_m": -12.883873400608024
+              "margin_m": -12.872154650608024
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 30,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 30.946111030208893,
-              "margin_m": -19.446111030208893
+              "margin_m": -19.434392280208893
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 40,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 45.75604923888988,
-              "margin_m": -34.25604923888988
+              "margin_m": -34.24433048888988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 50,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 62.81327138020988,
-              "margin_m": -51.31327138020988
+              "margin_m": -51.30155263020988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 60,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 82.1177774541689,
-              "margin_m": -70.6177774541689
+              "margin_m": -70.6060587041689
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 80,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 127.46864140000396,
-              "margin_m": -115.96864140000396
+              "margin_m": -115.95692265000396
             }
           ]
         },
@@ -1049,7 +1099,7 @@
             "grade_pct": 0.0,
             "mode_b_offset_m": -1.25,
             "bounds": [
-              -130.0,
+              -200.0,
               110.0,
               -8.0,
               11.0
@@ -1097,7 +1147,7 @@
               "candidate": "Baseline",
               "speed_kmh": 60,
               "guardrail_m": 0,
-              "nominal_margin_m": -70.6177774541689,
+              "nominal_margin_m": -70.6060587041689,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -82.1177774541689,
               "deficit_count": 24,
@@ -1114,6 +1164,11 @@
               "offset_plus_15": "8/8",
               "lateral_zero": "12/12",
               "lateral_one": "12/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 0
             },
@@ -1122,7 +1177,7 @@
               "candidate": "Candidate_1_Sign_And_Farside_Stop",
               "speed_kmh": 60,
               "guardrail_m": 0,
-              "nominal_margin_m": 47.8822225458311,
+              "nominal_margin_m": 117.8822225458311,
               "nominal_lower_bound": true,
               "worst_case_margin_m": -82.1177774541689,
               "deficit_count": 18,
@@ -1139,6 +1194,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "9/12",
               "lateral_one": "9/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 23272
             },
@@ -1147,7 +1207,7 @@
               "candidate": "Candidate_2_Calming_Only",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": -19.446111030208893,
+              "nominal_margin_m": -19.434392280208893,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -30.946111030208893,
               "deficit_count": 22,
@@ -1164,6 +1224,11 @@
               "offset_plus_15": "8/8",
               "lateral_zero": "10/12",
               "lateral_one": "12/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 109000
             },
@@ -1172,9 +1237,9 @@
               "candidate": "Candidate_3_Integrated_Bay_And_Calming",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 12,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -1189,6 +1254,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "6/12",
               "lateral_one": "6/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 354272
             },
@@ -1197,9 +1267,9 @@
               "candidate": "Candidate_4_Bay_Calming_And_Channelization",
               "speed_kmh": 30,
               "guardrail_m": 20,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 8,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -1214,6 +1284,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "4/12",
               "lateral_one": "4/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "0/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 404272
             }
@@ -1379,145 +1454,145 @@
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 25,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 27.19297831640679,
-              "margin_m": -15.69297831640679
+              "margin_m": -15.68125956640679
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 30,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 34.991222108959114,
-              "margin_m": -23.491222108959114
+              "margin_m": -23.479503358959114
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 40,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 52.94735782333471,
-              "margin_m": -41.44735782333471
+              "margin_m": -41.43563907333471
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 50,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 74.04969104340495,
-              "margin_m": -62.54969104340495
+              "margin_m": -62.53797229340495
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 60,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 98.2982217691698,
-              "margin_m": -86.7982217691698
+              "margin_m": -86.7865030191698
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 80,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 156.2338757377833,
-              "margin_m": -144.7338757377833
+              "margin_m": -144.7221569877833
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 25,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 25.554333782190845,
-              "margin_m": -14.054333782190845
+              "margin_m": -14.042615032190845
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 30,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 32.631573979688156,
-              "margin_m": -21.131573979688156
+              "margin_m": -21.119855229688156
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 40,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 48.752427815741896,
-              "margin_m": -37.252427815741896
+              "margin_m": -37.240709065741896
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 50,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 67.49511290654115,
-              "margin_m": -55.99511290654115
+              "margin_m": -55.98339415654115
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 60,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 88.85962925208594,
-              "margin_m": -77.35962925208594
+              "margin_m": -77.34791050208594
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 80,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 139.454155707412,
-              "margin_m": -127.95415570741201
+              "margin_m": -127.94243695741201
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 25,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 24.383873400608024,
-              "margin_m": -12.883873400608024
+              "margin_m": -12.872154650608024
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 30,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 30.946111030208893,
-              "margin_m": -19.446111030208893
+              "margin_m": -19.434392280208893
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 40,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 45.75604923888988,
-              "margin_m": -34.25604923888988
+              "margin_m": -34.24433048888988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 50,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 62.81327138020988,
-              "margin_m": -51.31327138020988
+              "margin_m": -51.30155263020988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 60,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 82.1177774541689,
-              "margin_m": -70.6177774541689
+              "margin_m": -70.6060587041689
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 80,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 127.46864140000396,
-              "margin_m": -115.96864140000396
+              "margin_m": -115.95692265000396
             }
           ]
         },
@@ -1548,7 +1623,7 @@
             "grade_pct": 0.0,
             "mode_b_offset_m": -1.25,
             "bounds": [
-              -130.0,
+              -200.0,
               110.0,
               -8.0,
               11.0
@@ -1596,7 +1671,7 @@
               "candidate": "Baseline",
               "speed_kmh": 80,
               "guardrail_m": 0,
-              "nominal_margin_m": -115.96864140000396,
+              "nominal_margin_m": -115.95692265000396,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -127.46864140000396,
               "deficit_count": 24,
@@ -1613,6 +1688,11 @@
               "offset_plus_15": "8/8",
               "lateral_zero": "12/12",
               "lateral_one": "12/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 0
             },
@@ -1621,7 +1701,7 @@
               "candidate": "Candidate_1_Sign_And_Farside_Stop",
               "speed_kmh": 80,
               "guardrail_m": 0,
-              "nominal_margin_m": 2.5313585999960395,
+              "nominal_margin_m": 72.53135859999604,
               "nominal_lower_bound": true,
               "worst_case_margin_m": -127.46864140000396,
               "deficit_count": 18,
@@ -1638,6 +1718,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "9/12",
               "lateral_one": "9/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 23272
             },
@@ -1646,7 +1731,7 @@
               "candidate": "Candidate_2_Calming_Only",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": -19.446111030208893,
+              "nominal_margin_m": -19.434392280208893,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -30.946111030208893,
               "deficit_count": 22,
@@ -1663,6 +1748,11 @@
               "offset_plus_15": "8/8",
               "lateral_zero": "10/12",
               "lateral_one": "12/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 109000
             },
@@ -1671,9 +1761,9 @@
               "candidate": "Candidate_3_Integrated_Bay_And_Calming",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 12,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -1688,6 +1778,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "6/12",
               "lateral_one": "6/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 354272
             },
@@ -1696,9 +1791,9 @@
               "candidate": "Candidate_4_Bay_Calming_And_Channelization",
               "speed_kmh": 30,
               "guardrail_m": 20,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 8,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -1713,6 +1808,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "4/12",
               "lateral_one": "4/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "0/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 404272
             }
@@ -1878,150 +1978,213 @@
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 25,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 27.19297831640679,
-              "margin_m": -15.69297831640679
+              "margin_m": -15.68125956640679
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 30,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 34.991222108959114,
-              "margin_m": -23.491222108959114
+              "margin_m": -23.479503358959114
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 40,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 52.94735782333471,
-              "margin_m": -41.44735782333471
+              "margin_m": -41.43563907333471
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 50,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 74.04969104340495,
-              "margin_m": -62.54969104340495
+              "margin_m": -62.53797229340495
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 60,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 98.2982217691698,
-              "margin_m": -86.7982217691698
+              "margin_m": -86.7865030191698
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 80,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 156.2338757377833,
-              "margin_m": -144.7338757377833
+              "margin_m": -144.7221569877833
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 25,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 25.554333782190845,
-              "margin_m": -14.054333782190845
+              "margin_m": -14.042615032190845
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 30,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 32.631573979688156,
-              "margin_m": -21.131573979688156
+              "margin_m": -21.119855229688156
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 40,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 48.752427815741896,
-              "margin_m": -37.252427815741896
+              "margin_m": -37.240709065741896
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 50,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 67.49511290654115,
-              "margin_m": -55.99511290654115
+              "margin_m": -55.98339415654115
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 60,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 88.85962925208594,
-              "margin_m": -77.35962925208594
+              "margin_m": -77.34791050208594
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 80,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 139.454155707412,
-              "margin_m": -127.95415570741201
+              "margin_m": -127.94243695741201
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 25,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 24.383873400608024,
-              "margin_m": -12.883873400608024
+              "margin_m": -12.872154650608024
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 30,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 30.946111030208893,
-              "margin_m": -19.446111030208893
+              "margin_m": -19.434392280208893
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 40,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 45.75604923888988,
-              "margin_m": -34.25604923888988
+              "margin_m": -34.24433048888988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 50,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 62.81327138020988,
-              "margin_m": -51.31327138020988
+              "margin_m": -51.30155263020988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 60,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 82.1177774541689,
-              "margin_m": -70.6177774541689
+              "margin_m": -70.6060587041689
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 80,
-              "d_available_m": 11.5,
+              "d_available_m": 11.51171875,
               "ssd_m": 127.46864140000396,
-              "margin_m": -115.96864140000396
+              "margin_m": -115.95692265000396
             }
           ]
         }
       ],
-      "relocation_m": 30.0
+      "relocation_m": 30.0,
+      "approach_upstream_m": 200.0,
+      "partial_calming_sensitivity": [
+        {
+          "direction": 1,
+          "candidate": "Candidate_3_Integrated_Bay_And_Calming",
+          "speed_kmh": 40.0,
+          "guardrail_m": 0,
+          "nominal_margin_m": 154.2439507611101,
+          "nominal_lower_bound": true,
+          "worst_case_margin_m": -44.11151798888988,
+          "deficit_count": 12,
+          "valid_scenario_count": 24,
+          "indeterminate_count": 0,
+          "pruned_count": 0,
+          "overall": "12/24",
+          "mode_A": "0/12",
+          "mode_B": "12/12",
+          "single_bus": "6/12",
+          "double_bus": "6/12",
+          "offset_minus_15": "4/8",
+          "offset_zero": "4/8",
+          "offset_plus_15": "4/8",
+          "lateral_zero": "6/12",
+          "lateral_one": "6/12",
+          "mode_b_by_offset": {
+            "minus_15": "4/4",
+            "zero": "4/4",
+            "plus_15": "4/4"
+          },
+          "status": "RESIDUAL_DEFICIT",
+          "label": "PARTIAL-COMPLIANCE CALMING SENSITIVITY: 40 km/h"
+        },
+        {
+          "direction": 1,
+          "candidate": "Candidate_4_Bay_Calming_And_Channelization",
+          "speed_kmh": 40.0,
+          "guardrail_m": 20,
+          "nominal_margin_m": 154.2439507611101,
+          "nominal_lower_bound": true,
+          "worst_case_margin_m": -44.11151798888988,
+          "deficit_count": 8,
+          "valid_scenario_count": 24,
+          "indeterminate_count": 0,
+          "pruned_count": 0,
+          "overall": "8/24",
+          "mode_A": "0/12",
+          "mode_B": "8/12",
+          "single_bus": "4/12",
+          "double_bus": "4/12",
+          "offset_minus_15": "4/8",
+          "offset_zero": "0/8",
+          "offset_plus_15": "4/8",
+          "lateral_zero": "4/12",
+          "lateral_one": "4/12",
+          "mode_b_by_offset": {
+            "minus_15": "4/4",
+            "zero": "0/4",
+            "plus_15": "4/4"
+          },
+          "status": "RESIDUAL_DEFICIT",
+          "label": "PARTIAL-COMPLIANCE CALMING SENSITIVITY: 40 km/h"
+        }
+      ]
     },
     {
       "name": "Thoppur",
@@ -2073,7 +2236,7 @@
             "grade_pct": 0.0,
             "mode_b_offset_m": -1.25,
             "bounds": [
-              -130.0,
+              -200.0,
               110.0,
               -8.0,
               11.0
@@ -2121,7 +2284,7 @@
               "candidate": "Baseline",
               "speed_kmh": 40,
               "guardrail_m": 0,
-              "nominal_margin_m": -28.75604923888988,
+              "nominal_margin_m": -28.55292423888988,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -45.75604923888988,
               "deficit_count": 22,
@@ -2138,6 +2301,11 @@
               "offset_plus_15": "8/8",
               "lateral_zero": "10/12",
               "lateral_one": "12/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 0
             },
@@ -2146,7 +2314,7 @@
               "candidate": "Candidate_1_Sign_And_Farside_Stop",
               "speed_kmh": 40,
               "guardrail_m": 0,
-              "nominal_margin_m": 84.24395076111011,
+              "nominal_margin_m": 154.2439507611101,
               "nominal_lower_bound": true,
               "worst_case_margin_m": -45.75604923888988,
               "deficit_count": 18,
@@ -2163,6 +2331,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "9/12",
               "lateral_one": "9/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 23272
             },
@@ -2171,7 +2344,7 @@
               "candidate": "Candidate_2_Calming_Only",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": -13.946111030208893,
+              "nominal_margin_m": -13.742986030208893,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -30.946111030208893,
               "deficit_count": 22,
@@ -2188,6 +2361,11 @@
               "offset_plus_15": "8/8",
               "lateral_zero": "10/12",
               "lateral_one": "12/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 109000
             },
@@ -2196,9 +2374,9 @@
               "candidate": "Candidate_3_Integrated_Bay_And_Calming",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 12,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -2213,6 +2391,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "6/12",
               "lateral_one": "6/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 354272
             },
@@ -2221,9 +2404,9 @@
               "candidate": "Candidate_4_Bay_Calming_And_Channelization",
               "speed_kmh": 30,
               "guardrail_m": 20,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 8,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -2238,6 +2421,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "4/12",
               "lateral_one": "4/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "0/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 404272
             }
@@ -2403,145 +2591,145 @@
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 25,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 27.19297831640679,
-              "margin_m": -10.19297831640679
+              "margin_m": -9.98985331640679
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 30,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 34.991222108959114,
-              "margin_m": -17.991222108959114
+              "margin_m": -17.788097108959114
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 40,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 52.94735782333471,
-              "margin_m": -35.94735782333471
+              "margin_m": -35.74423282333471
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 50,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 74.04969104340495,
-              "margin_m": -57.04969104340495
+              "margin_m": -56.84656604340495
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 60,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 98.2982217691698,
-              "margin_m": -81.2982217691698
+              "margin_m": -81.0950967691698
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 80,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 156.2338757377833,
-              "margin_m": -139.2338757377833
+              "margin_m": -139.0307507377833
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 25,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 25.554333782190845,
-              "margin_m": -8.554333782190845
+              "margin_m": -8.351208782190845
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 30,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 32.631573979688156,
-              "margin_m": -15.631573979688156
+              "margin_m": -15.428448979688156
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 40,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 48.752427815741896,
-              "margin_m": -31.752427815741896
+              "margin_m": -31.549302815741896
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 50,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 67.49511290654115,
-              "margin_m": -50.49511290654115
+              "margin_m": -50.29198790654115
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 60,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 88.85962925208594,
-              "margin_m": -71.85962925208594
+              "margin_m": -71.65650425208594
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 80,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 139.454155707412,
-              "margin_m": -122.45415570741201
+              "margin_m": -122.25103070741201
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 25,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 24.383873400608024,
-              "margin_m": -7.383873400608024
+              "margin_m": -7.180748400608024
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 30,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 30.946111030208893,
-              "margin_m": -13.946111030208893
+              "margin_m": -13.742986030208893
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 40,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 45.75604923888988,
-              "margin_m": -28.75604923888988
+              "margin_m": -28.55292423888988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 50,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 62.81327138020988,
-              "margin_m": -45.81327138020988
+              "margin_m": -45.61014638020988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 60,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 82.1177774541689,
-              "margin_m": -65.1177774541689
+              "margin_m": -64.9146524541689
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 80,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 127.46864140000396,
-              "margin_m": -110.46864140000396
+              "margin_m": -110.26551640000396
             }
           ]
         },
@@ -2572,7 +2760,7 @@
             "grade_pct": 0.0,
             "mode_b_offset_m": -1.25,
             "bounds": [
-              -130.0,
+              -200.0,
               110.0,
               -8.0,
               11.0
@@ -2620,7 +2808,7 @@
               "candidate": "Baseline",
               "speed_kmh": 50,
               "guardrail_m": 0,
-              "nominal_margin_m": -45.81327138020988,
+              "nominal_margin_m": -45.61014638020988,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -62.81327138020988,
               "deficit_count": 24,
@@ -2637,6 +2825,11 @@
               "offset_plus_15": "8/8",
               "lateral_zero": "12/12",
               "lateral_one": "12/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 0
             },
@@ -2645,7 +2838,7 @@
               "candidate": "Candidate_1_Sign_And_Farside_Stop",
               "speed_kmh": 50,
               "guardrail_m": 0,
-              "nominal_margin_m": 67.18672861979012,
+              "nominal_margin_m": 137.18672861979013,
               "nominal_lower_bound": true,
               "worst_case_margin_m": -62.81327138020988,
               "deficit_count": 18,
@@ -2662,6 +2855,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "9/12",
               "lateral_one": "9/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 23272
             },
@@ -2670,7 +2868,7 @@
               "candidate": "Candidate_2_Calming_Only",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": -13.946111030208893,
+              "nominal_margin_m": -13.742986030208893,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -30.946111030208893,
               "deficit_count": 22,
@@ -2687,6 +2885,11 @@
               "offset_plus_15": "8/8",
               "lateral_zero": "10/12",
               "lateral_one": "12/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 109000
             },
@@ -2695,9 +2898,9 @@
               "candidate": "Candidate_3_Integrated_Bay_And_Calming",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 12,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -2712,6 +2915,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "6/12",
               "lateral_one": "6/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 354272
             },
@@ -2720,9 +2928,9 @@
               "candidate": "Candidate_4_Bay_Calming_And_Channelization",
               "speed_kmh": 30,
               "guardrail_m": 20,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 8,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -2737,6 +2945,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "4/12",
               "lateral_one": "4/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "0/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 404272
             }
@@ -2902,145 +3115,145 @@
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 25,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 27.19297831640679,
-              "margin_m": -10.19297831640679
+              "margin_m": -9.98985331640679
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 30,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 34.991222108959114,
-              "margin_m": -17.991222108959114
+              "margin_m": -17.788097108959114
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 40,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 52.94735782333471,
-              "margin_m": -35.94735782333471
+              "margin_m": -35.74423282333471
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 50,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 74.04969104340495,
-              "margin_m": -57.04969104340495
+              "margin_m": -56.84656604340495
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 60,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 98.2982217691698,
-              "margin_m": -81.2982217691698
+              "margin_m": -81.0950967691698
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 80,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 156.2338757377833,
-              "margin_m": -139.2338757377833
+              "margin_m": -139.0307507377833
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 25,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 25.554333782190845,
-              "margin_m": -8.554333782190845
+              "margin_m": -8.351208782190845
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 30,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 32.631573979688156,
-              "margin_m": -15.631573979688156
+              "margin_m": -15.428448979688156
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 40,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 48.752427815741896,
-              "margin_m": -31.752427815741896
+              "margin_m": -31.549302815741896
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 50,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 67.49511290654115,
-              "margin_m": -50.49511290654115
+              "margin_m": -50.29198790654115
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 60,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 88.85962925208594,
-              "margin_m": -71.85962925208594
+              "margin_m": -71.65650425208594
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 80,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 139.454155707412,
-              "margin_m": -122.45415570741201
+              "margin_m": -122.25103070741201
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 25,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 24.383873400608024,
-              "margin_m": -7.383873400608024
+              "margin_m": -7.180748400608024
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 30,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 30.946111030208893,
-              "margin_m": -13.946111030208893
+              "margin_m": -13.742986030208893
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 40,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 45.75604923888988,
-              "margin_m": -28.75604923888988
+              "margin_m": -28.55292423888988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 50,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 62.81327138020988,
-              "margin_m": -45.81327138020988
+              "margin_m": -45.61014638020988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 60,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 82.1177774541689,
-              "margin_m": -65.1177774541689
+              "margin_m": -64.9146524541689
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 80,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 127.46864140000396,
-              "margin_m": -110.46864140000396
+              "margin_m": -110.26551640000396
             }
           ]
         },
@@ -3071,7 +3284,7 @@
             "grade_pct": 0.0,
             "mode_b_offset_m": -1.25,
             "bounds": [
-              -130.0,
+              -200.0,
               110.0,
               -8.0,
               11.0
@@ -3119,7 +3332,7 @@
               "candidate": "Baseline",
               "speed_kmh": 60,
               "guardrail_m": 0,
-              "nominal_margin_m": -65.1177774541689,
+              "nominal_margin_m": -64.9146524541689,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -82.1177774541689,
               "deficit_count": 24,
@@ -3136,6 +3349,11 @@
               "offset_plus_15": "8/8",
               "lateral_zero": "12/12",
               "lateral_one": "12/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 0
             },
@@ -3144,7 +3362,7 @@
               "candidate": "Candidate_1_Sign_And_Farside_Stop",
               "speed_kmh": 60,
               "guardrail_m": 0,
-              "nominal_margin_m": 47.8822225458311,
+              "nominal_margin_m": 117.8822225458311,
               "nominal_lower_bound": true,
               "worst_case_margin_m": -82.1177774541689,
               "deficit_count": 18,
@@ -3161,6 +3379,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "9/12",
               "lateral_one": "9/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 23272
             },
@@ -3169,7 +3392,7 @@
               "candidate": "Candidate_2_Calming_Only",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": -13.946111030208893,
+              "nominal_margin_m": -13.742986030208893,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -30.946111030208893,
               "deficit_count": 22,
@@ -3186,6 +3409,11 @@
               "offset_plus_15": "8/8",
               "lateral_zero": "10/12",
               "lateral_one": "12/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 109000
             },
@@ -3194,9 +3422,9 @@
               "candidate": "Candidate_3_Integrated_Bay_And_Calming",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 12,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -3211,6 +3439,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "6/12",
               "lateral_one": "6/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 354272
             },
@@ -3219,9 +3452,9 @@
               "candidate": "Candidate_4_Bay_Calming_And_Channelization",
               "speed_kmh": 30,
               "guardrail_m": 20,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 8,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -3236,6 +3469,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "4/12",
               "lateral_one": "4/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "0/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 404272
             }
@@ -3401,145 +3639,145 @@
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 25,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 27.19297831640679,
-              "margin_m": -10.19297831640679
+              "margin_m": -9.98985331640679
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 30,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 34.991222108959114,
-              "margin_m": -17.991222108959114
+              "margin_m": -17.788097108959114
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 40,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 52.94735782333471,
-              "margin_m": -35.94735782333471
+              "margin_m": -35.74423282333471
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 50,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 74.04969104340495,
-              "margin_m": -57.04969104340495
+              "margin_m": -56.84656604340495
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 60,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 98.2982217691698,
-              "margin_m": -81.2982217691698
+              "margin_m": -81.0950967691698
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 80,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 156.2338757377833,
-              "margin_m": -139.2338757377833
+              "margin_m": -139.0307507377833
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 25,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 25.554333782190845,
-              "margin_m": -8.554333782190845
+              "margin_m": -8.351208782190845
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 30,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 32.631573979688156,
-              "margin_m": -15.631573979688156
+              "margin_m": -15.428448979688156
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 40,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 48.752427815741896,
-              "margin_m": -31.752427815741896
+              "margin_m": -31.549302815741896
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 50,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 67.49511290654115,
-              "margin_m": -50.49511290654115
+              "margin_m": -50.29198790654115
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 60,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 88.85962925208594,
-              "margin_m": -71.85962925208594
+              "margin_m": -71.65650425208594
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 80,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 139.454155707412,
-              "margin_m": -122.45415570741201
+              "margin_m": -122.25103070741201
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 25,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 24.383873400608024,
-              "margin_m": -7.383873400608024
+              "margin_m": -7.180748400608024
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 30,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 30.946111030208893,
-              "margin_m": -13.946111030208893
+              "margin_m": -13.742986030208893
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 40,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 45.75604923888988,
-              "margin_m": -28.75604923888988
+              "margin_m": -28.55292423888988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 50,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 62.81327138020988,
-              "margin_m": -45.81327138020988
+              "margin_m": -45.61014638020988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 60,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 82.1177774541689,
-              "margin_m": -65.1177774541689
+              "margin_m": -64.9146524541689
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 80,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 127.46864140000396,
-              "margin_m": -110.46864140000396
+              "margin_m": -110.26551640000396
             }
           ]
         },
@@ -3570,7 +3808,7 @@
             "grade_pct": 0.0,
             "mode_b_offset_m": -1.25,
             "bounds": [
-              -130.0,
+              -200.0,
               110.0,
               -8.0,
               11.0
@@ -3618,7 +3856,7 @@
               "candidate": "Baseline",
               "speed_kmh": 80,
               "guardrail_m": 0,
-              "nominal_margin_m": -110.46864140000396,
+              "nominal_margin_m": -110.26551640000396,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -127.46864140000396,
               "deficit_count": 24,
@@ -3635,6 +3873,11 @@
               "offset_plus_15": "8/8",
               "lateral_zero": "12/12",
               "lateral_one": "12/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 0
             },
@@ -3643,7 +3886,7 @@
               "candidate": "Candidate_1_Sign_And_Farside_Stop",
               "speed_kmh": 80,
               "guardrail_m": 0,
-              "nominal_margin_m": 2.5313585999960395,
+              "nominal_margin_m": 72.53135859999604,
               "nominal_lower_bound": true,
               "worst_case_margin_m": -127.46864140000396,
               "deficit_count": 18,
@@ -3660,6 +3903,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "9/12",
               "lateral_one": "9/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 23272
             },
@@ -3668,7 +3916,7 @@
               "candidate": "Candidate_2_Calming_Only",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": -13.946111030208893,
+              "nominal_margin_m": -13.742986030208893,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -30.946111030208893,
               "deficit_count": 22,
@@ -3685,6 +3933,11 @@
               "offset_plus_15": "8/8",
               "lateral_zero": "10/12",
               "lateral_one": "12/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 109000
             },
@@ -3693,9 +3946,9 @@
               "candidate": "Candidate_3_Integrated_Bay_And_Calming",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 12,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -3710,6 +3963,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "6/12",
               "lateral_one": "6/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 354272
             },
@@ -3718,9 +3976,9 @@
               "candidate": "Candidate_4_Bay_Calming_And_Channelization",
               "speed_kmh": 30,
               "guardrail_m": 20,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 8,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -3735,6 +3993,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "4/12",
               "lateral_one": "4/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "0/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 404272
             }
@@ -3900,150 +4163,213 @@
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 25,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 27.19297831640679,
-              "margin_m": -10.19297831640679
+              "margin_m": -9.98985331640679
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 30,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 34.991222108959114,
-              "margin_m": -17.991222108959114
+              "margin_m": -17.788097108959114
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 40,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 52.94735782333471,
-              "margin_m": -35.94735782333471
+              "margin_m": -35.74423282333471
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 50,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 74.04969104340495,
-              "margin_m": -57.04969104340495
+              "margin_m": -56.84656604340495
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 60,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 98.2982217691698,
-              "margin_m": -81.2982217691698
+              "margin_m": -81.0950967691698
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 80,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 156.2338757377833,
-              "margin_m": -139.2338757377833
+              "margin_m": -139.0307507377833
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 25,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 25.554333782190845,
-              "margin_m": -8.554333782190845
+              "margin_m": -8.351208782190845
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 30,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 32.631573979688156,
-              "margin_m": -15.631573979688156
+              "margin_m": -15.428448979688156
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 40,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 48.752427815741896,
-              "margin_m": -31.752427815741896
+              "margin_m": -31.549302815741896
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 50,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 67.49511290654115,
-              "margin_m": -50.49511290654115
+              "margin_m": -50.29198790654115
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 60,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 88.85962925208594,
-              "margin_m": -71.85962925208594
+              "margin_m": -71.65650425208594
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 80,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 139.454155707412,
-              "margin_m": -122.45415570741201
+              "margin_m": -122.25103070741201
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 25,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 24.383873400608024,
-              "margin_m": -7.383873400608024
+              "margin_m": -7.180748400608024
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 30,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 30.946111030208893,
-              "margin_m": -13.946111030208893
+              "margin_m": -13.742986030208893
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 40,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 45.75604923888988,
-              "margin_m": -28.75604923888988
+              "margin_m": -28.55292423888988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 50,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 62.81327138020988,
-              "margin_m": -45.81327138020988
+              "margin_m": -45.61014638020988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 60,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 82.1177774541689,
-              "margin_m": -65.1177774541689
+              "margin_m": -64.9146524541689
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 80,
-              "d_available_m": 17.0,
+              "d_available_m": 17.203125,
               "ssd_m": 127.46864140000396,
-              "margin_m": -110.46864140000396
+              "margin_m": -110.26551640000396
             }
           ]
         }
       ],
-      "relocation_m": 30.0
+      "relocation_m": 30.0,
+      "approach_upstream_m": 200.0,
+      "partial_calming_sensitivity": [
+        {
+          "direction": 1,
+          "candidate": "Candidate_3_Integrated_Bay_And_Calming",
+          "speed_kmh": 40.0,
+          "guardrail_m": 0,
+          "nominal_margin_m": 154.2439507611101,
+          "nominal_lower_bound": true,
+          "worst_case_margin_m": -44.11151798888988,
+          "deficit_count": 12,
+          "valid_scenario_count": 24,
+          "indeterminate_count": 0,
+          "pruned_count": 0,
+          "overall": "12/24",
+          "mode_A": "0/12",
+          "mode_B": "12/12",
+          "single_bus": "6/12",
+          "double_bus": "6/12",
+          "offset_minus_15": "4/8",
+          "offset_zero": "4/8",
+          "offset_plus_15": "4/8",
+          "lateral_zero": "6/12",
+          "lateral_one": "6/12",
+          "mode_b_by_offset": {
+            "minus_15": "4/4",
+            "zero": "4/4",
+            "plus_15": "4/4"
+          },
+          "status": "RESIDUAL_DEFICIT",
+          "label": "PARTIAL-COMPLIANCE CALMING SENSITIVITY: 40 km/h"
+        },
+        {
+          "direction": 1,
+          "candidate": "Candidate_4_Bay_Calming_And_Channelization",
+          "speed_kmh": 40.0,
+          "guardrail_m": 20,
+          "nominal_margin_m": 154.2439507611101,
+          "nominal_lower_bound": true,
+          "worst_case_margin_m": -44.11151798888988,
+          "deficit_count": 8,
+          "valid_scenario_count": 24,
+          "indeterminate_count": 0,
+          "pruned_count": 0,
+          "overall": "8/24",
+          "mode_A": "0/12",
+          "mode_B": "8/12",
+          "single_bus": "4/12",
+          "double_bus": "4/12",
+          "offset_minus_15": "4/8",
+          "offset_zero": "0/8",
+          "offset_plus_15": "4/8",
+          "lateral_zero": "4/12",
+          "lateral_one": "4/12",
+          "mode_b_by_offset": {
+            "minus_15": "4/4",
+            "zero": "0/4",
+            "plus_15": "4/4"
+          },
+          "status": "RESIDUAL_DEFICIT",
+          "label": "PARTIAL-COMPLIANCE CALMING SENSITIVITY: 40 km/h"
+        }
+      ]
     },
     {
       "name": "Manamedu",
@@ -4095,7 +4421,7 @@
             "grade_pct": 0.0,
             "mode_b_offset_m": -1.25,
             "bounds": [
-              -130.0,
+              -200.0,
               110.0,
               -8.0,
               11.0
@@ -4143,7 +4469,7 @@
               "candidate": "Baseline",
               "speed_kmh": 40,
               "guardrail_m": 0,
-              "nominal_margin_m": -44.25604923888988,
+              "nominal_margin_m": -44.02167423888988,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -45.75604923888988,
               "deficit_count": 22,
@@ -4160,6 +4486,11 @@
               "offset_plus_15": "6/8",
               "lateral_zero": "11/12",
               "lateral_one": "11/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 0
             },
@@ -4168,7 +4499,7 @@
               "candidate": "Candidate_1_Sign_And_Farside_Stop",
               "speed_kmh": 40,
               "guardrail_m": 0,
-              "nominal_margin_m": 84.24395076111011,
+              "nominal_margin_m": 154.2439507611101,
               "nominal_lower_bound": true,
               "worst_case_margin_m": -45.75604923888988,
               "deficit_count": 18,
@@ -4185,6 +4516,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "9/12",
               "lateral_one": "9/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 23272
             },
@@ -4193,7 +4529,7 @@
               "candidate": "Candidate_2_Calming_Only",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": -29.446111030208893,
+              "nominal_margin_m": -29.211736030208893,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -30.946111030208893,
               "deficit_count": 20,
@@ -4210,6 +4546,11 @@
               "offset_plus_15": "6/8",
               "lateral_zero": "9/12",
               "lateral_one": "11/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 109000
             },
@@ -4218,9 +4559,9 @@
               "candidate": "Candidate_3_Integrated_Bay_And_Calming",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 12,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -4235,6 +4576,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "6/12",
               "lateral_one": "6/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 354272
             },
@@ -4243,9 +4589,9 @@
               "candidate": "Candidate_4_Bay_Calming_And_Channelization",
               "speed_kmh": 30,
               "guardrail_m": 20,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 8,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -4260,6 +4606,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "4/12",
               "lateral_one": "4/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "0/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 404272
             }
@@ -4425,145 +4776,145 @@
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 25,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 27.19297831640679,
-              "margin_m": -25.69297831640679
+              "margin_m": -25.45860331640679
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 30,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 34.991222108959114,
-              "margin_m": -33.491222108959114
+              "margin_m": -33.256847108959114
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 40,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 52.94735782333471,
-              "margin_m": -51.44735782333471
+              "margin_m": -51.21298282333471
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 50,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 74.04969104340495,
-              "margin_m": -72.54969104340495
+              "margin_m": -72.31531604340495
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 60,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 98.2982217691698,
-              "margin_m": -96.7982217691698
+              "margin_m": -96.5638467691698
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 80,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 156.2338757377833,
-              "margin_m": -154.7338757377833
+              "margin_m": -154.4995007377833
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 25,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 25.554333782190845,
-              "margin_m": -24.054333782190845
+              "margin_m": -23.819958782190845
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 30,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 32.631573979688156,
-              "margin_m": -31.131573979688156
+              "margin_m": -30.897198979688156
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 40,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 48.752427815741896,
-              "margin_m": -47.252427815741896
+              "margin_m": -47.018052815741896
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 50,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 67.49511290654115,
-              "margin_m": -65.99511290654115
+              "margin_m": -65.76073790654115
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 60,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 88.85962925208594,
-              "margin_m": -87.35962925208594
+              "margin_m": -87.12525425208594
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 80,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 139.454155707412,
-              "margin_m": -137.954155707412
+              "margin_m": -137.719780707412
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 25,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 24.383873400608024,
-              "margin_m": -22.883873400608024
+              "margin_m": -22.649498400608024
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 30,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 30.946111030208893,
-              "margin_m": -29.446111030208893
+              "margin_m": -29.211736030208893
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 40,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 45.75604923888988,
-              "margin_m": -44.25604923888988
+              "margin_m": -44.02167423888988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 50,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 62.81327138020988,
-              "margin_m": -61.31327138020988
+              "margin_m": -61.07889638020988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 60,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 82.1177774541689,
-              "margin_m": -80.6177774541689
+              "margin_m": -80.3834024541689
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 80,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 127.46864140000396,
-              "margin_m": -125.96864140000396
+              "margin_m": -125.73426640000396
             }
           ]
         },
@@ -4594,7 +4945,7 @@
             "grade_pct": 0.0,
             "mode_b_offset_m": -1.25,
             "bounds": [
-              -130.0,
+              -200.0,
               110.0,
               -8.0,
               11.0
@@ -4642,7 +4993,7 @@
               "candidate": "Baseline",
               "speed_kmh": 50,
               "guardrail_m": 0,
-              "nominal_margin_m": -61.31327138020988,
+              "nominal_margin_m": -61.07889638020988,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -62.81327138020988,
               "deficit_count": 22,
@@ -4659,6 +5010,11 @@
               "offset_plus_15": "6/8",
               "lateral_zero": "11/12",
               "lateral_one": "11/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 0
             },
@@ -4667,7 +5023,7 @@
               "candidate": "Candidate_1_Sign_And_Farside_Stop",
               "speed_kmh": 50,
               "guardrail_m": 0,
-              "nominal_margin_m": 67.18672861979012,
+              "nominal_margin_m": 137.18672861979013,
               "nominal_lower_bound": true,
               "worst_case_margin_m": -62.81327138020988,
               "deficit_count": 18,
@@ -4684,6 +5040,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "9/12",
               "lateral_one": "9/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 23272
             },
@@ -4692,7 +5053,7 @@
               "candidate": "Candidate_2_Calming_Only",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": -29.446111030208893,
+              "nominal_margin_m": -29.211736030208893,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -30.946111030208893,
               "deficit_count": 20,
@@ -4709,6 +5070,11 @@
               "offset_plus_15": "6/8",
               "lateral_zero": "9/12",
               "lateral_one": "11/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 109000
             },
@@ -4717,9 +5083,9 @@
               "candidate": "Candidate_3_Integrated_Bay_And_Calming",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 12,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -4734,6 +5100,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "6/12",
               "lateral_one": "6/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 354272
             },
@@ -4742,9 +5113,9 @@
               "candidate": "Candidate_4_Bay_Calming_And_Channelization",
               "speed_kmh": 30,
               "guardrail_m": 20,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 8,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -4759,6 +5130,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "4/12",
               "lateral_one": "4/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "0/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 404272
             }
@@ -4924,145 +5300,145 @@
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 25,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 27.19297831640679,
-              "margin_m": -25.69297831640679
+              "margin_m": -25.45860331640679
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 30,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 34.991222108959114,
-              "margin_m": -33.491222108959114
+              "margin_m": -33.256847108959114
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 40,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 52.94735782333471,
-              "margin_m": -51.44735782333471
+              "margin_m": -51.21298282333471
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 50,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 74.04969104340495,
-              "margin_m": -72.54969104340495
+              "margin_m": -72.31531604340495
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 60,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 98.2982217691698,
-              "margin_m": -96.7982217691698
+              "margin_m": -96.5638467691698
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 80,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 156.2338757377833,
-              "margin_m": -154.7338757377833
+              "margin_m": -154.4995007377833
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 25,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 25.554333782190845,
-              "margin_m": -24.054333782190845
+              "margin_m": -23.819958782190845
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 30,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 32.631573979688156,
-              "margin_m": -31.131573979688156
+              "margin_m": -30.897198979688156
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 40,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 48.752427815741896,
-              "margin_m": -47.252427815741896
+              "margin_m": -47.018052815741896
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 50,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 67.49511290654115,
-              "margin_m": -65.99511290654115
+              "margin_m": -65.76073790654115
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 60,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 88.85962925208594,
-              "margin_m": -87.35962925208594
+              "margin_m": -87.12525425208594
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 80,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 139.454155707412,
-              "margin_m": -137.954155707412
+              "margin_m": -137.719780707412
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 25,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 24.383873400608024,
-              "margin_m": -22.883873400608024
+              "margin_m": -22.649498400608024
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 30,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 30.946111030208893,
-              "margin_m": -29.446111030208893
+              "margin_m": -29.211736030208893
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 40,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 45.75604923888988,
-              "margin_m": -44.25604923888988
+              "margin_m": -44.02167423888988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 50,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 62.81327138020988,
-              "margin_m": -61.31327138020988
+              "margin_m": -61.07889638020988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 60,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 82.1177774541689,
-              "margin_m": -80.6177774541689
+              "margin_m": -80.3834024541689
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 80,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 127.46864140000396,
-              "margin_m": -125.96864140000396
+              "margin_m": -125.73426640000396
             }
           ]
         },
@@ -5093,7 +5469,7 @@
             "grade_pct": 0.0,
             "mode_b_offset_m": -1.25,
             "bounds": [
-              -130.0,
+              -200.0,
               110.0,
               -8.0,
               11.0
@@ -5141,7 +5517,7 @@
               "candidate": "Baseline",
               "speed_kmh": 60,
               "guardrail_m": 0,
-              "nominal_margin_m": -80.6177774541689,
+              "nominal_margin_m": -80.3834024541689,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -82.1177774541689,
               "deficit_count": 22,
@@ -5158,6 +5534,11 @@
               "offset_plus_15": "6/8",
               "lateral_zero": "11/12",
               "lateral_one": "11/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 0
             },
@@ -5166,7 +5547,7 @@
               "candidate": "Candidate_1_Sign_And_Farside_Stop",
               "speed_kmh": 60,
               "guardrail_m": 0,
-              "nominal_margin_m": 47.8822225458311,
+              "nominal_margin_m": 117.8822225458311,
               "nominal_lower_bound": true,
               "worst_case_margin_m": -82.1177774541689,
               "deficit_count": 18,
@@ -5183,6 +5564,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "9/12",
               "lateral_one": "9/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 23272
             },
@@ -5191,7 +5577,7 @@
               "candidate": "Candidate_2_Calming_Only",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": -29.446111030208893,
+              "nominal_margin_m": -29.211736030208893,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -30.946111030208893,
               "deficit_count": 20,
@@ -5208,6 +5594,11 @@
               "offset_plus_15": "6/8",
               "lateral_zero": "9/12",
               "lateral_one": "11/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 109000
             },
@@ -5216,9 +5607,9 @@
               "candidate": "Candidate_3_Integrated_Bay_And_Calming",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 12,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -5233,6 +5624,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "6/12",
               "lateral_one": "6/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 354272
             },
@@ -5241,9 +5637,9 @@
               "candidate": "Candidate_4_Bay_Calming_And_Channelization",
               "speed_kmh": 30,
               "guardrail_m": 20,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 8,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -5258,6 +5654,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "4/12",
               "lateral_one": "4/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "0/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 404272
             }
@@ -5423,145 +5824,145 @@
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 25,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 27.19297831640679,
-              "margin_m": -25.69297831640679
+              "margin_m": -25.45860331640679
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 30,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 34.991222108959114,
-              "margin_m": -33.491222108959114
+              "margin_m": -33.256847108959114
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 40,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 52.94735782333471,
-              "margin_m": -51.44735782333471
+              "margin_m": -51.21298282333471
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 50,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 74.04969104340495,
-              "margin_m": -72.54969104340495
+              "margin_m": -72.31531604340495
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 60,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 98.2982217691698,
-              "margin_m": -96.7982217691698
+              "margin_m": -96.5638467691698
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 80,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 156.2338757377833,
-              "margin_m": -154.7338757377833
+              "margin_m": -154.4995007377833
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 25,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 25.554333782190845,
-              "margin_m": -24.054333782190845
+              "margin_m": -23.819958782190845
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 30,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 32.631573979688156,
-              "margin_m": -31.131573979688156
+              "margin_m": -30.897198979688156
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 40,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 48.752427815741896,
-              "margin_m": -47.252427815741896
+              "margin_m": -47.018052815741896
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 50,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 67.49511290654115,
-              "margin_m": -65.99511290654115
+              "margin_m": -65.76073790654115
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 60,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 88.85962925208594,
-              "margin_m": -87.35962925208594
+              "margin_m": -87.12525425208594
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 80,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 139.454155707412,
-              "margin_m": -137.954155707412
+              "margin_m": -137.719780707412
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 25,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 24.383873400608024,
-              "margin_m": -22.883873400608024
+              "margin_m": -22.649498400608024
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 30,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 30.946111030208893,
-              "margin_m": -29.446111030208893
+              "margin_m": -29.211736030208893
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 40,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 45.75604923888988,
-              "margin_m": -44.25604923888988
+              "margin_m": -44.02167423888988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 50,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 62.81327138020988,
-              "margin_m": -61.31327138020988
+              "margin_m": -61.07889638020988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 60,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 82.1177774541689,
-              "margin_m": -80.6177774541689
+              "margin_m": -80.3834024541689
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 80,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 127.46864140000396,
-              "margin_m": -125.96864140000396
+              "margin_m": -125.73426640000396
             }
           ]
         },
@@ -5592,7 +5993,7 @@
             "grade_pct": 0.0,
             "mode_b_offset_m": -1.25,
             "bounds": [
-              -130.0,
+              -200.0,
               110.0,
               -8.0,
               11.0
@@ -5640,7 +6041,7 @@
               "candidate": "Baseline",
               "speed_kmh": 80,
               "guardrail_m": 0,
-              "nominal_margin_m": -125.96864140000396,
+              "nominal_margin_m": -125.73426640000396,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -127.46864140000396,
               "deficit_count": 22,
@@ -5657,6 +6058,11 @@
               "offset_plus_15": "6/8",
               "lateral_zero": "11/12",
               "lateral_one": "11/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 0
             },
@@ -5665,7 +6071,7 @@
               "candidate": "Candidate_1_Sign_And_Farside_Stop",
               "speed_kmh": 80,
               "guardrail_m": 0,
-              "nominal_margin_m": 2.5313585999960395,
+              "nominal_margin_m": 72.53135859999604,
               "nominal_lower_bound": true,
               "worst_case_margin_m": -127.46864140000396,
               "deficit_count": 18,
@@ -5682,6 +6088,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "9/12",
               "lateral_one": "9/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 23272
             },
@@ -5690,7 +6101,7 @@
               "candidate": "Candidate_2_Calming_Only",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": -29.446111030208893,
+              "nominal_margin_m": -29.211736030208893,
               "nominal_lower_bound": false,
               "worst_case_margin_m": -30.946111030208893,
               "deficit_count": 20,
@@ -5707,6 +6118,11 @@
               "offset_plus_15": "6/8",
               "lateral_zero": "9/12",
               "lateral_one": "11/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "REJECTED",
               "cost_inr": 109000
             },
@@ -5715,9 +6131,9 @@
               "candidate": "Candidate_3_Integrated_Bay_And_Calming",
               "speed_kmh": 30,
               "guardrail_m": 0,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 12,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -5732,6 +6148,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "6/12",
               "lateral_one": "6/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "4/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 354272
             },
@@ -5740,9 +6161,9 @@
               "candidate": "Candidate_4_Bay_Calming_And_Channelization",
               "speed_kmh": 30,
               "guardrail_m": 20,
-              "nominal_margin_m": 99.0538889697911,
+              "nominal_margin_m": 169.0538889697911,
               "nominal_lower_bound": true,
-              "worst_case_margin_m": -29.446111030208893,
+              "worst_case_margin_m": -29.301579780208893,
               "deficit_count": 8,
               "valid_scenario_count": 24,
               "indeterminate_count": 0,
@@ -5757,6 +6178,11 @@
               "offset_plus_15": "4/8",
               "lateral_zero": "4/12",
               "lateral_one": "4/12",
+              "mode_b_by_offset": {
+                "minus_15": "4/4",
+                "zero": "0/4",
+                "plus_15": "4/4"
+              },
               "status": "RESIDUAL_DEFICIT",
               "cost_inr": 404272
             }
@@ -5922,150 +6348,213 @@
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 25,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 27.19297831640679,
-              "margin_m": -25.69297831640679
+              "margin_m": -25.45860331640679
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 30,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 34.991222108959114,
-              "margin_m": -33.491222108959114
+              "margin_m": -33.256847108959114
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 40,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 52.94735782333471,
-              "margin_m": -51.44735782333471
+              "margin_m": -51.21298282333471
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 50,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 74.04969104340495,
-              "margin_m": -72.54969104340495
+              "margin_m": -72.31531604340495
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 60,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 98.2982217691698,
-              "margin_m": -96.7982217691698
+              "margin_m": -96.5638467691698
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.25,
               "speed_kmh": 80,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 156.2338757377833,
-              "margin_m": -154.7338757377833
+              "margin_m": -154.4995007377833
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 25,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 25.554333782190845,
-              "margin_m": -24.054333782190845
+              "margin_m": -23.819958782190845
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 30,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 32.631573979688156,
-              "margin_m": -31.131573979688156
+              "margin_m": -30.897198979688156
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 40,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 48.752427815741896,
-              "margin_m": -47.252427815741896
+              "margin_m": -47.018052815741896
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 50,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 67.49511290654115,
-              "margin_m": -65.99511290654115
+              "margin_m": -65.76073790654115
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 60,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 88.85962925208594,
-              "margin_m": -87.35962925208594
+              "margin_m": -87.12525425208594
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.3,
               "speed_kmh": 80,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 139.454155707412,
-              "margin_m": -137.954155707412
+              "margin_m": -137.719780707412
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 25,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 24.383873400608024,
-              "margin_m": -22.883873400608024
+              "margin_m": -22.649498400608024
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 30,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 30.946111030208893,
-              "margin_m": -29.446111030208893
+              "margin_m": -29.211736030208893
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 40,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 45.75604923888988,
-              "margin_m": -44.25604923888988
+              "margin_m": -44.02167423888988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 50,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 62.81327138020988,
-              "margin_m": -61.31327138020988
+              "margin_m": -61.07889638020988
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 60,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 82.1177774541689,
-              "margin_m": -80.6177774541689
+              "margin_m": -80.3834024541689
             },
             {
               "label": "PARAMETRIC SENSITIVITY ONLY - NOT IRC TABLE 5.2",
               "f": 0.35,
               "speed_kmh": 80,
-              "d_available_m": 1.5,
+              "d_available_m": 1.734375,
               "ssd_m": 127.46864140000396,
-              "margin_m": -125.96864140000396
+              "margin_m": -125.73426640000396
             }
           ]
         }
       ],
-      "relocation_m": 25.39586150588093
+      "relocation_m": 25.39586150588093,
+      "approach_upstream_m": 200.0,
+      "partial_calming_sensitivity": [
+        {
+          "direction": 1,
+          "candidate": "Candidate_3_Integrated_Bay_And_Calming",
+          "speed_kmh": 40.0,
+          "guardrail_m": 0,
+          "nominal_margin_m": 154.2439507611101,
+          "nominal_lower_bound": true,
+          "worst_case_margin_m": -44.11151798888988,
+          "deficit_count": 12,
+          "valid_scenario_count": 24,
+          "indeterminate_count": 0,
+          "pruned_count": 0,
+          "overall": "12/24",
+          "mode_A": "0/12",
+          "mode_B": "12/12",
+          "single_bus": "6/12",
+          "double_bus": "6/12",
+          "offset_minus_15": "4/8",
+          "offset_zero": "4/8",
+          "offset_plus_15": "4/8",
+          "lateral_zero": "6/12",
+          "lateral_one": "6/12",
+          "mode_b_by_offset": {
+            "minus_15": "4/4",
+            "zero": "4/4",
+            "plus_15": "4/4"
+          },
+          "status": "RESIDUAL_DEFICIT",
+          "label": "PARTIAL-COMPLIANCE CALMING SENSITIVITY: 40 km/h"
+        },
+        {
+          "direction": 1,
+          "candidate": "Candidate_4_Bay_Calming_And_Channelization",
+          "speed_kmh": 40.0,
+          "guardrail_m": 20,
+          "nominal_margin_m": 154.2439507611101,
+          "nominal_lower_bound": true,
+          "worst_case_margin_m": -44.11151798888988,
+          "deficit_count": 8,
+          "valid_scenario_count": 24,
+          "indeterminate_count": 0,
+          "pruned_count": 0,
+          "overall": "8/24",
+          "mode_A": "0/12",
+          "mode_B": "8/12",
+          "single_bus": "4/12",
+          "double_bus": "4/12",
+          "offset_minus_15": "4/8",
+          "offset_zero": "0/8",
+          "offset_plus_15": "4/8",
+          "lateral_zero": "4/12",
+          "lateral_one": "4/12",
+          "mode_b_by_offset": {
+            "minus_15": "4/4",
+            "zero": "0/4",
+            "plus_15": "4/4"
+          },
+          "status": "RESIDUAL_DEFICIT",
+          "label": "PARTIAL-COMPLIANCE CALMING SENSITIVITY: 40 km/h"
+        }
+      ]
     }
   ]
 }

@@ -139,7 +139,7 @@ def locate(delta):
     return i, float(-delta[i - 1] / (delta[i] - delta[i - 1]))
 
 
-def event(path, bus, mode, x_fixed, err, clean):
+def event(path, bus, mode, x_fixed, err, clean, dt=0.5):
     # Work only on the simultaneous portion. Never extrapolate beyond episode ends.
     delta = path.x_m.to_numpy() - (x_fixed if mode == A else path.front.to_numpy() + 1.0)
     hit = locate(delta)
@@ -158,7 +158,7 @@ def event(path, bus, mode, x_fixed, err, clean):
     values = block[["time_s", "x_m", "y_m", "speed_kmh", "front", "bus_y"]].to_numpy(copy=True)
     values[-1] = values[-2] + frac * (values[-1] - values[-2])
     t, x, y, v, bx, by = values.T
-    if np.any(np.diff(t) > 0.500001) or x[-1] <= x[-2]:
+    if np.any(np.diff(t) > dt * 1.1 + 1e-6) or x[-1] <= x[-2]:
         return None
     # Couple the bus centre and target to the same reverse arc-length coordinate
     # used by the core raycaster, including the exact fractional conflict sample.
@@ -245,7 +245,7 @@ def evaluate_episodes(d, err, clean, dt=0.5, both=False):
             if gap < 0:
                 excluded.append(dict(ident, reason="overlapping bodies"))
                 continue
-            pair = [event(g, bus, m, front + 1.0, err, clean) for m in (A, B)]
+            pair = [event(g, bus, m, front + 1.0, err, clean, dt=dt) for m in (A, B)]
             if any(p is None for p in pair):
                 excluded.append(
                     dict(ident, reason="flagged crossing or missing continuous approach")

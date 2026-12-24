@@ -102,6 +102,12 @@ def failure_split(rows):
         ("lateral_one", "lateral_encroachment_m", 1),
     ]:
         result[label] = ratio([r for r in rows if r[key] == value])
+    result["mode_b_by_offset"] = {
+        label: ratio(
+            [r for r in rows if r["pedestrian_mode"] == B and r["longitudinal_offset_m"] == off]
+        )
+        for label, off in [("minus_15", -15), ("zero", 0), ("plus_15", 15)]
+    }
     return result
 
 

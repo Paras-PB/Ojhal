@@ -85,6 +85,18 @@ def test_pass_requires_observed_order_change():
     assert locate(np.array([5.0, 2.0, -1.0])) is None
 
 
+def test_chennai_bundled_excerpt_offline():
+    from src.public_indian_benchmark import evaluate_episodes, interpolation_errors
+
+    excerpt = DATA / "chennai_episode_excerpt.csv"
+    assert excerpt.is_file() and excerpt.stat().st_size < 1_000_000
+    d = pd.read_csv(excerpt)
+    err = interpolation_errors(d)
+    ev = evaluate_episodes(d, err, True)
+    assert ev["unique_vehicles"] == 4
+    assert all(ev["counts"][m]["DEFICIT"] == 4 for m in (A, B))
+
+
 @pytest.mark.skipif(
     not list((DATA / "raw").glob("*.xlsx")),
     reason="Run fetch_public_indian_data.py to test pinned workbooks",

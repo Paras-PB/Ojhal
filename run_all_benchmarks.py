@@ -1,4 +1,4 @@
-"""Rebuild the audit bundle offline. Use --fetch to populate missing source files first."""
+"""Rebuild the Indian benchmark bundle offline. Use --fetch to populate missing source files first."""
 
 import argparse, sys, subprocess
 from src import ROOT
@@ -14,8 +14,8 @@ def main():
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
 
-    def script(name, *args):
-        subprocess.run([sys.executable, str(ROOT / name), *args], cwd=ROOT, check=True)
+    def script(name, *script_args):
+        subprocess.run([sys.executable, str(ROOT / name), *script_args], cwd=ROOT, check=True)
 
     if args.fetch:
         for file in ["fetch_public_indian_data.py", "fetch_osm_rural_sites.py"]:
@@ -23,8 +23,6 @@ def main():
                 script("scripts/" + file)
             except subprocess.CalledProcessError as exc:
                 print("Fetch issue", exc)
-    script("scripts/generate_synthetic_demo.py")
-    script("run_pipeline.py", "--mode", "synthetic")
     checks = {
         "chennai": run_public_benchmark.main,
         "del2": del2_benchmark.run,
@@ -38,12 +36,12 @@ def main():
         try:
             reports[name] = fn()
             print("Processed", name, flush=True)
-        except (FileNotFoundError, OSError, ValueError, KeyError) as exc:
+        except FileNotFoundError as exc:
             issues[name] = str(exc)
             print("Unavailable", name, exc)
-    workbench_generator.generate(reports)
     if "chennai" in reports or "del2" in reports:
         real_replay_visualizer.generate(reports)
+    workbench_generator.generate(reports)
     master_report.generate(reports, issues)
     print("Completed", ROOT / "outputs/ojhal_master_report.html", issues)
 

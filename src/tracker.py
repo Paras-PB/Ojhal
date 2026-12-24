@@ -32,7 +32,7 @@ def frames(video):
         cap.release()
 
 
-def read_tracks(root, video, calibration, weights=None):
+def read_tracks(root, video, calibration, weights=None, allow_manual_fallback=False, static_bus_poly=None):
     model = None
     if weights:
         # Require local assets. Never trigger the Ultralytics weights or LAP installer.
@@ -40,11 +40,18 @@ def read_tracks(root, video, calibration, weights=None):
         try:
             if not Path(weights).is_file():
                 raise FileNotFoundError(weights)
-            import lap  # noqa: F401 - require a preinstalled ByteTrack assignment solver
+            try:
+                import lap  # noqa: F401 - preinstalled ByteTrack assignment solver
+            except ImportError:
+                import lapx  # noqa: F401 - matches requirements-vision.txt
             from ultralytics import YOLO
 
             model = YOLO(str(Path(weights).resolve()), task="detect")
         except (ImportError, OSError, RuntimeError) as exc:
+            if not allow_manual_fallback:
+                raise RuntimeError(
+                    f"auto_yolo backend unavailable ({exc}). Pass --allow-manual-fallback to use manual CSV."
+                ) from exc
             print("Using manual CSV because local tracking is unavailable:", exc)
     times, sources, rows = [], set(), []
     for i, t, source, frame in frames(video):
@@ -64,14 +71,23 @@ def read_tracks(root, video, calibration, weights=None):
             for box in result.boxes:
                 x, y, w, h = box.xywh[0].tolist()
                 rows.append(
-                    [str(int(box.id.item())), i, t, result.names[int(box.cls.item())], x, y + h / 2]
+                    [
+                        str(int(box.id.item())),
+                        i,
+                        t,
+                        result.names[int(box.cls.item())],
+                        x,
+                        y + h / 2,
+                        "auto_yolo",
+                    ]
                 )
     if len(times) < 2:
         raise ValueError("Empty or unreadable video")
     print("Timestamp source:", sorted(sources))
     if model is not None:
         raw = pd.DataFrame(
-            rows, columns="track_id frame_idx timestamp_s vehicle_class u_ground v_ground".split()
+            rows,
+            columns="track_id frame_idx timestamp_s vehicle_class u_ground v_ground source_tag".split(),
         )
         provenance = "auto_yolo"
     else:
@@ -79,7 +95,10 @@ def read_tracks(root, video, calibration, weights=None):
         provenance = "assisted_manual"
         if raw.empty or "source_tag" not in raw:
             raise ValueError("Populate tracks_verified.csv or supply local YOLO weights")
-    valid, rejected = {}, dict(out_of_bounds=0, jump=0, short_tracks=0)
+    bus_contour = (
+        np.float32(static_bus_poly) if static_bus_poly is not None else None
+    )
+    valid, rejected = {}, dict(out_of_bounds=0, jump=0, short_tracks=0, static_bus_masked=0)
     for key, g in raw.sort_values("frame_idx").groupby("track_id"):
         points = []
         for p in g.itertuples():
@@ -100,7 +119,22 @@ def read_tracks(root, video, calibration, weights=None):
         if len(points) < 8:
             rejected["short_tracks"] += 1
             continue
+        modes = g.vehicle_class.dropna().mode()
+        kind = str(modes.iloc[0]) if not modes.empty else "unknown"
         data = np.array(points)
+        if (
+            bus_contour is not None
+            and kind.lower() == "bus"
+            and np.mean(
+                [
+                    cv2.pointPolygonTest(bus_contour, (float(px), float(py)), False) >= 0
+                    for px, py in data[:, 2:]
+                ]
+            )
+            >= 0.5
+        ):
+            rejected["static_bus_masked"] += 1
+            continue
         # Local least-squares velocity over a short centred time window.
         v = []
         for i, t in enumerate(data[:, 1]):
@@ -109,7 +143,7 @@ def read_tracks(root, video, calibration, weights=None):
             slope = centered[:, 0] @ centered[:, 1:] / (centered[:, 0] @ centered[:, 0])
             v.append(np.linalg.norm(slope))
         valid[str(key)] = dict(
-            kind=str(g.vehicle_class.mode().iloc[0]),
+            kind=kind,
             points=data,
             speed=np.asarray(v),
             direction=1 if data[-1, 2] > data[0, 2] else -1,

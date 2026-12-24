@@ -116,6 +116,8 @@ Target speeds are hypotheses. The guardrail has no assumed visibility benefit.</
 <p>A cleared fixed crossing can still leave a hidden bus-front approach. The model does
 not assume railings eliminate that pedestrian movement.</p>
 {table(r["candidates"], "candidate direction single_bus double_bus offset_minus_15 offset_zero offset_plus_15 lateral_zero lateral_one".split())}
+<h3>Offset-stratified Mode B breakdown</h3>
+{table([dict(candidate=c["candidate"], mode_B=c["mode_B"], offset_minus_15=c.get("mode_b_by_offset", {}).get("minus_15"), offset_zero=c.get("mode_b_by_offset", {}).get("zero"), offset_plus_15=c.get("mode_b_by_offset", {}).get("plus_15")) for c in r["candidates"]])}
 {table(r["candidates"], "candidate direction speed_kmh nominal_margin_m nominal_lower_bound worst_case_margin_m deficit_count valid_scenario_count indeterminate_count pruned_count".split())}
 <p>Margins use observed coverage. Worst case is the minimum modelled margin including lower bounds.
 Each combination is a deterministic check. Counts carry no probability interpretation.</p>

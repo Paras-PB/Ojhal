@@ -41,7 +41,9 @@ def validate_speed(root, cfg, tracks, times):
             if not abs(frame_time(i, times) - t) <= 0.003:
                 raise ValueError(f"Reference timestamp mismatch for {p.vehicle_id}")
         if (
-            p.line2_time_s <= p.line1_time_s
+            not np.isfinite(p.segment_length_m)
+            or p.segment_length_m <= 0
+            or p.line2_time_s <= p.line1_time_s
             or abs(abs(lines[0] - lines[1]) - p.segment_length_m) > 0.01
         ):
             raise ValueError("Reference time or longitudinal span invalid")
@@ -113,6 +115,8 @@ def score(root, cfg, footprint, tracks, eps_d, eps_v):
     others = [bus_polygon(o) for o in cfg.get("other_obstructions", [])]
     for key, tr in tracks.items():
         d = tr["direction"]
+        if d not in cfg["directions"]:
+            continue
         t = crossing_time(tr, crossing[0])
         if t is None:
             continue

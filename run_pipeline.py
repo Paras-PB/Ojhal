@@ -6,6 +6,7 @@ from pathlib import Path
 import pandas as pd
 from src import ROOT, MARK, read_json, write_json
 from src.homography import Homography
+from src.geometry import bus_polygon
 from src.tracker import read_tracks
 from src.speed_validator import validate_speed, sight_checks, score
 from src.stress_test import compare
@@ -20,9 +21,12 @@ def validate_site(cfg, foot, h):
         raise ValueError("Check surveyed bounds and carriageway width")
     if not cfg["directions"] or any(d not in (-1, 1) for d in cfg["directions"]):
         raise ValueError("Expected travel directions +1 and/or -1")
-    if not all(y0 <= cfg["approach_y_m"][str(d)] <= y1 for d in cfg["directions"]):
+    if not all(
+        cfg["approach_y_m"].get(str(d)) is not None and y0 <= cfg["approach_y_m"][str(d)] <= y1
+        for d in cfg["directions"]
+    ):
         raise ValueError("Approach outside surveyed bounds")
-    if not h.is_in_calibrated_bounds(*cfg["crossing"]):
+    if not cfg["crossing"] or not h.is_in_calibrated_bounds(*cfg["crossing"]):
         raise ValueError("Crossing outside calibrated area")
     if cfg["driver_to_bumper_m"] < 0 or not isfinite(cfg["grade_pct"]):
         raise ValueError("Check setback and grade")
@@ -37,13 +41,12 @@ def validate_site(cfg, foot, h):
 
 
 def run(args):
-    synthetic = args.mode == "synthetic"
-    root = ROOT / "data" / ("sample_synthetic" if synthetic else "field_site")
-    out = ROOT / "outputs" if synthetic else ROOT / "outputs/field"
+    root = ROOT / "data" / "field_site"
+    out = ROOT / "outputs/field"
     cfg = read_json(root / "site_config.json")
     foot = read_json(root / "bus_footprints.json")
-    if cfg["mode"] != args.mode or (not synthetic and cfg.get("watermark") == MARK):
-        raise ValueError("Mode mismatch. Keep synthetic and field sources separate")
+    if cfg["mode"] != "field" or cfg.get("watermark") == MARK:
+        raise ValueError("Expected a field survey config")
     if not cfg["control_points"] or not foot["bus"] or not cfg["bounds"]:
         raise ValueError("Incomplete field site. Run scripts/annotate_site.py first")
     path = (root / cfg["video"]).resolve()
@@ -55,17 +58,24 @@ def run(args):
         raise ValueError("Calibration gates failed. Correct controls before screening")
     validate_site(cfg, foot, h)
     weights = args.weights if args.backend == "auto_yolo" else None
-    tracks, times, provenance, audit = read_tracks(root, path, h, weights)
+    tracks, times, provenance, audit = read_tracks(
+        root,
+        path,
+        h,
+        weights,
+        allow_manual_fallback=args.allow_manual_fallback,
+        static_bus_poly=bus_polygon(foot["bus"]),
+    )
     pairs, speed = validate_speed(root, cfg, tracks, times)
     checks, sight_mae = sight_checks(root)
     errors = h.audit["val_rmse_m"], speed["mae_kmh"] / 3.6
     events, segments, zones, exclusions, v = score(root, cfg, foot, tracks, *errors)
     summaries, rows = compare(cfg, foot["bus"], v, *errors, h)
     costs, rates = cost_table(summaries)
-    meta = dict(watermark=MARK if synthetic else "FIELD SCREENING", provenance=provenance)
+    meta = dict(watermark="FIELD SCREENING", provenance=provenance)
     result = dict(
         meta,
-        mode=args.mode,
+        mode="field",
         tracking=audit,
         calibration=h.audit,
         speed=speed,
@@ -101,11 +111,12 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=["synthetic", "field"], required=True)
+    parser.add_argument("--mode", choices=["field"], default="field")
     parser.add_argument("--backend", choices=["manual_csv", "auto_yolo"], default="manual_csv")
     parser.add_argument("--weights", type=Path, default=ROOT / "yolov8n.pt")
+    parser.add_argument("--allow-manual-fallback", action="store_true")
     parser.add_argument("--privacy-blur", action="store_true")
     try:
         run(parser.parse_args())
-    except (ValueError, FileNotFoundError) as exc:
+    except (ValueError, FileNotFoundError, KeyError, TypeError) as exc:
         parser.error(str(exc))

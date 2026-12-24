@@ -20,7 +20,7 @@
       "size_bytes": 106461,
       "sha256": "6c81b26de22844fedfc98fc0c0d948559ce1c1151679795f4bfa82c74550715c",
       "source_url": "https://zenodo.org/api/records/18341896/files/Data%20description.pdf/content",
-      "download_timestamp": "2026-12-23T19:50:35.255235+00:00",
+      "download_timestamp": "2026-12-24T09:46:21.718822+00:00",
       "scope": "full",
       "zenodo_checksum": "md5:194ab46431cc6df2e94328171c8360f8"
     },
@@ -33,7 +33,7 @@
       "size_bytes": 6350653,
       "sha256": "d9f76ace355b7223f9d470de54a44a2bf10d57c1fa36f9aeb428cf89757a755d",
       "source_url": "https://zenodo.org/api/records/18341896/files/Reconstructed%20Chennai%20Trajectory%20Data%20Part%201%202.45-3.00%20PM%20(updated).xlsx/content",
-      "download_timestamp": "2026-12-23T19:50:48.771823+00:00",
+      "download_timestamp": "2026-12-24T09:46:07.345721+00:00",
       "scope": "full",
       "zenodo_checksum": "md5:3b02640620c2a3b72205e2029f7cc637"
     },
@@ -46,7 +46,7 @@
       "size_bytes": 6091931,
       "sha256": "819e2a6c70584a34ce1c1d6b12bf37ff6771c904516de3c572c582f49dee9917",
       "source_url": "https://zenodo.org/api/records/18341896/files/Reconstructed%20Chennai%20Trajectory%20data%20Part%202%203.00-3.15%20PM%20(updated).xlsx/content",
-      "download_timestamp": "2026-12-23T19:51:02.196307+00:00",
+      "download_timestamp": "2026-12-24T09:46:20.594652+00:00",
       "scope": "full",
       "zenodo_checksum": "md5:8feb33c9f44565a41c70462ec534a30b"
     }
@@ -82,7 +82,7 @@
           "size_bytes": 144266,
           "sha256": "55c032d54c895dd55726d697203bd6df2bf3796a2c2478323923f0fbed7034be",
           "source_url": "https://zenodo.org/api/records/21343860/files/Drone_Laps_Work%20Zone%20Validation.zip/content",
-          "download_timestamp": "2026-12-23T20:11:53.504752+00:00",
+          "download_timestamp": "2026-12-24T09:46:23.985671+00:00",
           "scope": "full",
           "zenodo_checksum": "md5:378b1f98c1ffc422c6dcf1613952ed40"
         },
@@ -95,7 +95,7 @@
           "size_bytes": 183681,
           "sha256": "29fa145fccced3c12ef156dff293476463d4a0798a5c4ffbe047082082529828",
           "source_url": "https://zenodo.org/api/records/21343860/files/V-Box%20Laps_Work%20Zone%20Validation.zip/content",
-          "download_timestamp": "2026-12-23T20:11:54.631110+00:00",
+          "download_timestamp": "2026-12-24T09:46:25.125426+00:00",
           "scope": "full",
           "zenodo_checksum": "md5:08c01a652ea5ba9075394f396d1ecd86"
         }
@@ -132,7 +132,7 @@
           "size_bytes": 345984,
           "sha256": "998219e737ee2eb2d9105644abd6fd4eb144980c9c2889d906e06a81907ca867",
           "source_url": "https://zenodo.org/api/records/16946653/files/ETP_4_New_Data_Accidents.csv/content",
-          "download_timestamp": "2026-12-23T20:11:57.065763+00:00",
+          "download_timestamp": "2026-12-24T09:46:27.736296+00:00",
           "scope": "full",
           "zenodo_checksum": "md5:d56fc2265d1a5819ab7638cc50613592"
         }
@@ -178,7 +178,7 @@
           "size_bytes": 40000000,
           "sha256": "a7227a25d12e97b5201a0e127382dc6f074a77aa21b36ef7a2c97646863db26e",
           "source_url": "https://zenodo.org/api/records/17745348/files/Micropscopic%20Vehicle%20Trajectories.csv/content",
-          "download_timestamp": "2026-12-23T20:12:25.307109+00:00",
+          "download_timestamp": "2026-12-24T09:47:30.764846+00:00",
           "scope": "bytes 0-39999999 of 495174997",
           "zenodo_checksum": "md5:b63f3e792c0c1ec74e2198de1f647d4a"
         },
@@ -191,7 +191,7 @@
           "size_bytes": 2969,
           "sha256": "170bea9b168edfa865bc5ad57ba324415f80f515ad78298de35262089f5fd755",
           "source_url": "https://zenodo.org/api/records/17745348/files/Readme.txt/content",
-          "download_timestamp": "2026-12-23T20:12:25.912745+00:00",
+          "download_timestamp": "2026-12-24T09:47:31.396530+00:00",
           "scope": "full",
           "zenodo_checksum": "md5:e92ee192cd65fc935048b2a4e7670578"
         }
@@ -245,7 +245,7 @@
           "size_bytes": 26894,
           "sha256": "37b78bf7f257763959d4c190eb860cb0adb79034247b26b7f0b4a21d0fdc67fe",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:12:48.660348+00:00",
+          "download_timestamp": "2026-12-24T09:48:06.073983+00:00",
           "scope": "validation_data/DataFromSky_Trajectory/DFS extraction_L1.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -258,7 +258,7 @@
           "size_bytes": 24331,
           "sha256": "b0be4049947f3f23736b7e1ea90293ff8a8d6c946682f2b7ee975c3435a83acf",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:12:50.596958+00:00",
+          "download_timestamp": "2026-12-24T09:48:11.735174+00:00",
           "scope": "validation_data/DataFromSky_Trajectory/DFS extraction_L2.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -271,7 +271,7 @@
           "size_bytes": 25001,
           "sha256": "d2cadc269cc84e893eab9310cfa902702747c6934a6415370196925340bb3e64",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:12:52.635732+00:00",
+          "download_timestamp": "2026-12-24T09:48:14.529561+00:00",
           "scope": "validation_data/DataFromSky_Trajectory/DFS extraction_L3.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -284,7 +284,7 @@
           "size_bytes": 26291,
           "sha256": "c94e708c9a446aae69f99f5188ec91714a43637d819331ee9141743411e8cc6a",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:12:54.910932+00:00",
+          "download_timestamp": "2026-12-24T09:48:17.390844+00:00",
           "scope": "validation_data/DataFromSky_Trajectory/DFS extraction_L4.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -297,7 +297,7 @@
           "size_bytes": 24577,
           "sha256": "88229ba91a8069c973b62a463a2d70ef2041c95f0ee5f727f0e22bda1a482bc7",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:12:56.852067+00:00",
+          "download_timestamp": "2026-12-24T09:48:23.049458+00:00",
           "scope": "validation_data/DataFromSky_Trajectory/DFS extraction_L5.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -310,7 +310,7 @@
           "size_bytes": 35990,
           "sha256": "456512e69f7084c06b3fb5061d421d5fc8104514d2242e6e9ab2b8aca7eae8d9",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:12:59.520880+00:00",
+          "download_timestamp": "2026-12-24T09:48:26.798779+00:00",
           "scope": "validation_data/DataFromSky_Trajectory/DFS extraction_L6.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -323,7 +323,7 @@
           "size_bytes": 32168,
           "sha256": "d6a1311f2ab40129f57ba0beb1036a4b31fca6489aa6f89476868e519af3b278",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:13:33.775175+00:00",
+          "download_timestamp": "2026-12-24T09:48:30.307297+00:00",
           "scope": "validation_data/DataFromSky_Trajectory/DFS extraction_L7.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -336,7 +336,7 @@
           "size_bytes": 25035,
           "sha256": "d729a98d0ac00190e4b3059b4df5b09499cc36b07029ece1c988267f1e7eb0b4",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:13:36.007523+00:00",
+          "download_timestamp": "2026-12-24T09:48:35.727273+00:00",
           "scope": "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L1.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -349,7 +349,7 @@
           "size_bytes": 23412,
           "sha256": "c1ea1e18a6d59eb67bab190ad74e34e0de55854edcbb3a42efe72351bd348f27",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:13:37.868673+00:00",
+          "download_timestamp": "2026-12-24T09:48:40.862797+00:00",
           "scope": "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L2.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -362,7 +362,7 @@
           "size_bytes": 23448,
           "sha256": "79c126ddd983d7671a7e13e5057276a4d1d6a95d1aca4bc98273cb788a5e637e",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:13:40.251830+00:00",
+          "download_timestamp": "2026-12-24T09:48:43.937145+00:00",
           "scope": "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L3.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -375,7 +375,7 @@
           "size_bytes": 25084,
           "sha256": "8121690b06f4bbbeeeb477a18bf6c46da66c3c9632760aa8f33d0a878519d1ac",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:13:42.131872+00:00",
+          "download_timestamp": "2026-12-24T09:48:49.192361+00:00",
           "scope": "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L4.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -388,7 +388,7 @@
           "size_bytes": 23257,
           "sha256": "7ac91c55c2f374eda8d6e7f29cf922da4703c2f6ee0f0427f63daf43c65925a3",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:13:44.148801+00:00",
+          "download_timestamp": "2026-12-24T09:48:52.118658+00:00",
           "scope": "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L5.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -401,7 +401,7 @@
           "size_bytes": 34858,
           "sha256": "54ba561dbc8f8ae77c0ee46661bd444d106ca6bc1285d756ce586e6b61be7bc3",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:13:45.943425+00:00",
+          "download_timestamp": "2026-12-24T09:48:55.462867+00:00",
           "scope": "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L6.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -414,7 +414,7 @@
           "size_bytes": 29614,
           "sha256": "41e898ff935048646a1f0eb90424cfa671a7dd59eac6c4d8914c712ad06d81d3",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:13:47.832278+00:00",
+          "download_timestamp": "2026-12-24T09:48:58.392040+00:00",
           "scope": "validation_data/ProposedPipeline_Trajectory/Pipeline extracted_L7.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -427,7 +427,7 @@
           "size_bytes": 12920946,
           "sha256": "0f4a25fb20001e9c108cbc88b70ffe88aae69e9188b2ae3b6ad2e6bdf8249e60",
           "source_url": "https://zenodo.org/api/records/20398273/files/sample_data.zip/content",
-          "download_timestamp": "2026-12-23T20:12:44.154317+00:00",
+          "download_timestamp": "2026-12-24T09:47:56.384908+00:00",
           "scope": "sample_data/sample trajectory output.xlsx",
           "zenodo_checksum": "md5:c2d264d09feef3586324f45af949f8ea"
         },
@@ -440,7 +440,7 @@
           "size_bytes": 22090,
           "sha256": "b13ae9c1037880f0433e947da17f0a3aa824ce152cf7cef6885da51a3260cec5",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:13:50.039976+00:00",
+          "download_timestamp": "2026-12-24T09:49:01.259628+00:00",
           "scope": "validation_data/V-Box_Trajectory/V-Box_L1.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -453,7 +453,7 @@
           "size_bytes": 15182,
           "sha256": "43747700ca948710176d64213ee7aae974f5c3040f27bef3b536f3405ab46ac6",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:13:51.849940+00:00",
+          "download_timestamp": "2026-12-24T09:50:06.603031+00:00",
           "scope": "validation_data/V-Box_Trajectory/V-Box_L2.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -466,7 +466,7 @@
           "size_bytes": 14828,
           "sha256": "4c7497aee77e499a7501100957708da5c156af270c32cc17e5ef183b412f46d8",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:13:53.844166+00:00",
+          "download_timestamp": "2026-12-24T09:50:17.145291+00:00",
           "scope": "validation_data/V-Box_Trajectory/V-Box_L3.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -479,7 +479,7 @@
           "size_bytes": 15899,
           "sha256": "4b598ba36245e678ceda657a9ec282ba0476e424639697c42b25fab7c43e7290",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:13:55.721977+00:00",
+          "download_timestamp": "2026-12-24T09:50:20.340195+00:00",
           "scope": "validation_data/V-Box_Trajectory/V-Box_L4.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -492,7 +492,7 @@
           "size_bytes": 14666,
           "sha256": "864dc863b8e5526dfb4b656632e0b2079c82a40d35a0dbfebdb8d0cc6fa881e0",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:13:57.713049+00:00",
+          "download_timestamp": "2026-12-24T09:50:25.127163+00:00",
           "scope": "validation_data/V-Box_Trajectory/V-Box_L5.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -505,7 +505,7 @@
           "size_bytes": 21514,
           "sha256": "4f41567f1b794a4ba302e9e3f28f9581c39fb38c89f005ae6e05e1589d847c92",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:16:05.854225+00:00",
+          "download_timestamp": "2026-12-24T09:50:28.439675+00:00",
           "scope": "validation_data/V-Box_Trajectory/V-Box_L6.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         },
@@ -518,7 +518,7 @@
           "size_bytes": 11847,
           "sha256": "bf01a8cdecea6c135a070c536f98363daebed85a738635c98ba27df72223a15b",
           "source_url": "https://zenodo.org/api/records/20398273/files/validation_data.zip/content",
-          "download_timestamp": "2026-12-23T20:16:10.527658+00:00",
+          "download_timestamp": "2026-12-24T09:50:30.750981+00:00",
           "scope": "validation_data/V-Box_Trajectory/V-Box_L7.xlsx",
           "zenodo_checksum": "md5:991340e7e804e2b152de403cf51f701a"
         }
@@ -614,14 +614,14 @@
           "attribution": "\u00a9 OpenStreetMap contributors",
           "stamp": "REAL OSM RURAL VILLAGE GEOMETRY + PARAMETRIC OPERATING-SPEED SWEEP (LOCAL CAMERA SPEED SURVEY REQUIRED BEFORE CONSTRUCTION)",
           "filename": "osm.json",
-          "sha256": "dc946ea70aff6008939b9f32c10a88aad859331deb630db4d05055585342ac88",
-          "size_bytes": 173891,
+          "sha256": "6665f459763552be6369e9731ced6713574ff273e0e817f4fcb87ea48400d874",
+          "size_bytes": 173884,
           "source_url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A60%5D%3B%0Anode%5Bhighway%3Dbus_stop%5D%2810.72%2C78.07%2C11.35%2C78.57%29-%3E.stops%3B%0Away%28around.stops%3A42%29%5Bhighway~%22%5E%28primary%7Csecondary%7Ctrunk%29%24%22%5D%5Blanes%3D2%5D%5Boneway%21~%22%5E%28yes%7C1%29%24%22%5D-%3E.ways%3B%0Anode.stops%28around.ways%3A42%29-%3E.s%3B%0A%28.s%3B%20.ways%3B%20way%28around.s%3A155%29%5Bhighway~%22%5E%28tertiary%7Cunclassified%7Cresidential%7Cliving_street%7Cservice%7Cprimary%7Csecondary%7Ctrunk%29%24%22%5D%3Bnode%28around.s%3A155%29%5Bhighway%3Dcrossing%5D%3Bnode%28around.s%3A1900%29%5Bplace~%22%5E%28village%7Chamlet%7Ctown%7Ccity%29%24%22%5D%3B%29%3B%0Aout%20body%20geom%3B",
-          "download_timestamp": "2026-12-23T20:17:48.874553+00:00"
+          "download_timestamp": "2026-12-24T09:51:25.346360+00:00"
         }
       ],
       "http_status": 200,
-      "map_time": "2026-12-23T20:10:21Z"
+      "map_time": "2026-12-24T09:50:24Z"
     }
   },
   "issues": [

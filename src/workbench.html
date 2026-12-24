@@ -43,7 +43,7 @@
     </aside>
     <article>
       <div id="plan">
-        <div class="planbar"><div><h1 id="title"></h1><small id="domain"></small></div>
+        <div class="planbar"><div><h1 id="title"></h1><small id="domain"></small><div id="provenance" style="font-size:11px;color:#9d412c;font-weight:600;margin-top:2px"></div></div>
         <div class="zoom"><button aria-label="Zoom out" id="out">−</button><button id="fit" title="Restore default scale">100%</button><button aria-label="Zoom in" id="in">+</button></div></div>
         <canvas id="scene" aria-label="Plan view of bus, crossing and approach. Edit bus position with the numeric fields or drag on the plan."></canvas>
         <div class="planfoot"><span id="sight"></span><button id="caseName" hidden></button><span>Plan view · Lateral scale expanded</span></div>
@@ -83,8 +83,8 @@
   <p>The hatched region shows where a bus blocks the view of a hypothetical pedestrian. Drag the bus or enter a position. Play moves a modelled vehicle at constant speed. The distance readout uses the entire approach, independent of the playhead. The Replay link opens the observed urban vehicle tracks.</p>
   <p>Mode A fixes the crossing. Mode B follows the bus front by 1 m. Layout 4 adds a fixed 20 m guardrail. Passengers can walk around the end or emerge through an upstream gap. A scenario selection temporarily overrides the offset, stacking and pedestrian mode. Editing parameters returns to the underlying layout.</p>
   <h3>Stopping distance</h3>
-  <p>A level approach uses 0.25 m samples, a 2 m driver setback, 2.5 s reaction, 9.81 m/s² gravity and 0.35 friction. The continuous passenger-car model is separate from the IRC:73-2023 Table 5.2 design comparison. Reference speed is the speed at which stopping distance equals reveal distance. A ≥ sign indicates a lower bound at the edge of coverage.</p>
-  <p>Posted limits are illustrative. Costs use indicative quantities and require local rate verification. No rural camera survey has been conducted. Maps © OpenStreetMap contributors, ODbL 1.0.</p>
+  <p>A level approach uses 0.25 m coarse samples followed by 6 bisection iterations (under 0.004 m reveal precision), a 2 m driver setback, 2.5 s reaction, 9.81 m/s² gravity and 0.35 friction. The continuous passenger-car model is separate from the IRC:73-2023 Table 5.2 design comparison. Reference speed is the speed at which stopping distance equals reveal distance. A ≥ sign indicates a lower bound at the edge of coverage.</p>
+  <p>Posted limits are unverified unless supplied from a local authority order. Costs use indicative quantities and require local rate verification. No rural camera survey has been conducted. Maps © OpenStreetMap contributors, ODbL 1.0.</p>
 </dialog>
 <script>
 /*CORE*/

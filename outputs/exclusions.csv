@@ -1,5 +1,0 @@
-category,total_observed,accepted,excluded,exclusion_rate_pct,watermark,provenance
-unobstructed_vehicles,5,5,0,0.0,SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE,assisted_manual
-bus_present_events,10,10,0,0.0,SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE,assisted_manual
-overtaking_events,5,5,0,0.0,SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE,assisted_manual
-motorcycles,4,4,0,0.0,SYNTHETIC VERIFICATION DATA - NOT FIELD EVIDENCE,assisted_manual
