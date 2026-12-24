@@ -140,7 +140,6 @@ Road width is assumed to be 7 m with a 200 m upstream approach corridor so unobs
 
 | Site | To junction (m) | Baseline worst 40 / 80 km/h (m) | C1 worst 40 / 80 km/h (m) | C4 Mode B -15 / 0 / +15 m | Status |
 |---|---:|---|---|---|---|
-
 | [Neikkaranpatti · SH95](outputs/public_indian_benchmark/site_3120621130.html) | 6.86 | -45.76 / -127.47 | -45.76 / -127.47 | 4/4 / 0/4 / 4/4 | RESIDUAL_DEFICIT |
 | [Thoppur · SH95](outputs/public_indian_benchmark/site_3120674422.html) | 9.75 | -45.76 / -127.47 | -45.76 / -127.47 | 4/4 / 0/4 / 4/4 | RESIDUAL_DEFICIT |
 | [Manamedu · NH381B](outputs/public_indian_benchmark/site_5338398529.html) | 1.90 | -45.76 / -127.47 | -45.76 / -127.47 | 4/4 / 0/4 / 4/4 | RESIDUAL_DEFICIT |

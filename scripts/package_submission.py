@@ -101,7 +101,7 @@ def public_results(reports):
             "Road width is assumed to be 7 m with a 200 m upstream approach corridor so unobstructed 80 km/h approaches (127.47 m SSD) do not hit artificial FOV truncation. Each sheet covers 40, 50, 60, and 80 km/h plus a 40 km/h partial-compliance calming sensitivity. Table below compares 40 km/h vs 80 km/h margins for Baseline and Candidate 1, plus Candidate 4 Mode B offset-stratified deficits at 50 km/h.",
             "",
             "| Site | To junction (m) | Baseline worst 40 / 80 km/h (m) | C1 worst 40 / 80 km/h (m) | C4 Mode B -15 / 0 / +15 m | Status |",
-            "|---|---:|---|---|---|---|\n",
+            "|---|---:|---|---|---|---|",
         ]
     )
     for site in reports["osm"]["sites"]:
