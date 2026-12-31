@@ -1,0 +1,76 @@
+{
+  "title": "Reconstructed Chennai vehicle trajectory data",
+  "doi": "10.5281/zenodo.18341896",
+  "license": "cc-by-4.0",
+  "watermark": "PUBLIC INDIAN MIXED-TRAFFIC TRAJECTORY BENCHMARK (URBAN/UAV DOMAIN TRANSFER TEST - NOT RURAL TWO-LANE FIELD SITE)",
+  "creators": [
+    {
+      "name": "Azam, Md Shafiul",
+      "affiliation": null,
+      "orcid": "0000-0002-3744-3679"
+    }
+  ],
+  "files": [
+    {
+      "title": "Reconstructed Chennai vehicle trajectory data",
+      "doi": "10.5281/zenodo.18341896",
+      "license": "cc-by-4.0",
+      "filename": "Data description.pdf",
+      "file_size_mb": 0.106461,
+      "size_bytes": 106461,
+      "sha256": "6c81b26de22844fedfc98fc0c0d948559ce1c1151679795f4bfa82c74550715c",
+      "download_timestamp": "2026-12-23T19:50:35.255235+00:00",
+      "source_url": "https://zenodo.org/api/records/18341896/files/Data%20description.pdf/content",
+      "zenodo_checksum": "md5:194ab46431cc6df2e94328171c8360f8"
+    },
+    {
+      "title": "Reconstructed Chennai vehicle trajectory data",
+      "doi": "10.5281/zenodo.18341896",
+      "license": "cc-by-4.0",
+      "filename": "Reconstructed Chennai Trajectory Data Part 1 2.45-3.00 PM (updated).xlsx",
+      "file_size_mb": 6.350653,
+      "size_bytes": 6350653,
+      "sha256": "d9f76ace355b7223f9d470de54a44a2bf10d57c1fa36f9aeb428cf89757a755d",
+      "download_timestamp": "2026-12-23T19:50:48.771823+00:00",
+      "source_url": "https://zenodo.org/api/records/18341896/files/Reconstructed%20Chennai%20Trajectory%20Data%20Part%201%202.45-3.00%20PM%20(updated).xlsx/content",
+      "zenodo_checksum": "md5:3b02640620c2a3b72205e2029f7cc637"
+    },
+    {
+      "title": "Reconstructed Chennai vehicle trajectory data",
+      "doi": "10.5281/zenodo.18341896",
+      "license": "cc-by-4.0",
+      "filename": "Reconstructed Chennai Trajectory data Part 2 3.00-3.15 PM (updated).xlsx",
+      "file_size_mb": 6.091931,
+      "size_bytes": 6091931,
+      "sha256": "819e2a6c70584a34ce1c1d6b12bf37ff6771c904516de3c572c582f49dee9917",
+      "download_timestamp": "2026-12-23T19:51:02.196307+00:00",
+      "source_url": "https://zenodo.org/api/records/18341896/files/Reconstructed%20Chennai%20Trajectory%20data%20Part%202%203.00-3.15%20PM%20(updated).xlsx/content",
+      "zenodo_checksum": "md5:8feb33c9f44565a41c70462ec534a30b"
+    }
+  ],
+  "records_checked": [
+    {
+      "doi": "10.5281/zenodo.18341896",
+      "license": "cc-by-4.0",
+      "files": {
+        "Reconstructed Chennai Trajectory Data Part 1 2.45-3.00 PM (updated).xlsx": 6350653,
+        "Reconstructed Chennai Trajectory data Part 2 3.00-3.15 PM (updated).xlsx": 6091931,
+        "Data description.pdf": 106461
+      }
+    },
+    {
+      "doi": "10.5281/zenodo.17745348",
+      "license": "cc-by-4.0",
+      "files": {
+        "VK.png": 225552,
+        "Micropscopic Vehicle Trajectories.csv": 495174997,
+        "VQ.png": 225423,
+        "Longitudinal Acceleration.png": 74722,
+        "Speeds (kmph).png": 92507,
+        "Lateral Acceleration.png": 83716,
+        "QK.png": 192902,
+        "Readme.txt": 2969
+      }
+    }
+  ]
+}
